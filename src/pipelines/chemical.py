@@ -20,9 +20,9 @@ per-PC variance spans 3.6-5x but tr(P.Sigma.P) varies only +-1.5-3% across condi
 """
 import os, ast, json, numpy as np, pyarrow.parquet as pq
 
-TAHOE = "/mnt/hdd2/loc-tran/tahoe_work/out_dose"
-TAHOE_META = "/mnt/hdd2/loc-tran/tahoe_work/meta/metadata"
-EB = "/mnt/hdd2/loc-tran/eb_work/out"
+TAHOE = os.environ.get("TAHOE_OUT", "/mnt/hdd2/loc-tran/tahoe_work/out_dose")
+TAHOE_META = os.environ.get("TAHOE_META", "/mnt/hdd2/loc-tran/tahoe_work/meta/metadata")
+EB = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
 CTRL = "DMSO_TF"
 
 # REAL within-condition covariance (diagonal), computed from per-condition sufficient statistics

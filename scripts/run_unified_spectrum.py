@@ -60,6 +60,17 @@ def main():
                        f"{round(float(np.median(r['m_raw'][mask])),3)}")
     open(os.path.join(FX, "tahoe_per_dose.csv"), "w").write("\n".join(pd_rows) + "\n")
 
+    # per-condition table of the headline spectrum (pooled shared vehicle), one row per (drug, dose, line)
+    import pandas as pd
+    cl = pd.read_parquet(os.path.join(chemical.TAHOE_META, "cell_line_metadata.parquet"))
+    cname = dict(zip(cl.Cell_ID_Cellosaur, cl.cell_name))
+    parts = [c.split("|") for c in cond_id]
+    pd.DataFrame(dict(drug=[p[0] for p in parts], dose_uM=[float(p[1]) for p in parts], cvcl=[p[2] for p in parts],
+                      cell_line=[cname.get(p[2], "") for p in parts], N0=r["n_t"].astype(int),
+                      n_c=np.round(r["n_c"], 1), m_raw=np.round(r["m_raw"], 4), m_corr=np.round(r["m_corr"], 4),
+                      m_min=np.round(r["m_min"], 4), n_star=np.round(r["n_star"], 1), regime=r["regime"])
+                 ).to_csv(os.path.join(FX, "tahoe_quota_per_condition.csv"), index=False)
+
     # sensitivity: Tahoe referenced to the per-line mean (large pool) instead of the true vehicle
     ssens, _ = run(chemical.load("Tahoe-100M", control="per-line-mean"))
     ssens["name"] = "Tahoe-100M (per-line-mean sensitivity)"

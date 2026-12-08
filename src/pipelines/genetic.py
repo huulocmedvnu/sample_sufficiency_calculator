@@ -12,8 +12,8 @@ Scored-condition QC: a knockdown must have >= MIN_CELLS acquired cells to have a
 """
 import os, re, numpy as np
 
-ORION = "/mnt/hdd2/loc-tran/orion_work/full"
-TRADE = "/mnt/hdd2/loc-tran/trade_work/out"
+ORION = os.environ.get("ORION_OUT", "/mnt/hdd2/loc-tran/orion_work/full")
+TRADE = os.environ.get("TRADE_OUT", "/mnt/hdd2/loc-tran/trade_work/out")
 MIN_CELLS = 25
 NTC_RE = re.compile(r"non.?target|^ntc$|control|safe.?harbor|scramble|negative", re.I)
 
