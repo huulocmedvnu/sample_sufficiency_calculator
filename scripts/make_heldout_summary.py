@@ -20,7 +20,12 @@ from scipy.stats import spearmanr
 FX = os.path.join(os.path.dirname(__file__), "..", "fixtures")
 NMIN = 400
 # signal-to-noise bins for the observed/predicted slope ratio, fixed before tabulation
+# Sensitivity criterion: signal-to-noise at the smallest subsample depth of every test (N_MIN_GRID = 20 cells,
+# the start of the geometric grid in all six screens), with the finite-population factor of that depth:
+#   rho2_test = rho2 / (1/20 - 1/N)
+N_MIN_GRID = 20
 RHO2_BINS = [(0.0, 0.1), (0.1, 0.3), (0.3, 1.0), (1.0, 3.0), (3.0, float("inf"))]
+RHO2_TEST_BINS = [(0.0, 3.0), (3.0, 10.0), (10.0, 30.0), (30.0, 100.0), (100.0, float("inf"))]
 
 
 def agg(rows, label):
@@ -32,6 +37,16 @@ def agg(rows, label):
     rho2 = np.array([r["rho2"] for r in rows], float)
     r2 = np.array([r["r2"] for r in rows], float)
     inr = rho2 >= 3
+    N = np.array([r["N"] for r in rows], float)
+    rho2_test = rho2 / (1.0 / N_MIN_GRID - 1.0 / N)
+    int_ = rho2_test >= 3
+    test_bins = []
+    for lo, hi in RHO2_TEST_BINS:
+        b = (rho2_test >= lo) & (rho2_test < hi)
+        test_bins.append(dict(rho2_test=[lo, hi if np.isfinite(hi) else "inf"], n=int(b.sum()),
+                              median=round(float(np.median(ratio[b])), 3) if b.any() else None,
+                              p10=round(float(np.percentile(ratio[b], 10)), 3) if b.any() else None,
+                              p90=round(float(np.percentile(ratio[b], 90)), 3) if b.any() else None))
     deficit = 1.0 - ratio
     # rho^2 = m^2/(u' Sigma u) with the per-cell condition covariance on every dataset, so one threshold
     # (rho^2 >= 3) and one set of signal-to-noise bins apply to all screens.
@@ -44,6 +59,11 @@ def agg(rows, label):
                          p10=round(float(np.percentile(ratio[b], 10)), 3) if b.any() else None,
                          p90=round(float(np.percentile(ratio[b], 90)), 3) if b.any() else None))
     return dict(dataset=label, n=len(rows), ratio_by_rho2_bin=bins,
+                sensitivity_test_depth=dict(n_rho2_test_ge3=int(int_.sum()),
+                                            median_ratio=round(float(np.median(ratio[int_])), 3) if int_.any() else None,
+                                            p10_p90=[round(float(np.percentile(ratio[int_], q)), 3) for q in (10, 90)]
+                                            if int_.any() else None,
+                                            ratio_by_rho2_test_bin=test_bins),
                 median_ratio_all=round(float(np.median(ratio)), 3),
                 n_in_regime=int(inr.sum()),
                 median_ratio_in_regime=round(float(np.median(ratio[inr])), 3) if inr.any() else None,
@@ -95,6 +115,17 @@ for r in ROWS:
         continue
     cells = [(f"{b['median']} ({b['p10']}–{b['p90']}), n={b['n']}" if b["n"] else "–") for b in r["ratio_by_rho2_bin"]]
     out.append(f"| {r['dataset']} | " + " | ".join(cells) + " |")
+out += ["", "Sensitivity: signal-to-noise at the smallest test depth (20 cells)", "",
+        "| dataset | n(ρ²₂₀≥3) | median ratio (P10–P90) | " + " | ".join(
+            f"ρ²₂₀ {a:g}–{b:g}" if np.isfinite(b) else f"ρ²₂₀ ≥ {a:g}" for a, b in RHO2_TEST_BINS) + " |",
+        "|" + "|".join(["---"] * (len(RHO2_TEST_BINS) + 3)) + "|"]
+for r in ROWS:
+    if r.get("n", 0) == 0:
+        continue
+    st = r["sensitivity_test_depth"]
+    cells = [(f"{b['median']} ({b['p10']}–{b['p90']}), n={b['n']}" if b["n"] else "–") for b in st["ratio_by_rho2_test_bin"]]
+    pp = f"{st['median_ratio']} ({st['p10_p90'][0]}–{st['p10_p90'][1]})" if st["median_ratio"] is not None else "–"
+    out.append(f"| {r['dataset']} | {st['n_rho2_test_ge3']} | {pp} | " + " | ".join(cells) + " |")
 md = "\n".join(out)
 print(md)
 open(os.path.join(FX, "heldout_summary.md"), "w").write(md + "\n")
