@@ -19,6 +19,8 @@ import os, json, numpy as np
 from scipy.stats import spearmanr
 FX = os.path.join(os.path.dirname(__file__), "..", "fixtures")
 NMIN = 400
+# signal-to-noise bins for the observed/predicted slope ratio, fixed before tabulation
+RHO2_BINS = [(0.0, 0.1), (0.1, 0.3), (0.3, 1.0), (1.0, 3.0), (3.0, float("inf"))]
 
 
 def agg(rows, label):
@@ -31,11 +33,17 @@ def agg(rows, label):
     r2 = np.array([r["r2"] for r in rows], float)
     inr = rho2 >= 3
     deficit = 1.0 - ratio
-    # Spearman[1-ratio, 1/rho^2] is the scale-free universal statistic: rho^2 scales differ hugely
-    # across datasets (Tahoe ~1-2, TRADE up to ~28,000), so no fixed rho^2 threshold is "high SNR"
-    # uniformly. The rank correlation confirms the monotone low-SNR breakdown on every dataset.
+    # rho^2 = m^2/(u' Sigma u) with the per-cell condition covariance on every dataset, so one threshold
+    # (rho^2 >= 3) and one set of signal-to-noise bins apply to all screens.
     sp = float(spearmanr(1.0 / np.maximum(rho2, 1e-9), deficit).correlation) if len(rows) > 2 else None
-    return dict(dataset=label, n=len(rows),
+    bins = []
+    for lo, hi in RHO2_BINS:
+        b = (rho2 >= lo) & (rho2 < hi)
+        bins.append(dict(rho2=[lo, hi if np.isfinite(hi) else "inf"], n=int(b.sum()),
+                         median=round(float(np.median(ratio[b])), 3) if b.any() else None,
+                         p10=round(float(np.percentile(ratio[b], 10)), 3) if b.any() else None,
+                         p90=round(float(np.percentile(ratio[b], 90)), 3) if b.any() else None))
+    return dict(dataset=label, n=len(rows), ratio_by_rho2_bin=bins,
                 median_ratio_all=round(float(np.median(ratio)), 3),
                 n_in_regime=int(inr.sum()),
                 median_ratio_in_regime=round(float(np.median(ratio[inr])), 3) if inr.any() else None,
@@ -80,6 +88,13 @@ for r in ROWS:
         out.append(f"| {r['dataset']} | {r['n']:,} | {r['median_ratio_all']} | {r['n_in_regime']} | "
                    f"{r['median_ratio_in_regime']} | {r['median_r2_in_regime']} | "
                    f"{r['spearman_deficit_vs_inv_rho2']} |")
+out += ["", "| dataset | " + " | ".join(f"ρ² {a:g}–{b:g}" if np.isfinite(b) else f"ρ² ≥ {a:g}" for a, b in RHO2_BINS) + " |",
+        "|" + "|".join(["---"] * (len(RHO2_BINS) + 1)) + "|"]
+for r in ROWS:
+    if r.get("n", 0) == 0:
+        continue
+    cells = [(f"{b['median']} ({b['p10']}–{b['p90']}), n={b['n']}" if b["n"] else "–") for b in r["ratio_by_rho2_bin"]]
+    out.append(f"| {r['dataset']} | " + " | ".join(cells) + " |")
 md = "\n".join(out)
 print(md)
 open(os.path.join(FX, "heldout_summary.md"), "w").write(md + "\n")
