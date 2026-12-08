@@ -1,0 +1,731 @@
+{
+ "min_cells": 400,
+ "rows": [
+  {
+   "dataset": "Tahoe-100M",
+   "n": 56195,
+   "ratio_by_rho2_bin": [
+    {
+     "rho2": [
+      0.0,
+      0.1
+     ],
+     "n": 2414,
+     "median": 0.375,
+     "p10": 0.214,
+     "p90": 0.596
+    },
+    {
+     "rho2": [
+      0.1,
+      0.3
+     ],
+     "n": 18048,
+     "median": 0.543,
+     "p10": 0.301,
+     "p90": 0.82
+    },
+    {
+     "rho2": [
+      0.3,
+      1.0
+     ],
+     "n": 27560,
+     "median": 0.717,
+     "p10": 0.469,
+     "p90": 0.938
+    },
+    {
+     "rho2": [
+      1.0,
+      3.0
+     ],
+     "n": 6383,
+     "median": 0.829,
+     "p10": 0.663,
+     "p90": 0.965
+    },
+    {
+     "rho2": [
+      3.0,
+      "inf"
+     ],
+     "n": 1790,
+     "median": 0.942,
+     "p10": 0.838,
+     "p90": 1.001
+    }
+   ],
+   "sensitivity_test_depth": {
+    "n_rho2_test_ge3": 49795,
+    "median_ratio": 0.708,
+    "p10_p90": [
+     0.415,
+     0.943
+    ],
+    "ratio_by_rho2_test_bin": [
+     {
+      "rho2_test": [
+       0.0,
+       3.0
+      ],
+      "n": 6400,
+      "median": 0.432,
+      "p10": 0.232,
+      "p90": 0.689
+     },
+     {
+      "rho2_test": [
+       3.0,
+       10.0
+      ],
+      "n": 27216,
+      "median": 0.62,
+      "p10": 0.356,
+      "p90": 0.885
+     },
+     {
+      "rho2_test": [
+       10.0,
+       30.0
+      ],
+      "n": 18214,
+      "median": 0.761,
+      "p10": 0.549,
+      "p90": 0.956
+     },
+     {
+      "rho2_test": [
+       30.0,
+       100.0
+      ],
+      "n": 3386,
+      "median": 0.866,
+      "p10": 0.731,
+      "p90": 0.974
+     },
+     {
+      "rho2_test": [
+       100.0,
+       "inf"
+      ],
+      "n": 979,
+      "median": 0.967,
+      "p10": 0.894,
+      "p90": 1.006
+     }
+    ]
+   },
+   "median_ratio_all": 0.679,
+   "n_in_regime": 1790,
+   "median_ratio_in_regime": 0.942,
+   "median_r2_in_regime": 0.9987,
+   "spearman_deficit_vs_inv_rho2": 0.567
+  },
+  {
+   "dataset": "EmeraldBay",
+   "n": 958,
+   "ratio_by_rho2_bin": [
+    {
+     "rho2": [
+      0.0,
+      0.1
+     ],
+     "n": 220,
+     "median": 0.203,
+     "p10": 0.101,
+     "p90": 0.333
+    },
+    {
+     "rho2": [
+      0.1,
+      0.3
+     ],
+     "n": 416,
+     "median": 0.366,
+     "p10": 0.216,
+     "p90": 0.597
+    },
+    {
+     "rho2": [
+      0.3,
+      1.0
+     ],
+     "n": 259,
+     "median": 0.569,
+     "p10": 0.429,
+     "p90": 0.768
+    },
+    {
+     "rho2": [
+      1.0,
+      3.0
+     ],
+     "n": 38,
+     "median": 0.735,
+     "p10": 0.599,
+     "p90": 0.908
+    },
+    {
+     "rho2": [
+      3.0,
+      "inf"
+     ],
+     "n": 25,
+     "median": 0.98,
+     "p10": 0.956,
+     "p90": 1.019
+    }
+   ],
+   "sensitivity_test_depth": {
+    "n_rho2_test_ge3": 582,
+    "median_ratio": 0.525,
+    "p10_p90": [
+     0.304,
+     0.815
+    ],
+    "ratio_by_rho2_test_bin": [
+     {
+      "rho2_test": [
+       0.0,
+       3.0
+      ],
+      "n": 376,
+      "median": 0.237,
+      "p10": 0.123,
+      "p90": 0.436
+     },
+     {
+      "rho2_test": [
+       3.0,
+       10.0
+      ],
+      "n": 401,
+      "median": 0.458,
+      "p10": 0.28,
+      "p90": 0.689
+     },
+     {
+      "rho2_test": [
+       10.0,
+       30.0
+      ],
+      "n": 139,
+      "median": 0.628,
+      "p10": 0.507,
+      "p90": 0.838
+     },
+     {
+      "rho2_test": [
+       30.0,
+       100.0
+      ],
+      "n": 18,
+      "median": 0.772,
+      "p10": 0.696,
+      "p90": 0.93
+     },
+     {
+      "rho2_test": [
+       100.0,
+       "inf"
+      ],
+      "n": 24,
+      "median": 0.984,
+      "p10": 0.957,
+      "p90": 1.019
+     }
+    ]
+   },
+   "median_ratio_all": 0.406,
+   "n_in_regime": 25,
+   "median_ratio_in_regime": 0.98,
+   "median_r2_in_regime": 0.9993,
+   "spearman_deficit_vs_inv_rho2": 0.814
+  },
+  {
+   "dataset": "Orion HCT116",
+   "n": 1059,
+   "ratio_by_rho2_bin": [
+    {
+     "rho2": [
+      0.0,
+      0.1
+     ],
+     "n": 994,
+     "median": 0.142,
+     "p10": 0.08,
+     "p90": 0.337
+    },
+    {
+     "rho2": [
+      0.1,
+      0.3
+     ],
+     "n": 54,
+     "median": 0.239,
+     "p10": 0.145,
+     "p90": 0.52
+    },
+    {
+     "rho2": [
+      0.3,
+      1.0
+     ],
+     "n": 9,
+     "median": 0.427,
+     "p10": 0.291,
+     "p90": 0.621
+    },
+    {
+     "rho2": [
+      1.0,
+      3.0
+     ],
+     "n": 2,
+     "median": 0.55,
+     "p10": 0.439,
+     "p90": 0.662
+    },
+    {
+     "rho2": [
+      3.0,
+      "inf"
+     ],
+     "n": 0,
+     "median": null,
+     "p10": null,
+     "p90": null
+    }
+   ],
+   "sensitivity_test_depth": {
+    "n_rho2_test_ge3": 35,
+    "median_ratio": 0.323,
+    "p10_p90": [
+     0.22,
+     0.571
+    ],
+    "ratio_by_rho2_test_bin": [
+     {
+      "rho2_test": [
+       0.0,
+       3.0
+      ],
+      "n": 1024,
+      "median": 0.144,
+      "p10": 0.08,
+      "p90": 0.337
+     },
+     {
+      "rho2_test": [
+       3.0,
+       10.0
+      ],
+      "n": 29,
+      "median": 0.3,
+      "p10": 0.205,
+      "p90": 0.54
+     },
+     {
+      "rho2_test": [
+       10.0,
+       30.0
+      ],
+      "n": 6,
+      "median": 0.517,
+      "p10": 0.423,
+      "p90": 0.768
+     },
+     {
+      "rho2_test": [
+       30.0,
+       100.0
+      ],
+      "n": 0,
+      "median": null,
+      "p10": null,
+      "p90": null
+     },
+     {
+      "rho2_test": [
+       100.0,
+       "inf"
+      ],
+      "n": 0,
+      "median": null,
+      "p10": null,
+      "p90": null
+     }
+    ]
+   },
+   "median_ratio_all": 0.148,
+   "n_in_regime": 0,
+   "median_ratio_in_regime": null,
+   "median_r2_in_regime": null,
+   "spearman_deficit_vs_inv_rho2": 0.024
+  },
+  {
+   "dataset": "Orion HEK293T",
+   "n": 2670,
+   "ratio_by_rho2_bin": [
+    {
+     "rho2": [
+      0.0,
+      0.1
+     ],
+     "n": 2594,
+     "median": 0.308,
+     "p10": 0.08,
+     "p90": 1.187
+    },
+    {
+     "rho2": [
+      0.1,
+      0.3
+     ],
+     "n": 69,
+     "median": 0.134,
+     "p10": 0.079,
+     "p90": 1.11
+    },
+    {
+     "rho2": [
+      0.3,
+      1.0
+     ],
+     "n": 4,
+     "median": 0.346,
+     "p10": 0.265,
+     "p90": 0.44
+    },
+    {
+     "rho2": [
+      1.0,
+      3.0
+     ],
+     "n": 3,
+     "median": 0.511,
+     "p10": 0.489,
+     "p90": 0.624
+    },
+    {
+     "rho2": [
+      3.0,
+      "inf"
+     ],
+     "n": 0,
+     "median": null,
+     "p10": null,
+     "p90": null
+    }
+   ],
+   "sensitivity_test_depth": {
+    "n_rho2_test_ge3": 20,
+    "median_ratio": 0.254,
+    "p10_p90": [
+     0.125,
+     0.522
+    ],
+    "ratio_by_rho2_test_bin": [
+     {
+      "rho2_test": [
+       0.0,
+       3.0
+      ],
+      "n": 2650,
+      "median": 0.304,
+      "p10": 0.079,
+      "p90": 1.189
+     },
+     {
+      "rho2_test": [
+       3.0,
+       10.0
+      ],
+      "n": 15,
+      "median": 0.168,
+      "p10": 0.114,
+      "p90": 0.376
+     },
+     {
+      "rho2_test": [
+       10.0,
+       30.0
+      ],
+      "n": 4,
+      "median": 0.479,
+      "p10": 0.376,
+      "p90": 0.602
+     },
+     {
+      "rho2_test": [
+       30.0,
+       100.0
+      ],
+      "n": 1,
+      "median": 0.511,
+      "p10": 0.511,
+      "p90": 0.511
+     },
+     {
+      "rho2_test": [
+       100.0,
+       "inf"
+      ],
+      "n": 0,
+      "median": null,
+      "p10": null,
+      "p90": null
+     }
+    ]
+   },
+   "median_ratio_all": 0.304,
+   "n_in_regime": 0,
+   "median_ratio_in_regime": null,
+   "median_r2_in_regime": null,
+   "spearman_deficit_vs_inv_rho2": 0.118
+  },
+  {
+   "dataset": "TRADE Jurkat",
+   "n": 38,
+   "ratio_by_rho2_bin": [
+    {
+     "rho2": [
+      0.0,
+      0.1
+     ],
+     "n": 7,
+     "median": 0.132,
+     "p10": 0.09,
+     "p90": 0.216
+    },
+    {
+     "rho2": [
+      0.1,
+      0.3
+     ],
+     "n": 9,
+     "median": 0.471,
+     "p10": 0.212,
+     "p90": 0.77
+    },
+    {
+     "rho2": [
+      0.3,
+      1.0
+     ],
+     "n": 15,
+     "median": 0.694,
+     "p10": 0.407,
+     "p90": 0.864
+    },
+    {
+     "rho2": [
+      1.0,
+      3.0
+     ],
+     "n": 6,
+     "median": 0.868,
+     "p10": 0.688,
+     "p90": 0.941
+    },
+    {
+     "rho2": [
+      3.0,
+      "inf"
+     ],
+     "n": 1,
+     "median": 0.869,
+     "p10": 0.869,
+     "p90": 0.869
+    }
+   ],
+   "sensitivity_test_depth": {
+    "n_rho2_test_ge3": 30,
+    "median_ratio": 0.692,
+    "p10_p90": [
+     0.399,
+     0.915
+    ],
+    "ratio_by_rho2_test_bin": [
+     {
+      "rho2_test": [
+       0.0,
+       3.0
+      ],
+      "n": 8,
+      "median": 0.134,
+      "p10": 0.092,
+      "p90": 0.209
+     },
+     {
+      "rho2_test": [
+       3.0,
+       10.0
+      ],
+      "n": 13,
+      "median": 0.471,
+      "p10": 0.277,
+      "p90": 0.772
+     },
+     {
+      "rho2_test": [
+       10.0,
+       30.0
+      ],
+      "n": 13,
+      "median": 0.698,
+      "p10": 0.511,
+      "p90": 0.921
+     },
+     {
+      "rho2_test": [
+       30.0,
+       100.0
+      ],
+      "n": 4,
+      "median": 0.845,
+      "p10": 0.727,
+      "p90": 0.933
+     },
+     {
+      "rho2_test": [
+       100.0,
+       "inf"
+      ],
+      "n": 0,
+      "median": null,
+      "p10": null,
+      "p90": null
+     }
+    ]
+   },
+   "median_ratio_all": 0.601,
+   "n_in_regime": 1,
+   "median_ratio_in_regime": 0.869,
+   "median_r2_in_regime": 0.9923,
+   "spearman_deficit_vs_inv_rho2": 0.82
+  },
+  {
+   "dataset": "TRADE HepG2",
+   "n": 9,
+   "ratio_by_rho2_bin": [
+    {
+     "rho2": [
+      0.0,
+      0.1
+     ],
+     "n": 1,
+     "median": 0.15,
+     "p10": 0.15,
+     "p90": 0.15
+    },
+    {
+     "rho2": [
+      0.1,
+      0.3
+     ],
+     "n": 2,
+     "median": 0.506,
+     "p10": 0.317,
+     "p90": 0.695
+    },
+    {
+     "rho2": [
+      0.3,
+      1.0
+     ],
+     "n": 3,
+     "median": 0.836,
+     "p10": 0.835,
+     "p90": 0.878
+    },
+    {
+     "rho2": [
+      1.0,
+      3.0
+     ],
+     "n": 3,
+     "median": 1.016,
+     "p10": 0.999,
+     "p90": 1.022
+    },
+    {
+     "rho2": [
+      3.0,
+      "inf"
+     ],
+     "n": 0,
+     "median": null,
+     "p10": null,
+     "p90": null
+    }
+   ],
+   "sensitivity_test_depth": {
+    "n_rho2_test_ge3": 8,
+    "median_ratio": 0.862,
+    "p10_p90": [
+     0.601,
+     1.018
+    ],
+    "ratio_by_rho2_test_bin": [
+     {
+      "rho2_test": [
+       0.0,
+       3.0
+      ],
+      "n": 1,
+      "median": 0.15,
+      "p10": 0.15,
+      "p90": 0.15
+     },
+     {
+      "rho2_test": [
+       3.0,
+       10.0
+      ],
+      "n": 3,
+      "median": 0.742,
+      "p10": 0.365,
+      "p90": 0.817
+     },
+     {
+      "rho2_test": [
+       10.0,
+       30.0
+      ],
+      "n": 3,
+      "median": 0.889,
+      "p10": 0.845,
+      "p90": 0.997
+     },
+     {
+      "rho2_test": [
+       30.0,
+       100.0
+      ],
+      "n": 2,
+      "median": 1.005,
+      "p10": 0.997,
+      "p90": 1.014
+     },
+     {
+      "rho2_test": [
+       100.0,
+       "inf"
+      ],
+      "n": 0,
+      "median": null,
+      "p10": null,
+      "p90": null
+     }
+    ]
+   },
+   "median_ratio_all": 0.836,
+   "n_in_regime": 0,
+   "median_ratio_in_regime": null,
+   "median_r2_in_regime": null,
+   "spearman_deficit_vs_inv_rho2": 0.917
+  }
+ ]
+}

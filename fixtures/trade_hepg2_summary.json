@@ -13,120 +13,102 @@
  "n_ntc_cells": 4380,
  "sigma2_within": 1.8667,
  "sigma2_marginal": 2.1777,
- "quota_const_iso": 18293.6,
+ "C_largepool": 9147,
  "m_median": 2.249,
- "m_p90": 8.021,
- "m_max": 15.306,
- "n_star_median": 3346,
- "pct_over": 0.6,
- "pct_under": 81.1,
- "pct_ghost": 18.2,
- "pct_detectable": 60.9,
- "detectable_pct_over": 1.0,
- "median_deficit_x": 70.3,
- "aniso_iso_ratio_median": 0.931,
+ "detectable_pct": 60.9,
+ "not_detectable_pct": 39.1,
+ "det_pct_over": 4.4,
+ "det_pct_under": 93.2,
+ "pct_over": 2.7,
+ "pct_under": 56.7,
+ "pct_ghost": 0.3,
+ "pct_pool_limited": 1.2,
+ "median_n_star": 620,
  "median_N0": 48,
  "top_strong": [
   {
    "gene_target": "EIF2S1",
-   "m": 15.305847475897515,
-   "n_star_aniso": 72.86911235488033,
+   "m_corr": 15.3058,
+   "n_star": 36.74016739371059,
    "n_cells": 77,
    "regime": "OVER"
   },
   {
    "gene_target": "HSPA9",
-   "m": 14.003153538725254,
-   "n_star_aniso": 86.44897367044881,
+   "m_corr": 14.0032,
+   "n_star": 43.655305285432235,
    "n_cells": 104,
    "regime": "OVER"
   },
   {
    "gene_target": "EIF2S3",
-   "m": 13.931190283606137,
-   "n_star_aniso": 87.96733922532528,
+   "m_corr": 13.9312,
+   "n_star": 44.42982113695939,
    "n_cells": 52,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "PSMB5",
-   "m": 13.498980554114928,
-   "n_star_aniso": 95.06592916461528,
+   "m_corr": 13.499,
+   "n_star": 48.054549219697726,
    "n_cells": 119,
    "regime": "OVER"
   },
   {
    "gene_target": "PSMC5",
-   "m": 13.400873073579303,
-   "n_star_aniso": 96.28609188697033,
+   "m_corr": 13.4009,
+   "n_star": 48.678175905658655,
    "n_cells": 116,
    "regime": "OVER"
   },
   {
    "gene_target": "RPL23A",
-   "m": 12.656163558264025,
-   "n_star_aniso": 105.39466384306117,
+   "m_corr": 12.6561,
+   "n_star": 53.33920575976405,
    "n_cells": 67,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "EIF2B3",
-   "m": 12.621119979114527,
-   "n_star_aniso": 106.77240537189562,
+   "m_corr": 12.6211,
+   "n_star": 54.04496452828706,
    "n_cells": 74,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "PSMC4",
-   "m": 12.554010867483711,
-   "n_star_aniso": 107.58037912522109,
+   "m_corr": 12.554,
+   "n_star": 54.459103603134956,
    "n_cells": 62,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "RPL36",
-   "m": 12.512526608544647,
-   "n_star_aniso": 107.76852004234051,
+   "m_corr": 12.5125,
+   "n_star": 54.55554014844292,
    "n_cells": 86,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "RPL14",
-   "m": 12.336391604085673,
-   "n_star_aniso": 111.13944379825037,
+   "m_corr": 12.3364,
+   "n_star": 56.28393790706515,
    "n_cells": 58,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "PSMB2",
-   "m": 12.274005387953254,
-   "n_star_aniso": 113.45248501582802,
+   "m_corr": 12.274,
+   "n_star": 57.47066937924256,
    "n_cells": 66,
-   "regime": "UNDER"
+   "regime": "OVER"
   },
   {
    "gene_target": "EIF3I",
-   "m": 12.19570240631476,
-   "n_star_aniso": 112.76260160116806,
+   "m_corr": 12.1957,
+   "n_star": 57.11654650451155,
    "n_cells": 88,
-   "regime": "UNDER"
+   "regime": "OVER"
   }
- ],
- "two_arm": {
-  "n_perturbations": 1883,
-  "n_ntc_cells": 4380,
-  "sigma2_within": 1.8667,
-  "theta": 0.1,
-  "C_largepool_limit": 9147.0,
-  "pct_detectable": 60.9,
-  "pct_not_detectable": 39.1,
-  "det_pct_over": 4.4,
-  "det_pct_under": 95.6,
-  "det_median_nstar": 526,
-  "det_median_deficit": 9.3,
-  "pct_pool_limited_among_detectable": 2.0,
-  "pct_pool_limited_among_all": 35.1,
-  "m_min": 1.39,
-  "min_detectable_m": 0.71
- }
+ ]
 }
