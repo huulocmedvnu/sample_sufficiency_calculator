@@ -298,6 +298,8 @@ def run_pilot(task):
     n_true = rep["required_cells_treated"]
     rec.update(m=m, m_floor=rep["m_min"], k=m / rep["m_min"], n_two_arm=n_true, n_pilot=n_p, estimator=est)
     n_hat = np.empty(R); reg = np.empty(R, dtype=object); shrink = np.empty(R); rms_hat = np.full(R, np.nan)
+    call = np.full(R, "none", dtype=object); n_cons = np.full(R, np.nan); rms_cons = np.full(R, np.nan)
+    rng2 = np.random.default_rng(task["ss"].spawn(1)[0])        # separate stream: block C draws above are unchanged
     R_ang = task["R_ang"]
     step = max(1, int(2e7 // (2 * n_p * D)))
     for a in range(0, R, step):
@@ -321,6 +323,13 @@ def run_pilot(task):
             # the plug-in quota for the PLANNED control pool, with the pilot's bias-corrected magnitude and the
             # pilot's perpendicular-noise trace (both from the engine)
             n_hat[a + i] = engine.quota_two_arm(out["trPSP"][0], np.square(out["m_corr"][0]), n_c, theta)
+            # inconclusive-pilot rule: is the pilot's effect separated from the control-pool limit of the planned
+            # pool once the sampling error of the effect and of the noise trace is allowed for?
+            call[a + i], n_cons[a + i] = pilot_call(mt[i] - mc[i], out, S_hat, n_p, n_c, theta)
+            if call[a + i] == "recommend" and math.isfinite(n_cons[a + i]):
+                n_t = max(1, int(round(n_cons[a + i])))
+                vh = v + gauss_centroids(rng2, R_ang, n_t, L) - gauss_centroids(rng2, R_ang, n_c, L)
+                rms_cons[a + i] = math.sqrt(float(np.mean(np.square(angles(vh, u)))))
             if math.isfinite(n_hat[a + i]):
                 n_t = max(1, int(round(n_hat[a + i])))
                 vh = v + gauss_centroids(rng, R_ang, n_t, L) - gauss_centroids(rng, R_ang, n_c, L)
@@ -338,7 +347,59 @@ def run_pilot(task):
                frac_ratio_within_1p05=(float(np.mean(ratio_fin <= 1.05)) if fin.any() else None),
                frac_ratio_within_1p2=(float(np.mean(ratio_fin <= 1.2)) if fin.any() else None),
                n_hat_median=(float(np.median(n_hat[fin])) if fin.any() else None))
+    rec_m = call == "recommend"
+    ratio_rec = rms_hat[rec_m] / theta
+    rec.update(rule_z=PILOT_Z, rule_frac_recommend=float(rec_m.mean()),
+               rule_frac_pool_limited=float((call == "pool-limited").mean()),
+               rule_frac_inconclusive=float((call == "inconclusive").mean()),
+               rule_frac_target_met=(float(np.mean(ratio_rec <= 1.05)) if rec_m.any() else None),
+               rule_frac_recommend_and_met=float(np.sum(ratio_rec <= 1.05) / R),
+               rule_ratio_q=q(ratio_rec, [5, 50, 95]),
+               rule_n_hat_over_true_q=(q(n_hat[rec_m] / n_true, [5, 50, 95]) if math.isfinite(n_true) and rec_m.any()
+                                       else None))
+    cons = rec_m & np.isfinite(n_cons)
+    ratio_cons = rms_cons[cons] / theta
+    rec.update(rule_cons_frac_recommend=float(cons.mean()),
+               rule_cons_frac_target_met=(float(np.mean(ratio_cons <= 1.05)) if cons.any() else None),
+               rule_cons_ratio_q=q(ratio_cons, [5, 50, 95]),
+               rule_cons_n_over_true_q=(q(n_cons[cons] / n_true, [5, 50, 95]) if math.isfinite(n_true) and cons.any()
+                                        else None))
     return rec
+
+
+PILOT_Z = 1.645                 # one-sided 95% (two-sided 90%) separation from the control-pool limit
+
+
+def pilot_call(v_hat, out, S_hat, n_p, n_c, theta):
+    """Classify a pilot as 'recommend' (effect clearly above the control-pool limit of the planned pool),
+    'pool-limited' (clearly below) or 'inconclusive' (within PILOT_Z standard errors of the limit).
+
+    The difference D = m^2 - m_min^2 is formed from the pilot's bias-corrected squared magnitude and the
+    squared floor of the planned pool (engine). Its standard error combines the sampling variance of the
+    squared centroid difference, 4 v'Sv + 2 tr(S^2) with S = Sigma (1/n_p + 1/n_p), and the variance of the
+    floor through the noise trace, Var tr(P Sigma_hat P) = 2 tr((P Sigma P)^2) / (2 n_p - 2), which scales
+    m_min^2 proportionally."""
+    m_raw = float(out["m_raw"][0]); m_c = float(out["m_corr"][0]); trp = float(out["trPSP"][0])
+    if m_raw <= 0 or trp <= 0:
+        return "inconclusive", math.nan
+    v = v_hat * (m_c / m_raw)
+    S = S_hat * (2.0 / n_p)
+    var_m2 = 4.0 * float(v @ S @ v) + 2.0 * float(np.sum(S * S))
+    u = v_hat / m_raw
+    PSP = S_hat - np.outer(S_hat @ u, u) - np.outer(u, u @ S_hat) + np.outer(u, u) * float(u @ S_hat @ u)
+    var_tr = 2.0 * float(np.sum(PSP * PSP)) / (2 * n_p - 2)
+    floor2 = float(np.square(engine.m_min_floor(trp, n_c, theta)))
+    var_floor2 = floor2 ** 2 * var_tr / trp ** 2
+    diff = m_c * m_c - floor2
+    se = math.sqrt(var_m2 + var_floor2)
+    # conservative quota: lower confidence bound of the squared magnitude, upper bound of the noise trace
+    lo = m_c * m_c - PILOT_Z * math.sqrt(var_m2)
+    n_cons = (engine.quota_two_arm(trp + PILOT_Z * math.sqrt(var_tr), lo, n_c, theta) if lo > 0 else math.inf)
+    if diff > PILOT_Z * se:
+        return "recommend", n_cons
+    if diff < -PILOT_Z * se:
+        return "pool-limited", math.nan
+    return "inconclusive", math.nan
 
 
 def tasks_block_c(ss_list, R, R_ang):
@@ -516,7 +577,10 @@ def summarize(records, meta):
              "ratio_conf", "exceed", "exceed_conf", "exceed_conf_se", "reps", "sigma2_embedded", "d_eff"]
     ckeys = ["n_pilot", "estimator", "k_nominal", "k", "n_two_arm", "frac_not_detectable", "frac_pool_limited",
              "frac_finite", "n_hat_over_true_q", "n_hat_median", "ratio_q", "ratio_pooled", "frac_ratio_within_1p05",
-             "frac_ratio_within_1p2", "mean_shrinkage", "reps"]
+             "frac_ratio_within_1p2", "mean_shrinkage", "reps", "rule_z", "rule_frac_recommend",
+             "rule_frac_pool_limited", "rule_frac_inconclusive", "rule_frac_target_met", "rule_frac_recommend_and_met",
+             "rule_ratio_q", "rule_n_hat_over_true_q", "rule_cons_frac_recommend", "rule_cons_frac_target_met",
+             "rule_cons_ratio_q", "rule_cons_n_over_true_q"]
     dkeys = ["rule", "n_c", "k_nominal", "k", "m", "n_two_arm", "n_rule", "n_t", "ratio", "ratio_se", "reps"]
     panel_a = {str(n_c): [pick(r, akeys) for r in A if r["factor"] == "magnitude x pool" and r["n_c"] == n_c]
                for n_c in NC_GRID}
