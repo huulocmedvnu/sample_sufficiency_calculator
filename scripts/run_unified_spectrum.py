@@ -31,6 +31,23 @@ def run(d):
     return s, r
 
 
+def genetic_table(r):
+    """Table 3 quantities for a genetic screen (engine output): detectable share, over/under, median quota and
+    median deficit (quota / acquired depth) among detectable knockdowns, and the share with no finite quota
+    (n* = infinity) among detectable and among all knockdowns."""
+    det = r["detectable"]; fin = np.isfinite(r["n_star"]); reg = r["regime"]
+    nd = int(det.sum())
+    df = det & fin
+    return dict(detectable_pct=round(100.0 * nd / len(det), 1),
+                det_pct_over=round(100.0 * np.count_nonzero(det & (reg == "OVER")) / nd, 1),
+                det_pct_under=round(100.0 - 100.0 * np.count_nonzero(det & (reg == "OVER")) / nd, 1),
+                det_median_n_star=round(float(np.median(r["n_star"][df]))),
+                det_median_deficit=round(float(np.median(r["n_star"][df] / r["n_t"][df])), 1),
+                pct_infinite_among_detectable=round(100.0 * np.count_nonzero(det & ~fin) / nd, 1),
+                pct_infinite_among_all=round(100.0 * np.count_nonzero(~fin) / len(det), 1),
+                median_m_min=round(float(np.median(r["m_min"])), 2))
+
+
 def main():
     # HEADLINE: Tahoe references its REAL vehicle-matched shared DMSO pool (gap 2 decision).
     specs = [chemical.load("Tahoe-100M", control="shared-dmso"), chemical.load("EmeraldBay"),
@@ -46,6 +63,8 @@ def main():
         percond[f"{key}_regime"] = np.array([str(x) for x in r["regime"]])
         if d["dataset"] == "Tahoe-100M":
             tahoe = (d["cond_id"], r)
+        if d["modality"] == "genetic":
+            s["table3"] = genetic_table(r)
 
     # per-dose breakdown for Tahoe (Supplementary Table S2). median_m is the bias-corrected magnitude,
     # matching Table 5 (median_m_raw is emitted alongside for transparency); regime over ALL conditions.
