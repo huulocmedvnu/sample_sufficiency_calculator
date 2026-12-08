@@ -1,0 +1,96 @@
+#!/usr/bin/env python
+"""Cross-plate replicates in Tahoe-100M: same drug, dose and cell line measured on different plates.
+
+For every (drug, dose, line) measured on two or more plates, the direction on each plate is estimated
+against that plate's own pooled DMSO_TF vehicle. For each pair of plates the angle between the two
+directions is compared with the angle expected from sampling error in both estimates,
+    E[theta^2] = tr(P Sigma P)/m^2 * (1/n_1 + 1/n_c1 + 1/n_2 + 1/n_c2),
+with the atlas-pooled diagonal Sigma and the bias-corrected magnitude of the pooled condition (engine).
+A sampling-only null for each pair is built by drawing both centroid errors from N(0, Sigma/n) around
+the pooled effect (NULL draws); the pair p-value is the share of null angles at least as large as the
+observed one. Under sampling error alone the p-values are uniform and the observed/expected ratio is
+about one; between-plate variation raises both.
+
+Writes fixtures/revision/tahoe_cross_plate.json (+ per-pair CSV).
+"""
+import os, sys, json, itertools, numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "src")); sys.path.insert(0, HERE)
+from engine import compute
+import tahoe_cells as tc
+
+THETA = 0.1; NULL = int(os.environ.get("NULL", "2000"))
+OUT = os.path.join(tc.FIX, "revision"); os.makedirs(OUT, exist_ok=True)
+rng = np.random.default_rng(20261209)
+
+
+def ang(a, b):
+    c = np.einsum("...k,...k->...", a, b) / (np.linalg.norm(a, axis=-1) * np.linalg.norm(b, axis=-1))
+    return np.arccos(np.clip(c, -1, 1))
+
+
+def main():
+    ell = tc.ell_tahoe(); sd = np.sqrt(ell)
+    t, sums = tc.cond_table()
+    cond, ctrl = tc.treated_and_controls(t, sums)
+    t = t[t.drug.notna() & (t.n > 0) & (t.drug != tc.CTRL)]
+    combos = t.groupby(["drug", "dose"]).plate.nunique()
+    n_combo = int(len(combos)); n_multi = int((combos > 1).sum())
+    multi = cond[cond.plates.map(len) > 1].reset_index(drop=True)
+    rows = []
+    for _, c in multi.iterrows():
+        g = t[(t.drug == c.drug) & (t.dose == c.dose) & (t.line == c.line)]
+        per = {}
+        for p, gp in g.groupby("plate"):
+            if (p, c.line) not in ctrl:
+                continue
+            n = int(gp.n.sum())
+            if n < 2:
+                continue
+            per[p] = (sums[gp.cid.values].sum(0) / n - ctrl[(p, c.line)]["mu"], n, ctrl[(p, c.line)]["n"])
+        if len(per) < 2:
+            continue
+        # pooled condition against its treated-weighted matched vehicles (as in the headline pipeline)
+        tot = sum(v[1] for v in per.values())
+        mu_c = sum(v[1] * ctrl[(p, c.line)]["mu"] for p, v in per.items()) / tot
+        nc = tot * tot / sum(v[1] ** 2 / v[2] for v in per.values())
+        r = compute(c.mu_t[None, :], mu_c[None, :], np.array([float(c.N0)]), np.array([nc]), np.diag(ell), theta=THETA)
+        m = float(r["m_corr"][0]); trPSP = float(r["trPSP"][0]); uSu = float(r["tr_Sigma"] - trPSP)
+        u = tc.unit_dir(c.mu_t - mu_c)
+        for (p1, a), (p2, b) in itertools.combinations(sorted(per.items()), 2):
+            s = 1 / a[1] + 1 / a[2] + 1 / b[1] + 1 / b[2]
+            rows.append(dict(drug=c.drug, dose=c.dose, line=c.line, plate1=p1, plate2=p2, n1=a[1], nc1=a[2], n2=b[1], nc2=b[2],
+                             m=m, rho2=m * m / uSu if uSu > 0 else 0.0, detectable=bool(r["detectable"][0]),
+                             obs=float(ang(a[0], b[0])), exp2=(trPSP / m ** 2 * s) if m > 0 else np.inf,
+                             _v=u * m, _s=(1 / a[1] + 1 / a[2], 1 / b[1] + 1 / b[2])))
+    df = pd.DataFrame(rows)
+    # sampling-only null, vectorised per pair
+    pv = np.empty(len(df))
+    for i, (v, (s1, s2), o) in enumerate(zip(df._v, df._s, df.obs)):
+        e1 = rng.standard_normal((NULL, tc.D)) * sd * np.sqrt(s1); e2 = rng.standard_normal((NULL, tc.D)) * sd * np.sqrt(s2)
+        pv[i] = (1 + np.sum(ang(v + e1, v + e2) >= o)) / (NULL + 1)
+    df["p_sampling"] = pv; df["ratio"] = df.obs ** 2 / df.exp2
+    df = df.drop(columns=["_v", "_s"])
+    df.to_csv(os.path.join(OUT, "tahoe_cross_plate_pairs.csv.gz"), index=False)
+
+    def summ(x):
+        return dict(pairs=int(len(x)), conditions=int(x[["drug", "dose", "line"]].drop_duplicates().shape[0]),
+                    median_obs_deg=round(float(np.degrees(np.median(x.obs))), 2) if len(x) else None,
+                    median_ratio_obs_over_expected=round(float(np.median(x.ratio)), 3) if len(x) else None,
+                    ratio_p10_p90=[round(float(np.percentile(x.ratio, q)), 3) for q in (10, 90)] if len(x) else None,
+                    pct_p_below_0p05=round(100 * float((x.p_sampling < 0.05).mean()), 1) if len(x) else None)
+    det = df[df.detectable]
+    strata = {}
+    for lab, lo, hi in (("rho2<0.3", 0, 0.3), ("0.3<=rho2<1", 0.3, 1), ("1<=rho2<3", 1, 3), ("rho2>=3", 3, np.inf)):
+        strata[lab] = summ(det[(det.rho2 >= lo) & (det.rho2 < hi)])
+    out = dict(generator="scripts/revision/tahoe_cross_plate.py", null_draws=NULL,
+               drug_dose_combinations=n_combo, combinations_on_multiple_plates=n_multi,
+               pct_single_plate=round(100 * (1 - n_multi / n_combo), 1),
+               conditions_on_multiple_plates=int(len(multi)), all_pairs=summ(df), detectable_pairs=summ(det),
+               by_signal_to_noise=strata)
+    json.dump(out, open(os.path.join(OUT, "tahoe_cross_plate.json"), "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()
