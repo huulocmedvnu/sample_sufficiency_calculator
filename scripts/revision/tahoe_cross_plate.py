@@ -88,12 +88,12 @@ def main():
     # decomposition: a shift shared by every condition of a (plate pair, line) comes from the two plates'
     # vehicle references (and any plate-wide effect); the rest is specific to the condition.
     D_all = np.stack(df._d.values); grp = (df.plate1 + "|" + df.plate2 + "|" + df.line).values
-    shared_sq, resid_sq, ng = [], [], 0
+    shared_sq, resid_sq, ng, sizes = [], [], 0, []
     for gk in np.unique(grp):
         ii = np.where(grp == gk)[0]
         if len(ii) < 10:
             continue
-        ng += 1
+        ng += 1; sizes.append(len(ii))
         mean_d = D_all[ii].mean(0)
         s_bar = np.mean([df._s.values[i][0] + df._s.values[i][1] for i in ii])
         shared_sq.append(float(mean_d @ mean_d) - float(ell.sum()) * s_bar / len(ii))
@@ -101,7 +101,9 @@ def main():
         resid_sq.extend((np.einsum("ij,ij->i", r, r) * len(ii) / (len(ii) - 1)
                          - float(ell.sum()) * np.array([df._s.values[i][0] + df._s.values[i][1] for i in ii])).tolist())
     decomposition = dict(groups_plate_pair_line=ng,
-                         shared_component_tr=round(max(float(np.mean(shared_sq)), 0.0) / 2.0, 4),
+                         # the condition-specific part contributes resid/n to the squared mean difference
+                         shared_component_tr=round(max(float(np.mean(shared_sq)) -
+                                                       float(np.mean(resid_sq)) * float(np.mean(1.0 / np.array(sizes))), 0.0) / 2.0, 4),
                          condition_specific_tr=round(max(float(np.mean(resid_sq)), 0.0) / 2.0, 4),
                          condition_specific_tr_median=round(float(np.median(resid_sq)) / 2.0, 4),
                          note="per-plate variance traces; shared = common to all conditions of a plate pair and line")
