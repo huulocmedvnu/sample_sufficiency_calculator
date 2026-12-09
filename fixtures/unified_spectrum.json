@@ -67,7 +67,17 @@
    "name": "Orion HCT116",
    "modality": "genetic",
    "control_type": "shared NTC pool",
-   "unit": "gene \u00d7 line"
+   "unit": "gene \u00d7 line",
+   "table3": {
+    "detectable_pct": 14.7,
+    "det_pct_over": 0.0,
+    "det_pct_under": 100.0,
+    "det_median_n_star": 4969,
+    "det_median_deficit": 35.4,
+    "pct_infinite_among_detectable": 0.0,
+    "pct_infinite_among_all": 51.1,
+    "median_m_min": 0.16
+   }
   },
   {
    "n_conditions": 17856,
@@ -90,7 +100,17 @@
    "name": "Orion HEK293T",
    "modality": "genetic",
    "control_type": "shared NTC pool",
-   "unit": "gene \u00d7 line"
+   "unit": "gene \u00d7 line",
+   "table3": {
+    "detectable_pct": 35.3,
+    "det_pct_over": 0.1,
+    "det_pct_under": 99.9,
+    "det_median_n_star": 3258,
+    "det_median_deficit": 17.5,
+    "pct_infinite_among_detectable": 0.0,
+    "pct_infinite_among_all": 36.3,
+    "median_m_min": 0.12
+   }
   },
   {
    "n_conditions": 2187,
@@ -113,7 +133,17 @@
    "name": "TRADE Jurkat",
    "modality": "genetic",
    "control_type": "shared NTC pool",
-   "unit": "gene \u00d7 line"
+   "unit": "gene \u00d7 line",
+   "table3": {
+    "detectable_pct": 70.6,
+    "det_pct_over": 1.2,
+    "det_pct_under": 98.8,
+    "det_median_n_star": 1115,
+    "det_median_deficit": 15.3,
+    "pct_infinite_among_detectable": 1.0,
+    "pct_infinite_among_all": 21.8,
+    "median_m_min": 0.78
+   }
   },
   {
    "n_conditions": 1883,
@@ -136,7 +166,17 @@
    "name": "TRADE HepG2",
    "modality": "genetic",
    "control_type": "shared NTC pool",
-   "unit": "gene \u00d7 line"
+   "unit": "gene \u00d7 line",
+   "table3": {
+    "detectable_pct": 60.9,
+    "det_pct_over": 4.4,
+    "det_pct_under": 95.6,
+    "det_median_n_star": 526,
+    "det_median_deficit": 9.3,
+    "pct_infinite_among_detectable": 2.0,
+    "pct_infinite_among_all": 35.1,
+    "median_m_min": 1.39
+   }
   }
  ],
  "sensitivity": {

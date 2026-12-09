@@ -1,5 +1,5 @@
 {
- "note": "Within-condition per-PC variance (diagonal Sigma) for the chemical atlases, computed from per-condition sufficient statistics (Tahoe from the cached PCA-coord memmap via scripts/tahoe_recompute/pass7_within_cov.py; EmeraldBay from its pseudobulk sumsq). Replaces the hardcoded scalar sigma2. sigma2 = mean(ell).",
+ "note": "Within-condition per-PC variance (diagonal Sigma) for the chemical atlases, from per-condition sufficient statistics. sigma2 = mean(ell). Replaces the hardcoded scalar.",
  "tahoe": {
   "sigma2": 0.9567,
   "ell": [

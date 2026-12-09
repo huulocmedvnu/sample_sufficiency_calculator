@@ -1,0 +1,57 @@
+{
+ "generator": "scripts/revision/tahoe_moa_targets.py",
+ "dose_uM": 5.0,
+ "reps": 50,
+ "permutations": 1000,
+ "nodes": 8950,
+ "drugs": 179,
+ "labels": 25,
+ "lines": 50,
+ "full_depth_top1_hit": 0.199,
+ "full_depth_top1_hit_loose_resolved": 0.2343,
+ "chance_top1": {
+  "mean": 0.0555,
+  "p2p5_p97p5": [
+   0.0365,
+   0.0792
+  ]
+ },
+ "targets": {
+  "0.1": {
+   "theta_deg": 5.7,
+   "nodes_resolved": 1525,
+   "nodes_pool_limited": 4637,
+   "treated_cells_used": 12340816,
+   "treated_cells_used_loose_resolved_nodes": 10694122,
+   "top1_hit_all": [
+    0.1985,
+    0.0008
+   ],
+   "top1_hit_loose_resolved": [
+    0.2337,
+    0.0011
+   ]
+  },
+  "0.3": {
+   "theta_deg": 17.2,
+   "nodes_resolved": 6346,
+   "nodes_pool_limited": 713,
+   "treated_cells_used": 4253293,
+   "treated_cells_used_loose_resolved_nodes": 2606599,
+   "top1_hit_all": [
+    0.1839,
+    0.0024
+   ],
+   "top1_hit_loose_resolved": [
+    0.2138,
+    0.0031
+   ]
+  }
+ },
+ "tight_target_unresolved": 7425,
+ "tight_target_fixable_by_larger_vehicle": 924,
+ "tight_target_not_fixable_with_acquired_treated_depth": 6020,
+ "vehicle_pool_needed_median": 7852.0,
+ "vehicle_pool_actual_median": 3002.0,
+ "vehicle_pool_fold_median": 2.52
+}

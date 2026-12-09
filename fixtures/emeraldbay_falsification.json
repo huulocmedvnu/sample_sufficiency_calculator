@@ -12,34 +12,34 @@
   "note": "within-condition is the plug-in; compare to 0.963 (full atlas) only when all 52 lines present"
  },
  "exp1_predicted_vs_realized": {
-  "pearson_loglog": 0.9482,
-  "powerlaw_exponent": 0.5518,
-  "powerlaw_coef": 2.5256,
-  "median_ratio_all": 0.3914,
-  "r2_median_all": 0.78709,
+  "pearson_loglog": 0.9484,
+  "powerlaw_exponent": 0.5525,
+  "powerlaw_coef": 2.51,
+  "median_ratio_all": 0.394,
+  "r2_median_all": 0.79366,
   "m_range": [
    0.231,
    5.89
   ],
   "snr_regime_threshold": 3.0,
   "n_in_regime": 4,
-  "median_ratio_in_regime": 0.9709,
-  "r2_median_in_regime": 0.99915,
+  "median_ratio_in_regime": 0.9629,
+  "r2_median_in_regime": 0.99864,
   "note": "in-regime (rho^2>=3) groups confirm the parameter-free slope to a few %; the low ratio over the whole population is the predicted low-SNR breakdown (see exp2), not a failure."
  },
  "exp2_breakdown": {
-  "spearman_deficit_vs_inv_rho2": 0.8174,
-  "median_ratio_hiSNR": 0.5079,
-  "median_ratio_loSNR": 0.2721,
+  "spearman_deficit_vs_inv_rho2": 0.8192,
+  "median_ratio_hiSNR": 0.5084,
+  "median_ratio_loSNR": 0.2771,
   "interpretation": "ratio->1 at high rho^2; deficit grows as rho^2 falls (predicted first-order breakdown)"
  },
  "exp3_two_halves": {
   "n_groups": 72,
   "sqrt2_target": 1.4142,
-  "median_ratio": 1.3574,
+  "median_ratio": 1.3619,
   "iqr": [
-   1.3153,
-   1.4263
+   1.32,
+   1.4405
   ]
  },
  "per_group_slope": [
@@ -50,9 +50,9 @@
    "m": 0.315,
    "rho2": 0.05,
    "pred_slope": 398.53768,
-   "fit_slope": 49.391679,
-   "ratio": 0.1239,
-   "r2": 0.02333
+   "fit_slope": 50.107551,
+   "ratio": 0.1257,
+   "r2": 0.05185
   },
   {
    "line": "AN3 CA",
@@ -61,9 +61,9 @@
    "m": 0.572,
    "rho2": 0.15,
    "pred_slope": 112.844714,
-   "fit_slope": 35.009853,
-   "ratio": 0.3102,
-   "r2": 0.67376
+   "fit_slope": 35.361963,
+   "ratio": 0.3134,
+   "r2": 0.72421
   },
   {
    "line": "AN3 CA",
@@ -72,9 +72,9 @@
    "m": 0.8413,
    "rho2": 0.33,
    "pred_slope": 54.852999,
-   "fit_slope": 26.666401,
-   "ratio": 0.4861,
-   "r2": 0.83621
+   "fit_slope": 27.248023,
+   "ratio": 0.4967,
+   "r2": 0.85061
   },
   {
    "line": "AN3 CA",
@@ -83,9 +83,9 @@
    "m": 3.1148,
    "rho2": 4.45,
    "pred_slope": 2.345224,
-   "fit_slope": 2.3102,
-   "ratio": 0.9851,
-   "r2": 0.99892
+   "fit_slope": 2.256382,
+   "ratio": 0.9621,
+   "r2": 0.99897
   },
   {
    "line": "AN3 CA",
@@ -94,9 +94,9 @@
    "m": 0.4099,
    "rho2": 0.09,
    "pred_slope": 223.940823,
-   "fit_slope": 44.323713,
-   "ratio": 0.1979,
-   "r2": 0.2587
+   "fit_slope": 45.130879,
+   "ratio": 0.2015,
+   "r2": 0.27695
   },
   {
    "line": "AN3 CA",
@@ -105,9 +105,9 @@
    "m": 0.7781,
    "rho2": 0.47,
    "pred_slope": 57.526482,
-   "fit_slope": 26.027447,
-   "ratio": 0.4524,
-   "r2": 0.83957
+   "fit_slope": 26.614812,
+   "ratio": 0.4627,
+   "r2": 0.85489
   },
   {
    "line": "AN3 CA",
@@ -116,9 +116,9 @@
    "m": 0.4666,
    "rho2": 0.11,
    "pred_slope": 163.706979,
-   "fit_slope": 39.968404,
-   "ratio": 0.2441,
-   "r2": 0.44814
+   "fit_slope": 41.433683,
+   "ratio": 0.2531,
+   "r2": 0.51996
   },
   {
    "line": "AN3 CA",
@@ -127,9 +127,9 @@
    "m": 0.4121,
    "rho2": 0.1,
    "pred_slope": 221.241126,
-   "fit_slope": 45.789516,
-   "ratio": 0.207,
-   "r2": 0.14682
+   "fit_slope": 45.577853,
+   "ratio": 0.206,
+   "r2": 0.28116
   },
   {
    "line": "AN3 CA",
@@ -138,9 +138,9 @@
    "m": 0.5701,
    "rho2": 0.2,
    "pred_slope": 112.377226,
-   "fit_slope": 38.086682,
-   "ratio": 0.3389,
-   "r2": 0.48542
+   "fit_slope": 37.667202,
+   "ratio": 0.3352,
+   "r2": 0.52827
   },
   {
    "line": "AN3 CA",
@@ -149,9 +149,9 @@
    "m": 1.1839,
    "rho2": 0.59,
    "pred_slope": 24.428931,
-   "fit_slope": 17.245816,
-   "ratio": 0.706,
-   "r2": 0.96938
+   "fit_slope": 16.662304,
+   "ratio": 0.6821,
+   "r2": 0.96442
   },
   {
    "line": "AN3 CA",
@@ -160,9 +160,9 @@
    "m": 1.768,
    "rho2": 1.47,
    "pred_slope": 10.201922,
-   "fit_slope": 8.587427,
-   "ratio": 0.8417,
-   "r2": 0.99473
+   "fit_slope": 8.184767,
+   "ratio": 0.8023,
+   "r2": 0.98455
   },
   {
    "line": "AN3 CA",
@@ -171,9 +171,9 @@
    "m": 0.6859,
    "rho2": 0.23,
    "pred_slope": 85.354219,
-   "fit_slope": 32.293925,
-   "ratio": 0.3784,
-   "r2": 0.78709
+   "fit_slope": 32.773602,
+   "ratio": 0.384,
+   "r2": 0.80807
   },
   {
    "line": "AN3 CA",
@@ -182,9 +182,9 @@
    "m": 0.5207,
    "rho2": 0.15,
    "pred_slope": 136.446295,
-   "fit_slope": 38.884422,
-   "ratio": 0.285,
-   "r2": 0.56649
+   "fit_slope": 38.915556,
+   "ratio": 0.2852,
+   "r2": 0.53433
   },
   {
    "line": "AN3 CA",
@@ -193,9 +193,9 @@
    "m": 0.8151,
    "rho2": 0.29,
    "pred_slope": 60.06462,
-   "fit_slope": 28.127532,
-   "ratio": 0.4683,
-   "r2": 0.8496
+   "fit_slope": 28.238458,
+   "ratio": 0.4701,
+   "r2": 0.81687
   },
   {
    "line": "AN3 CA",
@@ -204,9 +204,9 @@
    "m": 0.9014,
    "rho2": 0.28,
    "pred_slope": 38.203109,
-   "fit_slope": 22.605029,
-   "ratio": 0.5917,
-   "r2": 0.88415
+   "fit_slope": 22.657852,
+   "ratio": 0.5931,
+   "r2": 0.90207
   },
   {
    "line": "AN3 CA",
@@ -215,9 +215,9 @@
    "m": 0.7315,
    "rho2": 0.45,
    "pred_slope": 72.983844,
-   "fit_slope": 30.082192,
-   "ratio": 0.4122,
-   "r2": 0.76936
+   "fit_slope": 30.162296,
+   "ratio": 0.4133,
+   "r2": 0.73236
   },
   {
    "line": "AN3 CA",
@@ -226,9 +226,9 @@
    "m": 0.652,
    "rho2": 0.21,
    "pred_slope": 82.124709,
-   "fit_slope": 31.500311,
-   "ratio": 0.3836,
-   "r2": 0.77533
+   "fit_slope": 31.886861,
+   "ratio": 0.3883,
+   "r2": 0.80375
   },
   {
    "line": "AN3 CA",
@@ -237,9 +237,9 @@
    "m": 0.5288,
    "rho2": 0.17,
    "pred_slope": 136.933099,
-   "fit_slope": 37.716743,
-   "ratio": 0.2754,
-   "r2": 0.64976
+   "fit_slope": 38.32056,
+   "ratio": 0.2798,
+   "r2": 0.65437
   },
   {
    "line": "AN3 CA",
@@ -248,9 +248,9 @@
    "m": 0.6535,
    "rho2": 0.15,
    "pred_slope": 87.735803,
-   "fit_slope": 34.083786,
-   "ratio": 0.3885,
-   "r2": 0.77796
+   "fit_slope": 34.343929,
+   "ratio": 0.3914,
+   "r2": 0.78992
   },
   {
    "line": "AN3 CA",
@@ -259,9 +259,9 @@
    "m": 0.6737,
    "rho2": 0.13,
    "pred_slope": 74.576549,
-   "fit_slope": 31.373258,
-   "ratio": 0.4207,
-   "r2": 0.81926
+   "fit_slope": 31.361742,
+   "ratio": 0.4205,
+   "r2": 0.82335
   },
   {
    "line": "BT-474",
@@ -270,9 +270,9 @@
    "m": 0.3174,
    "rho2": 0.06,
    "pred_slope": 375.012897,
-   "fit_slope": 46.887563,
-   "ratio": 0.125,
-   "r2": 0.28026
+   "fit_slope": 47.623879,
+   "ratio": 0.127,
+   "r2": 0.30442
   },
   {
    "line": "BT-474",
@@ -281,9 +281,9 @@
    "m": 0.7778,
    "rho2": 0.14,
    "pred_slope": 54.093205,
-   "fit_slope": 27.126061,
-   "ratio": 0.5015,
-   "r2": 0.89339
+   "fit_slope": 27.567323,
+   "ratio": 0.5096,
+   "r2": 0.92004
   },
   {
    "line": "BT-474",
@@ -292,9 +292,9 @@
    "m": 1.4251,
    "rho2": 0.83,
    "pred_slope": 16.866133,
-   "fit_slope": 12.248331,
-   "ratio": 0.7262,
-   "r2": 0.97915
+   "fit_slope": 12.503549,
+   "ratio": 0.7413,
+   "r2": 0.98674
   },
   {
    "line": "BT-474",
@@ -303,9 +303,9 @@
    "m": 3.3453,
    "rho2": 21.88,
    "pred_slope": 1.780385,
-   "fit_slope": 1.703453,
-   "ratio": 0.9568,
-   "r2": 0.99938
+   "fit_slope": 1.715556,
+   "ratio": 0.9636,
+   "r2": 0.99673
   },
   {
    "line": "BT-474",
@@ -314,9 +314,9 @@
    "m": 0.3853,
    "rho2": 0.04,
    "pred_slope": 215.959951,
-   "fit_slope": 45.899059,
-   "ratio": 0.2125,
-   "r2": 0.46199
+   "fit_slope": 45.022854,
+   "ratio": 0.2085,
+   "r2": 0.3777
   },
   {
    "line": "BT-474",
@@ -325,9 +325,9 @@
    "m": 1.0041,
    "rho2": 1.21,
    "pred_slope": 34.57378,
-   "fit_slope": 18.806363,
-   "ratio": 0.5439,
-   "r2": 0.92721
+   "fit_slope": 19.074605,
+   "ratio": 0.5517,
+   "r2": 0.93598
   },
   {
    "line": "BT-474",
@@ -336,9 +336,9 @@
    "m": 0.9795,
    "rho2": 0.87,
    "pred_slope": 33.252453,
-   "fit_slope": 19.573393,
-   "ratio": 0.5886,
-   "r2": 0.92603
+   "fit_slope": 19.551684,
+   "ratio": 0.588,
+   "r2": 0.93118
   },
   {
    "line": "BT-474",
@@ -347,9 +347,9 @@
    "m": 0.4278,
    "rho2": 0.1,
    "pred_slope": 183.080263,
-   "fit_slope": 41.724461,
-   "ratio": 0.2279,
-   "r2": 0.58607
+   "fit_slope": 42.041032,
+   "ratio": 0.2296,
+   "r2": 0.58111
   },
   {
    "line": "BT-474",
@@ -358,9 +358,9 @@
    "m": 0.3039,
    "rho2": 0.07,
    "pred_slope": 372.020331,
-   "fit_slope": 50.229112,
-   "ratio": 0.135,
-   "r2": 0.0316
+   "fit_slope": 49.534687,
+   "ratio": 0.1332,
+   "r2": 0.02884
   },
   {
    "line": "BT-474",
@@ -369,9 +369,9 @@
    "m": 0.5828,
    "rho2": 0.19,
    "pred_slope": 97.889131,
-   "fit_slope": 34.393208,
-   "ratio": 0.3513,
-   "r2": 0.76106
+   "fit_slope": 33.284726,
+   "ratio": 0.34,
+   "r2": 0.70158
   },
   {
    "line": "BT-474",
@@ -380,9 +380,9 @@
    "m": 0.6461,
    "rho2": 0.21,
    "pred_slope": 78.459751,
-   "fit_slope": 30.094886,
-   "ratio": 0.3836,
-   "r2": 0.82791
+   "fit_slope": 30.049333,
+   "ratio": 0.383,
+   "r2": 0.82508
   },
   {
    "line": "BT-474",
@@ -391,9 +391,9 @@
    "m": 1.4318,
    "rho2": 1.02,
    "pred_slope": 15.14581,
-   "fit_slope": 11.757494,
-   "ratio": 0.7763,
-   "r2": 0.98818
+   "fit_slope": 11.883584,
+   "ratio": 0.7846,
+   "r2": 0.98941
   },
   {
    "line": "BT-474",
@@ -402,9 +402,9 @@
    "m": 0.463,
    "rho2": 0.06,
    "pred_slope": 168.784986,
-   "fit_slope": 41.754805,
-   "ratio": 0.2474,
-   "r2": 0.61174
+   "fit_slope": 41.130014,
+   "ratio": 0.2437,
+   "r2": 0.59334
   },
   {
    "line": "BT-474",
@@ -413,9 +413,9 @@
    "m": 1.3706,
    "rho2": 0.6,
    "pred_slope": 16.293925,
-   "fit_slope": 12.947395,
-   "ratio": 0.7946,
-   "r2": 0.98613
+   "fit_slope": 12.766588,
+   "ratio": 0.7835,
+   "r2": 0.97682
   },
   {
    "line": "BT-474",
@@ -424,9 +424,9 @@
    "m": 0.7972,
    "rho2": 0.28,
    "pred_slope": 56.228969,
-   "fit_slope": 27.242418,
-   "ratio": 0.4845,
-   "r2": 0.80867
+   "fit_slope": 27.108957,
+   "ratio": 0.4821,
+   "r2": 0.82018
   },
   {
    "line": "BT-474",
@@ -435,9 +435,9 @@
    "m": 0.5664,
    "rho2": 0.16,
    "pred_slope": 100.682602,
-   "fit_slope": 32.065001,
-   "ratio": 0.3185,
-   "r2": 0.77909
+   "fit_slope": 33.135095,
+   "ratio": 0.3291,
+   "r2": 0.78913
   },
   {
    "line": "BT-474",
@@ -446,9 +446,9 @@
    "m": 0.7145,
    "rho2": 0.24,
    "pred_slope": 71.903657,
-   "fit_slope": 30.696788,
-   "ratio": 0.4269,
-   "r2": 0.84392
+   "fit_slope": 30.19209,
+   "ratio": 0.4199,
+   "r2": 0.83921
   },
   {
    "line": "BT-474",
@@ -457,9 +457,9 @@
    "m": 1.0806,
    "rho2": 0.34,
    "pred_slope": 26.290784,
-   "fit_slope": 17.934906,
-   "ratio": 0.6822,
-   "r2": 0.97312
+   "fit_slope": 18.012663,
+   "ratio": 0.6851,
+   "r2": 0.96471
   },
   {
    "line": "BT-474",
@@ -468,9 +468,9 @@
    "m": 0.8362,
    "rho2": 0.46,
    "pred_slope": 49.024777,
-   "fit_slope": 24.360029,
-   "ratio": 0.4969,
-   "r2": 0.87244
+   "fit_slope": 25.095932,
+   "ratio": 0.5119,
+   "r2": 0.89547
   },
   {
    "line": "BT-474",
@@ -479,9 +479,9 @@
    "m": 0.7988,
    "rho2": 0.15,
    "pred_slope": 58.751074,
-   "fit_slope": 28.70121,
-   "ratio": 0.4885,
-   "r2": 0.83965
+   "fit_slope": 28.169999,
+   "ratio": 0.4795,
+   "r2": 0.83199
   },
   {
    "line": "BT-474",
@@ -490,9 +490,9 @@
    "m": 0.9833,
    "rho2": 0.43,
    "pred_slope": 36.012527,
-   "fit_slope": 20.603864,
-   "ratio": 0.5721,
-   "r2": 0.92872
+   "fit_slope": 20.345331,
+   "ratio": 0.565,
+   "r2": 0.94019
   },
   {
    "line": "BT-474",
@@ -501,9 +501,9 @@
    "m": 0.9586,
    "rho2": 0.64,
    "pred_slope": 32.548143,
-   "fit_slope": 19.233626,
-   "ratio": 0.5909,
-   "r2": 0.93365
+   "fit_slope": 19.093522,
+   "ratio": 0.5866,
+   "r2": 0.92869
   },
   {
    "line": "BT-474",
@@ -512,9 +512,9 @@
    "m": 0.4152,
    "rho2": 0.11,
    "pred_slope": 210.730538,
-   "fit_slope": 43.070836,
-   "ratio": 0.2044,
-   "r2": 0.60709
+   "fit_slope": 41.837232,
+   "ratio": 0.1985,
+   "r2": 0.55509
   },
   {
    "line": "BT-474",
@@ -523,9 +523,9 @@
    "m": 1.1014,
    "rho2": 0.51,
    "pred_slope": 29.489458,
-   "fit_slope": 18.400645,
-   "ratio": 0.624,
-   "r2": 0.94729
+   "fit_slope": 18.134991,
+   "ratio": 0.615,
+   "r2": 0.9468
   },
   {
    "line": "BT-474",
@@ -534,9 +534,9 @@
    "m": 0.7102,
    "rho2": 0.15,
    "pred_slope": 72.695947,
-   "fit_slope": 30.17224,
-   "ratio": 0.415,
-   "r2": 0.81755
+   "fit_slope": 29.873162,
+   "ratio": 0.4109,
+   "r2": 0.80195
   },
   {
    "line": "BT-474",
@@ -545,9 +545,9 @@
    "m": 0.5698,
    "rho2": 0.17,
    "pred_slope": 107.330709,
-   "fit_slope": 34.282701,
-   "ratio": 0.3194,
-   "r2": 0.74825
+   "fit_slope": 33.608014,
+   "ratio": 0.3131,
+   "r2": 0.73139
   },
   {
    "line": "HEC-1-A",
@@ -556,9 +556,9 @@
    "m": 0.2306,
    "rho2": 0.03,
    "pred_slope": 773.829591,
-   "fit_slope": 54.434525,
-   "ratio": 0.0703,
-   "r2": -0.22413
+   "fit_slope": 54.825162,
+   "ratio": 0.0708,
+   "r2": -0.20726
   },
   {
    "line": "HEC-1-A",
@@ -567,9 +567,9 @@
    "m": 0.6602,
    "rho2": 0.13,
    "pred_slope": 87.009821,
-   "fit_slope": 32.748102,
-   "ratio": 0.3764,
-   "r2": 0.87009
+   "fit_slope": 32.186269,
+   "ratio": 0.3699,
+   "r2": 0.85528
   },
   {
    "line": "HEC-1-A",
@@ -578,9 +578,9 @@
    "m": 1.0092,
    "rho2": 0.52,
    "pred_slope": 39.881878,
-   "fit_slope": 21.333319,
+   "fit_slope": 21.332655,
    "ratio": 0.5349,
-   "r2": 0.92392
+   "r2": 0.92736
   },
   {
    "line": "HEC-1-A",
@@ -589,9 +589,9 @@
    "m": 3.5778,
    "rho2": 8.79,
    "pred_slope": 1.845448,
-   "fit_slope": 1.744776,
-   "ratio": 0.9454,
-   "r2": 0.99787
+   "fit_slope": 1.768759,
+   "ratio": 0.9584,
+   "r2": 0.99831
   },
   {
    "line": "HEC-1-A",
@@ -600,9 +600,9 @@
    "m": 0.3459,
    "rho2": 0.08,
    "pred_slope": 330.724891,
-   "fit_slope": 47.580007,
-   "ratio": 0.1439,
-   "r2": 0.18086
+   "fit_slope": 46.696888,
+   "ratio": 0.1412,
+   "r2": 0.14333
   },
   {
    "line": "HEC-1-A",
@@ -611,9 +611,9 @@
    "m": 1.005,
    "rho2": 0.39,
    "pred_slope": 43.565491,
-   "fit_slope": 22.735504,
-   "ratio": 0.5219,
-   "r2": 0.92277
+   "fit_slope": 23.029594,
+   "ratio": 0.5286,
+   "r2": 0.90964
   },
   {
    "line": "HEC-1-A",
@@ -622,9 +622,9 @@
    "m": 1.5836,
    "rho2": 0.79,
    "pred_slope": 13.795871,
-   "fit_slope": 11.004478,
-   "ratio": 0.7977,
-   "r2": 0.9857
+   "fit_slope": 11.040751,
+   "ratio": 0.8003,
+   "r2": 0.99069
   },
   {
    "line": "HEC-1-A",
@@ -633,9 +633,9 @@
    "m": 0.415,
    "rho2": 0.08,
    "pred_slope": 222.076174,
-   "fit_slope": 43.827429,
-   "ratio": 0.1974,
-   "r2": 0.49554
+   "fit_slope": 43.363218,
+   "ratio": 0.1953,
+   "r2": 0.47037
   },
   {
    "line": "HEC-1-A",
@@ -644,9 +644,9 @@
    "m": 0.3115,
    "rho2": 0.04,
    "pred_slope": 387.219906,
-   "fit_slope": 50.466985,
+   "fit_slope": 50.463743,
    "ratio": 0.1303,
-   "r2": -0.01971
+   "r2": -0.01353
   },
   {
    "line": "HEC-1-A",
@@ -655,9 +655,9 @@
    "m": 0.5165,
    "rho2": 0.14,
    "pred_slope": 147.051884,
-   "fit_slope": 39.781974,
-   "ratio": 0.2705,
-   "r2": 0.60922
+   "fit_slope": 38.818878,
+   "ratio": 0.264,
+   "r2": 0.52825
   },
   {
    "line": "HEC-1-A",
@@ -666,9 +666,9 @@
    "m": 0.8848,
    "rho2": 0.2,
    "pred_slope": 49.396289,
-   "fit_slope": 24.842087,
-   "ratio": 0.5029,
-   "r2": 0.87078
+   "fit_slope": 24.649185,
+   "ratio": 0.499,
+   "r2": 0.85867
   },
   {
    "line": "HEC-1-A",
@@ -677,9 +677,9 @@
    "m": 1.3579,
    "rho2": 0.44,
    "pred_slope": 19.929371,
-   "fit_slope": 14.337948,
-   "ratio": 0.7194,
-   "r2": 0.94946
+   "fit_slope": 14.009435,
+   "ratio": 0.703,
+   "r2": 0.93679
   },
   {
    "line": "HEC-1-A",
@@ -688,9 +688,9 @@
    "m": 0.3644,
    "rho2": 0.06,
    "pred_slope": 313.019479,
-   "fit_slope": 48.02729,
-   "ratio": 0.1534,
-   "r2": 0.21711
+   "fit_slope": 47.972629,
+   "ratio": 0.1533,
+   "r2": 0.17911
   },
   {
    "line": "HEC-1-A",
@@ -699,9 +699,9 @@
    "m": 0.7873,
    "rho2": 0.23,
    "pred_slope": 59.119452,
-   "fit_slope": 27.473309,
-   "ratio": 0.4647,
-   "r2": 0.82126
+   "fit_slope": 27.846895,
+   "ratio": 0.471,
+   "r2": 0.84445
   },
   {
    "line": "HEC-1-A",
@@ -710,9 +710,9 @@
    "m": 0.541,
    "rho2": 0.2,
    "pred_slope": 129.611363,
-   "fit_slope": 38.318046,
-   "ratio": 0.2956,
-   "r2": 0.43928
+   "fit_slope": 38.167566,
+   "ratio": 0.2945,
+   "r2": 0.43366
   },
   {
    "line": "HEC-1-A",
@@ -721,9 +721,9 @@
    "m": 0.5681,
    "rho2": 0.12,
    "pred_slope": 113.462675,
-   "fit_slope": 34.425983,
-   "ratio": 0.3034,
-   "r2": 0.69521
+   "fit_slope": 34.406742,
+   "ratio": 0.3032,
+   "r2": 0.67497
   },
   {
    "line": "HEC-1-A",
@@ -732,9 +732,9 @@
    "m": 0.7157,
    "rho2": 0.31,
    "pred_slope": 82.317131,
-   "fit_slope": 30.642707,
-   "ratio": 0.3723,
-   "r2": 0.77574
+   "fit_slope": 31.098935,
+   "ratio": 0.3778,
+   "r2": 0.78241
   },
   {
    "line": "HEC-1-A",
@@ -743,9 +743,9 @@
    "m": 0.7808,
    "rho2": 0.22,
    "pred_slope": 62.311599,
-   "fit_slope": 27.849679,
-   "ratio": 0.4469,
-   "r2": 0.84015
+   "fit_slope": 28.415173,
+   "ratio": 0.456,
+   "r2": 0.87036
   },
   {
    "line": "HEC-1-A",
@@ -754,9 +754,9 @@
    "m": 0.8299,
    "rho2": 0.32,
    "pred_slope": 51.82154,
-   "fit_slope": 25.460315,
-   "ratio": 0.4913,
-   "r2": 0.84854
+   "fit_slope": 26.076609,
+   "ratio": 0.5032,
+   "r2": 0.87277
   },
   {
    "line": "HEC-1-A",
@@ -765,9 +765,9 @@
    "m": 0.7861,
    "rho2": 0.23,
    "pred_slope": 62.307404,
-   "fit_slope": 28.37279,
-   "ratio": 0.4554,
-   "r2": 0.84539
+   "fit_slope": 28.544158,
+   "ratio": 0.4581,
+   "r2": 0.87754
   },
   {
    "line": "HEC-1-A",
@@ -776,9 +776,9 @@
    "m": 0.8138,
    "rho2": 0.51,
    "pred_slope": 65.896111,
-   "fit_slope": 27.89156,
-   "ratio": 0.4233,
-   "r2": 0.84391
+   "fit_slope": 27.365069,
+   "ratio": 0.4153,
+   "r2": 0.84869
   },
   {
    "line": "HEC-1-A",
@@ -787,9 +787,9 @@
    "m": 0.8866,
    "rho2": 0.71,
    "pred_slope": 47.876368,
-   "fit_slope": 23.774489,
-   "ratio": 0.4966,
-   "r2": 0.88508
+   "fit_slope": 23.595386,
+   "ratio": 0.4928,
+   "r2": 0.86323
   },
   {
    "line": "HEC-1-A",
@@ -798,9 +798,9 @@
    "m": 0.3949,
    "rho2": 0.09,
    "pred_slope": 261.167405,
-   "fit_slope": 43.776936,
-   "ratio": 0.1676,
-   "r2": 0.42549
+   "fit_slope": 45.287763,
+   "ratio": 0.1734,
+   "r2": 0.45756
   },
   {
    "line": "HEC-1-A",
@@ -809,9 +809,9 @@
    "m": 0.9185,
    "rho2": 0.68,
    "pred_slope": 47.913133,
-   "fit_slope": 23.278949,
-   "ratio": 0.4859,
-   "r2": 0.88456
+   "fit_slope": 23.283515,
+   "ratio": 0.486,
+   "r2": 0.87898
   },
   {
    "line": "HEC-1-A",
@@ -820,9 +820,9 @@
    "m": 0.6321,
    "rho2": 0.13,
    "pred_slope": 89.796706,
-   "fit_slope": 33.835517,
-   "ratio": 0.3768,
-   "r2": 0.82303
+   "fit_slope": 32.634741,
+   "ratio": 0.3634,
+   "r2": 0.77243
   },
   {
    "line": "HEC-1-A",
@@ -831,9 +831,9 @@
    "m": 0.5216,
    "rho2": 0.09,
    "pred_slope": 142.926507,
-   "fit_slope": 38.602355,
-   "ratio": 0.2701,
-   "r2": 0.67894
+   "fit_slope": 40.149572,
+   "ratio": 0.2809,
+   "r2": 0.71032
   },
   {
    "line": "HS-578T",
@@ -842,9 +842,9 @@
    "m": 0.3893,
    "rho2": 0.03,
    "pred_slope": 351.530144,
-   "fit_slope": 48.396601,
-   "ratio": 0.1377,
-   "r2": 0.30586
+   "fit_slope": 47.57788,
+   "ratio": 0.1353,
+   "r2": 0.31202
   },
   {
    "line": "HS-578T",
@@ -853,9 +853,9 @@
    "m": 0.6556,
    "rho2": 0.21,
    "pred_slope": 124.36433,
-   "fit_slope": 34.969083,
-   "ratio": 0.2812,
-   "r2": 0.72853
+   "fit_slope": 35.070684,
+   "ratio": 0.282,
+   "r2": 0.73409
   },
   {
    "line": "HS-578T",
@@ -864,9 +864,9 @@
    "m": 1.1558,
    "rho2": 0.25,
    "pred_slope": 40.503844,
-   "fit_slope": 22.401471,
-   "ratio": 0.5531,
-   "r2": 0.93141
+   "fit_slope": 22.033181,
+   "ratio": 0.544,
+   "r2": 0.93379
   },
   {
    "line": "HS-578T",
@@ -875,9 +875,9 @@
    "m": 5.8903,
    "rho2": 8.48,
    "pred_slope": 0.918452,
-   "fit_slope": 0.944169,
-   "ratio": 1.028,
-   "r2": 0.99977
+   "fit_slope": 0.935422,
+   "ratio": 1.0185,
+   "r2": 0.99903
   },
   {
    "line": "HS-578T",
@@ -886,9 +886,9 @@
    "m": 0.4425,
    "rho2": 0.07,
    "pred_slope": 279.039905,
-   "fit_slope": 46.705952,
-   "ratio": 0.1674,
-   "r2": 0.35842
+   "fit_slope": 46.861691,
+   "ratio": 0.1679,
+   "r2": 0.31665
   },
   {
    "line": "HS-578T",
@@ -897,9 +897,9 @@
    "m": 1.0552,
    "rho2": 0.51,
    "pred_slope": 46.992302,
-   "fit_slope": 24.100133,
-   "ratio": 0.5129,
-   "r2": 0.90669
+   "fit_slope": 23.729043,
+   "ratio": 0.505,
+   "r2": 0.89598
   },
   {
    "line": "HS-578T",
@@ -908,9 +908,9 @@
    "m": 0.914,
    "rho2": 0.18,
    "pred_slope": 59.835733,
-   "fit_slope": 28.219624,
-   "ratio": 0.4716,
-   "r2": 0.79371
+   "fit_slope": 28.418999,
+   "ratio": 0.475,
+   "r2": 0.76793
   },
   {
    "line": "HS-578T",
@@ -919,9 +919,9 @@
    "m": 0.4178,
    "rho2": 0.04,
    "pred_slope": 297.984508,
-   "fit_slope": 47.080375,
-   "ratio": 0.158,
-   "r2": 0.29882
+   "fit_slope": 48.1257,
+   "ratio": 0.1615,
+   "r2": 0.33462
   },
   {
    "line": "HS-578T",
@@ -930,9 +930,9 @@
    "m": 0.5099,
    "rho2": 0.11,
    "pred_slope": 206.358858,
-   "fit_slope": 42.993105,
-   "ratio": 0.2083,
-   "r2": 0.42315
+   "fit_slope": 42.155633,
+   "ratio": 0.2043,
+   "r2": 0.40212
   },
   {
    "line": "HS-578T",
@@ -941,9 +941,9 @@
    "m": 0.579,
    "rho2": 0.09,
    "pred_slope": 149.40036,
-   "fit_slope": 41.012115,
-   "ratio": 0.2745,
-   "r2": 0.57643
+   "fit_slope": 41.401633,
+   "ratio": 0.2771,
+   "r2": 0.59506
   },
   {
    "line": "HS-578T",
@@ -952,9 +952,9 @@
    "m": 0.844,
    "rho2": 0.31,
    "pred_slope": 77.54492,
-   "fit_slope": 29.421408,
-   "ratio": 0.3794,
-   "r2": 0.80494
+   "fit_slope": 29.360718,
+   "ratio": 0.3786,
+   "r2": 0.78901
   },
   {
    "line": "HS-578T",
@@ -963,9 +963,9 @@
    "m": 1.9576,
    "rho2": 1.2,
    "pred_slope": 12.807847,
-   "fit_slope": 9.947782,
-   "ratio": 0.7767,
-   "r2": 0.97911
+   "fit_slope": 9.741556,
+   "ratio": 0.7606,
+   "r2": 0.97847
   },
   {
    "line": "HS-578T",
@@ -974,9 +974,9 @@
    "m": 0.4105,
    "rho2": 0.07,
    "pred_slope": 323.702614,
-   "fit_slope": 47.956658,
-   "ratio": 0.1482,
-   "r2": 0.23818
+   "fit_slope": 46.874688,
+   "ratio": 0.1448,
+   "r2": 0.15107
   },
   {
    "line": "HS-578T",
@@ -985,9 +985,9 @@
    "m": 1.1174,
    "rho2": 0.43,
    "pred_slope": 42.40774,
-   "fit_slope": 22.810722,
-   "ratio": 0.5379,
-   "r2": 0.90459
+   "fit_slope": 22.454522,
+   "ratio": 0.5295,
+   "r2": 0.89787
   },
   {
    "line": "HS-578T",
@@ -996,9 +996,9 @@
    "m": 0.8427,
    "rho2": 0.41,
    "pred_slope": 72.828567,
-   "fit_slope": 29.609658,
-   "ratio": 0.4066,
-   "r2": 0.71366
+   "fit_slope": 29.087159,
+   "ratio": 0.3994,
+   "r2": 0.66274
   },
   {
    "line": "HS-578T",
@@ -1007,9 +1007,9 @@
    "m": 0.5226,
    "rho2": 0.14,
    "pred_slope": 191.257089,
-   "fit_slope": 41.188988,
-   "ratio": 0.2154,
-   "r2": 0.577
+   "fit_slope": 41.298991,
+   "ratio": 0.2159,
+   "r2": 0.55554
   },
   {
    "line": "HS-578T",
@@ -1018,9 +1018,9 @@
    "m": 0.8555,
    "rho2": 0.31,
    "pred_slope": 75.237077,
-   "fit_slope": 28.885466,
-   "ratio": 0.3839,
-   "r2": 0.78221
+   "fit_slope": 29.642711,
+   "ratio": 0.394,
+   "r2": 0.81335
   },
   {
    "line": "HS-578T",
@@ -1029,9 +1029,9 @@
    "m": 1.3905,
    "rho2": 0.4,
    "pred_slope": 27.761332,
-   "fit_slope": 17.595294,
-   "ratio": 0.6338,
-   "r2": 0.92673
+   "fit_slope": 17.824021,
+   "ratio": 0.642,
+   "r2": 0.95548
   },
   {
    "line": "HS-578T",
@@ -1040,9 +1040,9 @@
    "m": 0.8921,
    "rho2": 0.42,
    "pred_slope": 69.3822,
-   "fit_slope": 28.678209,
-   "ratio": 0.4133,
-   "r2": 0.80626
+   "fit_slope": 28.441506,
+   "ratio": 0.4099,
+   "r2": 0.76813
   },
   {
    "line": "HS-578T",
@@ -1051,9 +1051,9 @@
    "m": 0.853,
    "rho2": 0.13,
    "pred_slope": 71.945542,
-   "fit_slope": 31.488818,
-   "ratio": 0.4377,
-   "r2": 0.80725
+   "fit_slope": 31.115945,
+   "ratio": 0.4325,
+   "r2": 0.81495
   },
   {
    "line": "HS-578T",
@@ -1062,9 +1062,9 @@
    "m": 0.5913,
    "rho2": 0.16,
    "pred_slope": 159.171874,
-   "fit_slope": 39.702272,
-   "ratio": 0.2494,
-   "r2": 0.57194
+   "fit_slope": 38.647436,
+   "ratio": 0.2428,
+   "r2": 0.49838
   },
   {
    "line": "HS-578T",
@@ -1073,9 +1073,9 @@
    "m": 1.3446,
    "rho2": 0.49,
    "pred_slope": 28.498165,
-   "fit_slope": 19.128676,
-   "ratio": 0.6712,
-   "r2": 0.9624
+   "fit_slope": 18.207671,
+   "ratio": 0.6389,
+   "r2": 0.9505
   },
   {
    "line": "HS-578T",
@@ -1084,9 +1084,9 @@
    "m": 0.6419,
    "rho2": 0.07,
    "pred_slope": 121.447362,
-   "fit_slope": 37.892098,
-   "ratio": 0.312,
-   "r2": 0.73137
+   "fit_slope": 38.718694,
+   "ratio": 0.3188,
+   "r2": 0.75866
   },
   {
    "line": "HS-578T",
@@ -1095,9 +1095,9 @@
    "m": 1.2181,
    "rho2": 0.37,
    "pred_slope": 36.8438,
-   "fit_slope": 20.89486,
-   "ratio": 0.5671,
-   "r2": 0.8963
+   "fit_slope": 20.95039,
+   "ratio": 0.5686,
+   "r2": 0.92109
   },
   {
    "line": "HS-578T",
@@ -1106,9 +1106,9 @@
    "m": 0.7846,
    "rho2": 0.1,
    "pred_slope": 82.741953,
-   "fit_slope": 32.381958,
-   "ratio": 0.3914,
-   "r2": 0.78417
+   "fit_slope": 32.096347,
+   "ratio": 0.3879,
+   "r2": 0.77309
   },
   {
    "line": "HS-578T",
@@ -1117,9 +1117,9 @@
    "m": 0.8986,
    "rho2": 0.12,
    "pred_slope": 59.755567,
-   "fit_slope": 27.933796,
-   "ratio": 0.4675,
-   "r2": 0.82758
+   "fit_slope": 28.589475,
+   "ratio": 0.4784,
+   "r2": 0.88543
   },
   {
    "line": "C-33 A",
@@ -1128,9 +1128,9 @@
    "m": 0.2527,
    "rho2": 0.02,
    "pred_slope": 670.932795,
-   "fit_slope": 56.499185,
-   "ratio": 0.0842,
-   "r2": -0.44773
+   "fit_slope": 56.335534,
+   "ratio": 0.084,
+   "r2": -0.5739
   },
   {
    "line": "C-33 A",
@@ -1139,9 +1139,9 @@
    "m": 0.6584,
    "rho2": 0.1,
    "pred_slope": 90.86029,
-   "fit_slope": 33.047966,
-   "ratio": 0.3637,
-   "r2": 0.78285
+   "fit_slope": 33.117598,
+   "ratio": 0.3645,
+   "r2": 0.79366
   },
   {
    "line": "C-33 A",
@@ -1150,9 +1150,9 @@
    "m": 0.9921,
    "rho2": 0.27,
    "pred_slope": 40.835297,
-   "fit_slope": 23.01937,
-   "ratio": 0.5637,
-   "r2": 0.91372
+   "fit_slope": 22.262771,
+   "ratio": 0.5452,
+   "r2": 0.89332
   },
   {
    "line": "C-33 A",
@@ -1161,9 +1161,9 @@
    "m": 0.5021,
    "rho2": 0.03,
    "pred_slope": 141.349744,
-   "fit_slope": 46.181173,
-   "ratio": 0.3267,
-   "r2": 0.53893
+   "fit_slope": 41.824247,
+   "ratio": 0.2959,
+   "r2": 0.29008
   },
   {
    "line": "C-33 A",
@@ -1172,9 +1172,9 @@
    "m": 1.0802,
    "rho2": 0.14,
    "pred_slope": 31.421936,
-   "fit_slope": 22.612063,
-   "ratio": 0.7196,
-   "r2": 0.93716
+   "fit_slope": 21.918953,
+   "ratio": 0.6976,
+   "r2": 0.95613
   },
   {
    "line": "C-33 A",
@@ -1183,9 +1183,9 @@
    "m": 0.3586,
    "rho2": 0.06,
    "pred_slope": 315.589428,
-   "fit_slope": 48.922801,
-   "ratio": 0.155,
-   "r2": -0.03718
+   "fit_slope": 48.866351,
+   "ratio": 0.1548,
+   "r2": 0.01711
   },
   {
    "line": "C-33 A",
@@ -1194,9 +1194,9 @@
    "m": 0.3153,
    "rho2": 0.04,
    "pred_slope": 425.507591,
-   "fit_slope": 53.864032,
-   "ratio": 0.1266,
-   "r2": -0.67392
+   "fit_slope": 52.167897,
+   "ratio": 0.1226,
+   "r2": -0.87608
   },
   {
    "line": "C-33 A",
@@ -1205,9 +1205,9 @@
    "m": 0.4865,
    "rho2": 0.23,
    "pred_slope": 185.509853,
-   "fit_slope": 42.324994,
-   "ratio": 0.2282,
-   "r2": 0.06344
+   "fit_slope": 42.153253,
+   "ratio": 0.2272,
+   "r2": 0.06437
   },
   {
    "line": "C-33 A",
@@ -1216,9 +1216,9 @@
    "m": 0.6829,
    "rho2": 0.12,
    "pred_slope": 93.572866,
-   "fit_slope": 32.964098,
-   "ratio": 0.3523,
-   "r2": 0.66179
+   "fit_slope": 33.475165,
+   "ratio": 0.3577,
+   "r2": 0.76782
   },
   {
    "line": "C-33 A",
@@ -1227,9 +1227,9 @@
    "m": 0.9653,
    "rho2": 0.1,
    "pred_slope": 37.256755,
-   "fit_slope": 25.86451,
-   "ratio": 0.6942,
-   "r2": 0.89001
+   "fit_slope": 25.650491,
+   "ratio": 0.6885,
+   "r2": 0.92352
   },
   {
    "line": "C-33 A",
@@ -1238,9 +1238,9 @@
    "m": 0.8147,
    "rho2": 0.19,
    "pred_slope": 68.363201,
-   "fit_slope": 29.603641,
-   "ratio": 0.433,
-   "r2": 0.82074
+   "fit_slope": 29.839395,
+   "ratio": 0.4365,
+   "r2": 0.82054
   },
   {
    "line": "C-33 A",
@@ -1249,9 +1249,9 @@
    "m": 0.7102,
    "rho2": 0.06,
    "pred_slope": 75.209315,
-   "fit_slope": 37.263878,
-   "ratio": 0.4955,
-   "r2": 0.76916
+   "fit_slope": 36.790958,
+   "ratio": 0.4892,
+   "r2": 0.75089
   },
   {
    "line": "C-33 A",
@@ -1260,9 +1260,9 @@
    "m": 0.6514,
    "rho2": 0.07,
    "pred_slope": 88.537584,
-   "fit_slope": 35.382544,
-   "ratio": 0.3996,
-   "r2": 0.75708
+   "fit_slope": 36.990014,
+   "ratio": 0.4178,
+   "r2": 0.8256
   },
   {
    "line": "C-33 A",
@@ -1271,9 +1271,9 @@
    "m": 0.6413,
    "rho2": 0.31,
    "pred_slope": 97.625629,
-   "fit_slope": 34.320679,
-   "ratio": 0.3516,
-   "r2": 0.57825
+   "fit_slope": 34.698004,
+   "ratio": 0.3554,
+   "r2": 0.57932
   },
   {
    "line": "C-33 A",
@@ -1282,9 +1282,9 @@
    "m": 0.4293,
    "rho2": 0.11,
    "pred_slope": 233.961982,
-   "fit_slope": 43.913867,
-   "ratio": 0.1877,
-   "r2": 0.42989
+   "fit_slope": 43.015685,
+   "ratio": 0.1839,
+   "r2": 0.39271
   },
   {
    "line": "C-33 A",
@@ -1293,9 +1293,9 @@
    "m": 0.6376,
    "rho2": 0.07,
    "pred_slope": 105.522271,
-   "fit_slope": 38.048609,
-   "ratio": 0.3606,
-   "r2": 0.70375
+   "fit_slope": 37.161499,
+   "ratio": 0.3522,
+   "r2": 0.68869
   },
   {
    "line": "C-33 A",
@@ -1304,9 +1304,9 @@
    "m": 0.4974,
    "rho2": 0.06,
    "pred_slope": 156.954126,
-   "fit_slope": 42.710779,
-   "ratio": 0.2721,
-   "r2": 0.65673
+   "fit_slope": 40.640409,
+   "ratio": 0.2589,
+   "r2": 0.51009
   }
  ],
  "per_group_halves": [
@@ -1315,504 +1315,504 @@
    "cond": "Adagrasib",
    "N": 1800,
    "m": 0.315,
-   "ratio_sqrt2": 1.2376
+   "ratio_sqrt2": 1.2442
   },
   {
    "line": "AN3 CA",
    "cond": "Capecitabine",
    "N": 1472,
    "m": 0.572,
-   "ratio_sqrt2": 1.3563
+   "ratio_sqrt2": 1.3739
   },
   {
    "line": "AN3 CA",
    "cond": "Fluorouracil",
    "N": 841,
    "m": 0.467,
-   "ratio_sqrt2": 1.2758
+   "ratio_sqrt2": 1.2711
   },
   {
    "line": "AN3 CA",
    "cond": "LY3200882",
    "N": 844,
    "m": 0.686,
-   "ratio_sqrt2": 1.4647
+   "ratio_sqrt2": 1.3584
   },
   {
    "line": "AN3 CA",
    "cond": "RMC-6236",
    "N": 930,
    "m": 0.652,
-   "ratio_sqrt2": 1.3801
+   "ratio_sqrt2": 1.3287
   },
   {
    "line": "AN3 CA",
    "cond": "Sotorasib",
    "N": 1578,
    "m": 0.529,
-   "ratio_sqrt2": 1.3388
+   "ratio_sqrt2": 1.3651
   },
   {
    "line": "AN3 CA",
    "cond": "Vociprotafib",
    "N": 1058,
    "m": 0.674,
-   "ratio_sqrt2": 1.5999
+   "ratio_sqrt2": 1.3209
   },
   {
    "line": "BT-474",
    "cond": "Adagrasib",
    "N": 4069,
    "m": 0.317,
-   "ratio_sqrt2": 1.3671
+   "ratio_sqrt2": 1.3497
   },
   {
    "line": "BT-474",
    "cond": "Capecitabine",
    "N": 3375,
    "m": 0.778,
-   "ratio_sqrt2": 1.4112
+   "ratio_sqrt2": 1.3173
   },
   {
    "line": "BT-474",
    "cond": "Cetuximab",
    "N": 1023,
    "m": 1.425,
-   "ratio_sqrt2": 1.4381
+   "ratio_sqrt2": 1.4054
   },
   {
    "line": "BT-474",
    "cond": "DMSO_TF",
    "N": 1978,
    "m": 0.385,
-   "ratio_sqrt2": 1.2843
+   "ratio_sqrt2": 1.3603
   },
   {
    "line": "BT-474",
    "cond": "Dabrafenib",
    "N": 1667,
    "m": 1.004,
-   "ratio_sqrt2": 1.3802
+   "ratio_sqrt2": 1.4428
   },
   {
    "line": "BT-474",
    "cond": "Fluorouracil",
    "N": 2040,
    "m": 0.428,
-   "ratio_sqrt2": 1.3095
+   "ratio_sqrt2": 1.5113
   },
   {
    "line": "BT-474",
    "cond": "GDC-6036",
    "N": 1334,
    "m": 0.304,
-   "ratio_sqrt2": 1.3147
+   "ratio_sqrt2": 1.3398
   },
   {
    "line": "BT-474",
    "cond": "Galunisertib",
    "N": 1003,
    "m": 0.583,
-   "ratio_sqrt2": 1.3494
+   "ratio_sqrt2": 1.4334
   },
   {
    "line": "BT-474",
    "cond": "Gemcitabine",
    "N": 1971,
    "m": 0.646,
-   "ratio_sqrt2": 1.5583
+   "ratio_sqrt2": 1.3628
   },
   {
    "line": "BT-474",
    "cond": "Irinotecan",
    "N": 1200,
    "m": 1.432,
-   "ratio_sqrt2": 1.4654
+   "ratio_sqrt2": 1.5341
   },
   {
    "line": "BT-474",
    "cond": "LY3200882",
    "N": 1805,
    "m": 0.463,
-   "ratio_sqrt2": 1.2562
+   "ratio_sqrt2": 1.2577
   },
   {
    "line": "BT-474",
    "cond": "Oxaliplatin",
    "N": 2487,
    "m": 0.566,
-   "ratio_sqrt2": 1.3356
+   "ratio_sqrt2": 1.3617
   },
   {
    "line": "BT-474",
    "cond": "PF-06952229",
    "N": 1204,
    "m": 0.714,
-   "ratio_sqrt2": 1.5391
+   "ratio_sqrt2": 1.5458
   },
   {
    "line": "BT-474",
    "cond": "Paclitaxel",
    "N": 1567,
    "m": 1.081,
-   "ratio_sqrt2": 1.4653
+   "ratio_sqrt2": 1.4398
   },
   {
    "line": "BT-474",
    "cond": "RMC-6236",
    "N": 1593,
    "m": 0.983,
-   "ratio_sqrt2": 1.5177
+   "ratio_sqrt2": 1.5681
   },
   {
    "line": "BT-474",
    "cond": "Sotorasib",
    "N": 3029,
    "m": 0.415,
-   "ratio_sqrt2": 1.3304
+   "ratio_sqrt2": 1.3657
   },
   {
    "line": "BT-474",
    "cond": "Tipiracil",
    "N": 870,
    "m": 1.101,
-   "ratio_sqrt2": 1.4797
+   "ratio_sqrt2": 1.4923
   },
   {
    "line": "BT-474",
    "cond": "Tucatinib",
    "N": 912,
    "m": 0.71,
-   "ratio_sqrt2": 1.2933
+   "ratio_sqrt2": 1.3615
   },
   {
    "line": "BT-474",
    "cond": "Vociprotafib",
    "N": 1960,
    "m": 0.57,
-   "ratio_sqrt2": 1.3975
+   "ratio_sqrt2": 1.5306
   },
   {
    "line": "HEC-1-A",
    "cond": "Adagrasib",
    "N": 3700,
    "m": 0.231,
-   "ratio_sqrt2": 1.2565
+   "ratio_sqrt2": 1.2498
   },
   {
    "line": "HEC-1-A",
    "cond": "Capecitabine",
    "N": 3258,
    "m": 0.66,
-   "ratio_sqrt2": 1.3862
+   "ratio_sqrt2": 1.4209
   },
   {
    "line": "HEC-1-A",
    "cond": "Cetuximab",
    "N": 1400,
    "m": 1.009,
-   "ratio_sqrt2": 1.4601
+   "ratio_sqrt2": 1.4456
   },
   {
    "line": "HEC-1-A",
    "cond": "DMSO_TF",
    "N": 1861,
    "m": 0.346,
-   "ratio_sqrt2": 1.3495
+   "ratio_sqrt2": 1.293
   },
   {
    "line": "HEC-1-A",
    "cond": "Dabrafenib",
    "N": 1063,
    "m": 1.005,
-   "ratio_sqrt2": 1.3998
+   "ratio_sqrt2": 1.4356
   },
   {
    "line": "HEC-1-A",
    "cond": "Encorafenib",
    "N": 1117,
    "m": 1.584,
-   "ratio_sqrt2": 1.4412
+   "ratio_sqrt2": 1.6892
   },
   {
    "line": "HEC-1-A",
    "cond": "Fluorouracil",
    "N": 1893,
    "m": 0.415,
-   "ratio_sqrt2": 1.3413
+   "ratio_sqrt2": 1.3032
   },
   {
    "line": "HEC-1-A",
    "cond": "GDC-6036",
    "N": 1518,
    "m": 0.312,
-   "ratio_sqrt2": 1.3002
+   "ratio_sqrt2": 1.2864
   },
   {
    "line": "HEC-1-A",
    "cond": "Galunisertib",
    "N": 978,
    "m": 0.517,
-   "ratio_sqrt2": 1.3317
+   "ratio_sqrt2": 1.4603
   },
   {
    "line": "HEC-1-A",
    "cond": "Gemcitabine",
    "N": 1096,
    "m": 0.885,
-   "ratio_sqrt2": 1.3359
+   "ratio_sqrt2": 1.3094
   },
   {
    "line": "HEC-1-A",
    "cond": "LY3200882",
    "N": 1493,
    "m": 0.364,
-   "ratio_sqrt2": 1.3482
+   "ratio_sqrt2": 1.294
   },
   {
    "line": "HEC-1-A",
    "cond": "Oxaliplatin",
    "N": 1831,
    "m": 0.568,
-   "ratio_sqrt2": 1.3303
+   "ratio_sqrt2": 1.2631
   },
   {
    "line": "HEC-1-A",
    "cond": "PF-06952229",
    "N": 1010,
    "m": 0.716,
-   "ratio_sqrt2": 1.4612
+   "ratio_sqrt2": 1.4061
   },
   {
    "line": "HEC-1-A",
    "cond": "Paclitaxel",
    "N": 976,
    "m": 0.781,
-   "ratio_sqrt2": 1.447
+   "ratio_sqrt2": 1.3603
   },
   {
    "line": "HEC-1-A",
    "cond": "Pertuzumab",
    "N": 861,
    "m": 0.786,
-   "ratio_sqrt2": 1.5356
+   "ratio_sqrt2": 1.5388
   },
   {
    "line": "HEC-1-A",
    "cond": "RMC-6236",
    "N": 1159,
    "m": 0.814,
-   "ratio_sqrt2": 1.3388
+   "ratio_sqrt2": 1.3852
   },
   {
    "line": "HEC-1-A",
    "cond": "Sotorasib",
    "N": 2745,
    "m": 0.395,
-   "ratio_sqrt2": 1.2818
+   "ratio_sqrt2": 1.3432
   },
   {
    "line": "HEC-1-A",
    "cond": "Tipiracil",
    "N": 813,
    "m": 0.919,
-   "ratio_sqrt2": 1.4962
+   "ratio_sqrt2": 1.4487
   },
   {
    "line": "HEC-1-A",
    "cond": "Tucatinib",
    "N": 1518,
    "m": 0.632,
-   "ratio_sqrt2": 1.389
+   "ratio_sqrt2": 1.2559
   },
   {
    "line": "HEC-1-A",
    "cond": "Vociprotafib",
    "N": 1685,
    "m": 0.522,
-   "ratio_sqrt2": 1.3585
+   "ratio_sqrt2": 1.3602
   },
   {
    "line": "HS-578T",
    "cond": "Adagrasib",
    "N": 3527,
    "m": 0.389,
-   "ratio_sqrt2": 1.2951
+   "ratio_sqrt2": 1.2607
   },
   {
    "line": "HS-578T",
    "cond": "Capecitabine",
    "N": 2812,
    "m": 0.656,
-   "ratio_sqrt2": 1.3208
+   "ratio_sqrt2": 1.3607
   },
   {
    "line": "HS-578T",
    "cond": "Cetuximab",
    "N": 1401,
    "m": 1.156,
-   "ratio_sqrt2": 1.3941
+   "ratio_sqrt2": 1.4814
   },
   {
    "line": "HS-578T",
    "cond": "DMSO_T0",
    "N": 1067,
    "m": 5.89,
-   "ratio_sqrt2": 1.4508
+   "ratio_sqrt2": 1.4497
   },
   {
    "line": "HS-578T",
    "cond": "DMSO_TF",
    "N": 1517,
    "m": 0.442,
-   "ratio_sqrt2": 1.2791
+   "ratio_sqrt2": 1.471
   },
   {
    "line": "HS-578T",
    "cond": "Dabrafenib",
    "N": 951,
    "m": 1.055,
-   "ratio_sqrt2": 1.3958
+   "ratio_sqrt2": 1.4112
   },
   {
    "line": "HS-578T",
    "cond": "Fluorouracil",
    "N": 1684,
    "m": 0.418,
-   "ratio_sqrt2": 1.2735
+   "ratio_sqrt2": 1.2368
   },
   {
    "line": "HS-578T",
    "cond": "GDC-6036",
    "N": 1171,
    "m": 0.51,
-   "ratio_sqrt2": 1.3514
+   "ratio_sqrt2": 1.4137
   },
   {
    "line": "HS-578T",
    "cond": "Galunisertib",
    "N": 902,
    "m": 0.579,
-   "ratio_sqrt2": 1.2861
+   "ratio_sqrt2": 1.46
   },
   {
    "line": "HS-578T",
    "cond": "Gemcitabine",
    "N": 1316,
    "m": 0.844,
-   "ratio_sqrt2": 1.411
+   "ratio_sqrt2": 1.4443
   },
   {
    "line": "HS-578T",
    "cond": "LY3200882",
    "N": 1468,
    "m": 0.411,
-   "ratio_sqrt2": 1.2314
+   "ratio_sqrt2": 1.4062
   },
   {
    "line": "HS-578T",
    "cond": "Oxaliplatin",
    "N": 1782,
    "m": 0.523,
-   "ratio_sqrt2": 1.3964
+   "ratio_sqrt2": 1.3236
   },
   {
    "line": "HS-578T",
    "cond": "PF-06952229",
    "N": 989,
    "m": 0.856,
-   "ratio_sqrt2": 1.3385
+   "ratio_sqrt2": 1.3061
   },
   {
    "line": "HS-578T",
    "cond": "Paclitaxel",
    "N": 870,
    "m": 1.39,
-   "ratio_sqrt2": 1.4235
+   "ratio_sqrt2": 1.3879
   },
   {
    "line": "HS-578T",
    "cond": "Pertuzumab",
    "N": 873,
    "m": 0.853,
-   "ratio_sqrt2": 1.2836
+   "ratio_sqrt2": 1.3334
   },
   {
    "line": "HS-578T",
    "cond": "RMC-6236",
    "N": 1162,
    "m": 0.591,
-   "ratio_sqrt2": 1.3966
+   "ratio_sqrt2": 1.3621
   },
   {
    "line": "HS-578T",
    "cond": "Sotorasib",
    "N": 2702,
    "m": 0.642,
-   "ratio_sqrt2": 1.3155
+   "ratio_sqrt2": 1.4156
   },
   {
    "line": "HS-578T",
    "cond": "Tucatinib",
    "N": 1356,
    "m": 0.785,
-   "ratio_sqrt2": 1.3671
+   "ratio_sqrt2": 1.367
   },
   {
    "line": "HS-578T",
    "cond": "Vociprotafib",
    "N": 1603,
    "m": 0.899,
-   "ratio_sqrt2": 1.4345
+   "ratio_sqrt2": 1.336
   },
   {
    "line": "C-33 A",
    "cond": "Adagrasib",
    "N": 1959,
    "m": 0.253,
-   "ratio_sqrt2": 1.2075
+   "ratio_sqrt2": 1.1518
   },
   {
    "line": "C-33 A",
    "cond": "Capecitabine",
    "N": 1586,
    "m": 0.658,
-   "ratio_sqrt2": 1.3329
+   "ratio_sqrt2": 1.3339
   },
   {
    "line": "C-33 A",
    "cond": "Fluorouracil",
    "N": 824,
    "m": 0.359,
-   "ratio_sqrt2": 1.3194
+   "ratio_sqrt2": 1.2958
   },
   {
    "line": "C-33 A",
    "cond": "LY3200882",
    "N": 930,
    "m": 0.683,
-   "ratio_sqrt2": 1.2768
+   "ratio_sqrt2": 1.4516
   },
   {
    "line": "C-33 A",
    "cond": "RMC-6236",
    "N": 963,
    "m": 0.651,
-   "ratio_sqrt2": 1.447
+   "ratio_sqrt2": 1.3221
   },
   {
    "line": "C-33 A",
    "cond": "Sotorasib",
    "N": 1710,
    "m": 0.429,
-   "ratio_sqrt2": 1.4188
+   "ratio_sqrt2": 1.3257
   },
   {
    "line": "C-33 A",
    "cond": "Vociprotafib",
    "N": 1129,
    "m": 0.497,
-   "ratio_sqrt2": 1.3646
+   "ratio_sqrt2": 1.2685
   }
  ]
 }

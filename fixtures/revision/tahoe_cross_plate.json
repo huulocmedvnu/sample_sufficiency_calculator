@@ -1,0 +1,118 @@
+{
+ "generator": "scripts/revision/tahoe_cross_plate.py",
+ "null_draws": 2000,
+ "drug_dose_combinations": 1137,
+ "combinations_on_multiple_plates": 156,
+ "pct_single_plate": 86.3,
+ "conditions_on_multiple_plates": 7641,
+ "all_pairs": {
+  "pairs": 12356,
+  "conditions": 7556,
+  "median_obs_deg": 68.73,
+  "median_ratio_obs_over_expected": 4.347,
+  "ratio_p10_p90": [
+   0.471,
+   21.001
+  ],
+  "pct_p_below_0p05": 86.0,
+  "median_ratio_with_plate_component": 0.188,
+  "median_plate_floor_deg": 94.0
+ },
+ "detectable_pairs": {
+  "pairs": 12105,
+  "conditions": 7319,
+  "median_obs_deg": 67.74,
+  "median_ratio_obs_over_expected": 4.508,
+  "ratio_p10_p90": [
+   0.529,
+   21.306
+  ],
+  "pct_p_below_0p05": 86.4,
+  "median_ratio_with_plate_component": 0.187,
+  "median_plate_floor_deg": 94.1
+ },
+ "by_signal_to_noise": {
+  "rho2<0.3": {
+   "pairs": 4830,
+   "conditions": 804,
+   "median_obs_deg": 83.21,
+   "median_ratio_obs_over_expected": 1.978,
+   "ratio_p10_p90": [
+    0.258,
+    8.128
+   ],
+   "pct_p_below_0p05": 75.0,
+   "median_ratio_with_plate_component": 0.07,
+   "median_plate_floor_deg": 213.82
+  },
+  "0.3<=rho2<1": {
+   "pairs": 3542,
+   "conditions": 3300,
+   "median_obs_deg": 69.56,
+   "median_ratio_obs_over_expected": 7.146,
+   "ratio_p10_p90": [
+    1.093,
+    23.885
+   ],
+   "pct_p_below_0p05": 92.6,
+   "median_ratio_with_plate_component": 0.269,
+   "median_plate_floor_deg": 85.3
+  },
+  "1<=rho2<3": {
+   "pairs": 2763,
+   "conditions": 2431,
+   "median_obs_deg": 45.07,
+   "median_ratio_obs_over_expected": 7.819,
+   "ratio_p10_p90": [
+    1.409,
+    35.183
+   ],
+   "pct_p_below_0p05": 94.9,
+   "median_ratio_with_plate_component": 0.336,
+   "median_plate_floor_deg": 49.51
+  },
+  "rho2>=3": {
+   "pairs": 970,
+   "conditions": 784,
+   "median_obs_deg": 31.66,
+   "median_ratio_obs_over_expected": 8.176,
+   "ratio_p10_p90": [
+    1.134,
+    44.109
+   ],
+   "pct_p_below_0p05": 96.0,
+   "median_ratio_with_plate_component": 0.522,
+   "median_plate_floor_deg": 31.05
+  }
+ },
+ "between_plate_component": {
+  "tr_omega": 1.52643,
+  "tr_omega_boot_95": [
+   1.45256,
+   1.59153
+  ],
+  "tr_sigma": 47.8359,
+  "equivalent_cells": 31.0,
+  "decomposition": {
+   "groups_plate_pair_line": 214,
+   "shared_component_tr": 0.575,
+   "condition_specific_tr": 0.8909,
+   "condition_specific_tr_median": 0.3701,
+   "note": "per-plate variance traces; shared = common to all conditions of a plate pair and line"
+  },
+  "note": "plate-to-plate variance of a condition centroid equals the sampling variance of a centroid of tr(Sigma)/tr(Omega) cells"
+ },
+ "excluding_most_repeated_drug": {
+  "pairs": 7555,
+  "conditions": 7269,
+  "median_obs_deg": 61.69,
+  "median_ratio_obs_over_expected": 7.218,
+  "ratio_p10_p90": [
+   1.347,
+   28.225
+  ],
+  "pct_p_below_0p05": 95.1,
+  "median_ratio_with_plate_component": 0.302,
+  "median_plate_floor_deg": 70.4
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "theta": 0.1,
+ "reps": 200,
+ "predicted_over": 6467,
+ "met_theta": 6356,
+ "met_1p05_theta": 6439,
+ "pct_met_theta": 98.28,
+ "pct_met_1p05_theta": 99.57,
+ "median_rms_deg": 3.451,
+ "p95_rms_deg": 5.357,
+ "max_rms_deg": 6.77,
+ "generator": "scripts/revision/tahoe_gate_shared.py"
+}
