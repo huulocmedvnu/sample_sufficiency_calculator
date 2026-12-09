@@ -21,10 +21,8 @@ Thumbs.db
 *.parquet
 data/
 
-# Manuscript agent-team intermediates (drafts/factchecks)
-agents/out/
+# Local secrets
 *.env
-deepseek.env
 
 # Built manuscript PDF (reproducible via pandoc)
 *.pdf
