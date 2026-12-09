@@ -31,6 +31,7 @@ export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 PY=${PY:-python}
 NICE=${NICE:-nice -n 19}
 TW=$DATA_ROOT/tahoe_work
+mkdir -p "$TW"/{meta,out,out_dose,pass4} "$DATA_ROOT"/{eb_work/meta,eb_work/out,orion_work/pilot,orion_work/full,trade_work/out,work/cellquota}
 log(){ echo "[$(date '+%F %T')] $*"; }
 run(){ log "$*"; $NICE "$@"; }
 
@@ -47,7 +48,6 @@ EOF
 }
 
 stage_tahoe(){
-  mkdir -p "$TW/out_dose"
   [ -f "$TW/meta/metadata/obs_metadata.parquet" ] && [ -f "$TW/meta/metadata/sample_metadata.parquet" ] || run $PY scripts/tahoe_recompute/pass00_metadata.py
   run $PY scripts/tahoe_recompute/pass0_layout.py
   [ -f "$TW/out_dose/basis.npz" ] || OUT="$TW/out_dose" run $PY scripts/tahoe_recompute/pass1_basis.py
