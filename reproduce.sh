@@ -86,7 +86,7 @@ stage_fixtures(){
   run $PY scripts/run_unified_spectrum.py                   # unified_spectrum.json, tahoe_quota_per_condition.csv, Table 1
   run $PY scripts/make_manuscript_figures.py                # fig3_hist.json, fig4_kde.json
   run $PY scripts/make_heldout_summary.py                   # heldout_summary.json/.md (Tables 4, 5, S14)
-  run $PY scripts/simulation_study.py                       # simulation_summary.json (blocks A-D)
+  run $PY scripts/simulation_study.py --workers ${SIM_WORKERS:-16}   # simulation_summary.json (blocks A-D)
   run $PY scripts/applications/reliability_and_cost.py      # tahoe_applications.json
   run $PY scripts/applications/moa_recovery.py              # tahoe_moa_recovery.json
   run $PY scripts/revision/tahoe_gate_shared.py             # decision test against the shared vehicle
