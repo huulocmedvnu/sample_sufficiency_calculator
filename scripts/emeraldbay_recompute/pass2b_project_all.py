@@ -9,14 +9,17 @@ After all shards, concatenates into $OUT_EB/all_cells.npz and regenerates sample
 
 Run: python scripts/emeraldbay_recompute/pass2b_project_all.py
 """
-import os, json, time, numpy as np, scipy.sparse as sp
+import os, json, time, hashlib, numpy as np, scipy.sparse as sp
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
 REPO = "tahoebio/EmeraldBay"
 CACHE = "/mnt/hdd2/loc-tran/eb_work/dl2"
 OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
-ALLDIR = os.path.join(OUT, "allcells"); os.makedirs(ALLDIR, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
+# per-shard results are only reusable for the basis that produced them: key the folder on the basis file
+with open(os.path.join(OUT, "basis.npz"), "rb") as fh:
+    BASIS_KEY = hashlib.sha1(fh.read()).hexdigest()[:12]
+ALLDIR = os.path.join(OUT, f"allcells_{BASIS_KEY}"); os.makedirs(ALLDIR, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
 N_TOTAL = 116
 
 b = np.load(os.path.join(OUT, "basis.npz"))
