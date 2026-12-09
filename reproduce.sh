@@ -48,7 +48,7 @@ EOF
 
 stage_tahoe(){
   mkdir -p "$TW/out_dose"
-  [ -f "$TW/meta/metadata/obs_metadata.parquet" ] || run $PY scripts/tahoe_recompute/pass00_metadata.py
+  [ -f "$TW/meta/metadata/obs_metadata.parquet" ] && [ -f "$TW/meta/metadata/sample_metadata.parquet" ] || run $PY scripts/tahoe_recompute/pass00_metadata.py
   run $PY scripts/tahoe_recompute/pass0_layout.py
   [ -f "$TW/out_dose/basis.npz" ] || OUT="$TW/out_dose" run $PY scripts/tahoe_recompute/pass1_basis.py
   [ -f "$TW/out_dose/pseudobulk.npz" ] || OUT="$TW/out_dose" run $PY scripts/tahoe_recompute/pass2_pseudobulk.py
