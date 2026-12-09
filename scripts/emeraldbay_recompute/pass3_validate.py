@@ -33,6 +33,8 @@ pb = np.load(os.path.join(OUT, "pseudobulk.npz"), allow_pickle=True)
 sums, sumsq, counts = pb["sums"].astype(float), pb["sumsq"].astype(float), pb["counts"].astype(float)
 sh = np.load(os.path.join(OUT, "shared_cells.npz"), allow_pickle=True)
 coords = sh["coords"].astype(float); samp = sh["sample"].astype(str); cline = sh["line"].astype(str)
+# pass 2 appends shards in download order, so fix one cell order before any subsampling
+o = np.lexsort(coords.T[::-1]); coords, samp, cline = coords[o], samp[o], cline[o]
 s2cond = json.load(open(os.path.join(OUT, "sample2cond.json")))
 clm = pq.read_table(f"{META}/cell_line_metadata.parquet").to_pandas()
 cvcl2name = dict(clm.drop_duplicates("Cell_ID_Cellosaur").set_index("Cell_ID_Cellosaur")["cell_name"])

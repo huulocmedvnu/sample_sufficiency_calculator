@@ -41,6 +41,8 @@ MIN_CELLS_HALVES = 800          # EXP3 needs to split in two and still subsample
 b = np.load(os.path.join(OUT, "basis.npz")); d = int(b["n_comps"])
 sh = np.load(COORDS_NPZ or os.path.join(OUT, "shared_cells.npz"), allow_pickle=True)
 coords = sh["coords"].astype(float); samp = sh["sample"].astype(str); cline = sh["line"].astype(str)
+if COORDS_NPZ is None:   # pass 2 appends shards in download order: fix one cell order before subsampling
+    o = np.lexsort(coords.T[::-1]); coords, samp, cline = coords[o], samp[o], cline[o]
 print(f"[pass4-eb] coords source: {COORDS_NPZ or 'shared_cells.npz'}  cells={len(coords)}  lines={len(np.unique(cline))}", flush=True)
 s2cond = json.load(open(os.path.join(OUT, "sample2cond.json")))
 clm = pq.read_table(f"{META}/cell_line_metadata.parquet").to_pandas()
