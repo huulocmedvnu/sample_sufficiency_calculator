@@ -7,5 +7,5 @@ DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw
 
 DST = os.environ.get("TAHOE_META_ROOT", os.path.join(DATA_ROOT, "tahoe_work/meta"))
 os.makedirs(DST, exist_ok=True)
-snapshot_download("tahoebio/Tahoe-100M", repo_type="dataset", allow_patterns=["metadata/*"], local_dir=DST)
+snapshot_download("tahoebio/Tahoe-100M", repo_type="dataset", allow_patterns=[f"metadata/{t}_metadata.parquet" for t in ("obs", "sample", "cell_line", "gene", "drug")], local_dir=DST)
 print(sorted(os.listdir(os.path.join(DST, "metadata"))))
