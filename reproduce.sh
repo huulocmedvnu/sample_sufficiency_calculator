@@ -53,6 +53,7 @@ stage_tahoe(){
   [ -f "$TW/out_dose/basis.npz" ] || OUT="$TW/out_dose" run $PY scripts/tahoe_recompute/pass1_basis.py
   [ -f "$TW/out_dose/pseudobulk.npz" ] || OUT="$TW/out_dose" run $PY scripts/tahoe_recompute/pass2_pseudobulk.py
   run $PY scripts/tahoe_recompute/pass4a_stream.py          # per-cell PCA coordinates (~20 GB memmap)
+  run $PY scripts/tahoe_recompute/pass4a2_canonical.py      # one cell order, independent of download order
   run $PY scripts/tahoe_recompute/pass4b_curves.py          # -> fixtures/tahoe_direct_curves_full.json
   run $PY scripts/tahoe_recompute/pass4c_gating.py          # per-line-mean decision test
   run $PY scripts/tahoe_recompute/pass4d_gating_vehicle.py  # shared-vehicle decision test (original form)
