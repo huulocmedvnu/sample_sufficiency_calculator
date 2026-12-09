@@ -17,12 +17,13 @@ Output -> $OUT/pseudobulk.npz : cond_keys ("drug|line"), sums (n_cond, 2000), co
 import os, glob, time, threading, queue, numpy as np
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 N_WORKERS = int(os.environ.get("N_WORKERS", "8"))     # concurrent shard downloads (bandwidth ~caps here)
 
 REPO = "tahoebio/Tahoe-100M"
-CACHE = "/mnt/hdd2/loc-tran/tahoe_work/dl2"
-OUT = os.environ.get("OUT", "/mnt/hdd2/loc-tran/tahoe_work/out")
+CACHE = os.path.join(DATA_ROOT, "tahoe_work/dl2")
+OUT = os.environ.get("OUT", os.path.join(DATA_ROOT, "tahoe_work/out"))
 N_TOTAL = 3388
 CKPT_EVERY = int(os.environ.get("CKPT_EVERY", "50"))
 CKPT = os.path.join(OUT, "pass2_ckpt.npz")

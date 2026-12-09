@@ -16,6 +16,7 @@ Outputs -> $OUT/<LINE>/basis.npz : components, pca_mean, hvg_ids, sigma2_margina
 """
 import os, argparse, numpy as np, scipy.sparse as sp
 import pandas as pd, scanpy as sc, anndata as ad
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 TARGET_SUM = 1e4
 N_COMPS = 50
@@ -24,7 +25,7 @@ MIN_CELLS_WITHIN = 20   # gene_targets with >= this many block cells contribute 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", default="HCT116")
-    ap.add_argument("--dir", default="/mnt/hdd2/loc-tran/orion_work/pilot")
+    ap.add_argument("--dir", default=os.path.join(DATA_ROOT, "orion_work/pilot"))
     args = ap.parse_args()
     d = os.path.join(args.dir, args.line)
 

@@ -11,12 +11,13 @@ Outputs $OUT_EB/pseudobulk.npz (cond_keys "sample|line", sums (n,50), sumsq (n,5
 import os, time, threading, queue, numpy as np, scipy.sparse as sp
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 N_WORKERS = int(os.environ.get("N_WORKERS", "8"))
 
 REPO = "tahoebio/EmeraldBay"
-CACHE = "/mnt/hdd2/loc-tran/eb_work/dl2"
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
+CACHE = os.path.join(DATA_ROOT, "eb_work/dl2")
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
 N_TOTAL = 116
 SHARED = {"CVCL_0332", "CVCL_0028", "CVCL_0293", "CVCL_0179", "CVCL_1094"}  # HS-578T,AN3-CA,HEC-1-A,BT-474,C-33 A
 os.makedirs(CACHE, exist_ok=True)

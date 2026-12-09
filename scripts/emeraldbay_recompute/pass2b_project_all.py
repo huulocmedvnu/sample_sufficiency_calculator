@@ -12,10 +12,11 @@ Run: python scripts/emeraldbay_recompute/pass2b_project_all.py
 import os, json, time, hashlib, numpy as np, scipy.sparse as sp
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 REPO = "tahoebio/EmeraldBay"
-CACHE = "/mnt/hdd2/loc-tran/eb_work/dl2"
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
+CACHE = os.path.join(DATA_ROOT, "eb_work/dl2")
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
 # per-shard results are only reusable for the basis that produced them: key the folder on the basis file
 with open(os.path.join(OUT, "basis.npz"), "rb") as fh:
     BASIS_KEY = hashlib.sha1(fh.read()).hexdigest()[:12]

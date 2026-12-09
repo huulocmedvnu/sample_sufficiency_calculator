@@ -12,10 +12,11 @@ import os, numpy as np, scipy.sparse as sp
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 import scanpy as sc, anndata as ad
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 REPO = "tahoebio/EmeraldBay"
-CACHE = "/mnt/hdd2/loc-tran/eb_work/dl"
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
+CACHE = os.path.join(DATA_ROOT, "eb_work/dl")
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
 N_TOTAL = 116
 N_SHARDS_FIT = int(os.environ.get("N_SHARDS_FIT", "10"))
 GENE_WIDTH = 63287          # max token_id 63286 + 1; special tokens 0,1,2 dropped

@@ -11,7 +11,7 @@ needs the whole expression table (~17.4B nnz, ~6h stream); this pilot is the bou
 Expression is COO (cell_integer_id uint32, gene_integer_id uint16, value uint16), sorted by cell.
 We stream contiguous row chunks and stop once cell_integer_id crosses the head threshold.
 
-Outputs (in $OUT, default /mnt/hdd2/loc-tran/orion_work/pilot/<LINE>):
+Outputs (in $OUT, default $DATA_ROOT/orion_work/pilot/<LINE>):
   cells_meta.parquet   -- per-cell metadata for the block (incl. gene_target, sample, cell_integer_id)
   genes.parquet        -- full gene table (gene_integer_id -> gene_id, mean_counts, etc.)
   expr_coo.npz         -- COO arrays (cell_idx, gene_idx, val) for the block, cell_idx re-based to 0..n-1
@@ -19,6 +19,7 @@ Outputs (in $OUT, default /mnt/hdd2/loc-tran/orion_work/pilot/<LINE>):
 import os, sys, time, argparse
 import numpy as np, pandas as pd
 import lance
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 HF = "hf://datasets/slaf-project/X-Atlas-Orion"
 
@@ -27,7 +28,7 @@ def main():
     ap.add_argument("--line", default="HCT116", choices=["HCT116", "HEK293T"])
     ap.add_argument("--max-cells", type=int, default=250_000, help="head block size (cells)")
     ap.add_argument("--chunk", type=int, default=8_000_000, help="expression rows per read")
-    ap.add_argument("--out", default=os.environ.get("OUT", "/mnt/hdd2/loc-tran/orion_work/pilot"))
+    ap.add_argument("--out", default=os.environ.get("OUT", os.path.join(DATA_ROOT, "orion_work/pilot")))
     args = ap.parse_args()
 
     outdir = os.path.join(args.out, args.line)

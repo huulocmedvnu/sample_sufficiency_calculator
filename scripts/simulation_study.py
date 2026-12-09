@@ -46,6 +46,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from calculator import (cell_quota, cell_quota_equal_arm, cell_quota_isotropic,  # noqa: E402
                         cell_quota_large_pool, cell_quota_report)
 import engine  # noqa: E402
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 D = 50
 THETA = 0.1                     # base tolerance (rad)
@@ -59,8 +60,8 @@ PILOT_GRID = [50, 200, 1000]
 K_PILOT = [0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0, 4.0]
 K_NOISE = [1.25, 2.0, 4.0, 10.0]
 K_COUNTS = [1.25, 2.0, 4.0]
-TAHOE_BASIS = "/mnt/hdd2/loc-tran/tahoe_work/out_dose/basis.npz"
-TAHOE_OBS = "/mnt/hdd2/loc-tran/tahoe_work/meta/metadata/obs_metadata.parquet"
+TAHOE_BASIS = os.path.join(DATA_ROOT, "tahoe_work/out_dose/basis.npz")
+TAHOE_OBS = os.path.join(DATA_ROOT, "tahoe_work/meta/metadata/obs_metadata.parquet")
 
 with open(os.path.join(ROOT, "fixtures", "chemical_within_cov.json")) as fh:
     ELL = np.array(json.load(fh)["tahoe"]["ell"], float)          # Tahoe per-PC within-condition variances

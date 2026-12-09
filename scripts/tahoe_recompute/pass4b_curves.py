@@ -11,9 +11,10 @@ Writes fixtures/tahoe_direct_curves_full.json and outputs/tahoe_direct_curves_fu
 Env: MIN_CELLS(400), REPS(120), NGRID(7), NMAX(5000).
 """
 import os, json, numpy as np
-BASE = "/mnt/hdd2/loc-tran/tahoe_work/pass4"
-_dose = "/mnt/hdd2/loc-tran/tahoe_work/out_dose"
-BASIS = _dose if os.path.exists(os.path.join(_dose, "basis.npz")) else "/mnt/hdd2/loc-tran/tahoe_work/out"
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
+BASE = os.path.join(DATA_ROOT, "tahoe_work/pass4")
+_dose = os.path.join(DATA_ROOT, "tahoe_work/out_dose")
+BASIS = _dose if os.path.exists(os.path.join(_dose, "basis.npz")) else os.path.join(DATA_ROOT, "tahoe_work/out")
 HERE = os.path.dirname(__file__)
 FIX = os.path.join(HERE, "..", "..", "fixtures", "tahoe_direct_curves_full.json")
 FIGDIR = os.path.join(HERE, "..", "..", "outputs"); os.makedirs(FIGDIR, exist_ok=True)

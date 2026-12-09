@@ -11,15 +11,16 @@ both referenced to the same pooled DMSO_TF centroid. Gate: RMS angle <= 1.05*the
 Note (audit 2026-09): because truth and subsample share the control centroid, this gate exercises only
 the treated-arm term of the two-arm quota; it does not test the control-pool (1/n_c) term.
 
-Env: THETA(0.1), REPS(200). Needs /mnt/hdd2/loc-tran/tahoe_work/pass4/{coords.f32,condid.i32,ckpt.npz}.
+Env: THETA(0.1), REPS(200). Needs $DATA_ROOT/tahoe_work/pass4/{coords.f32,condid.i32,ckpt.npz}.
 """
 import os, sys, ast, json, time, numpy as np, pyarrow.parquet as pq
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
 from engine import compute
 from pipelines import chemical
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-BASE = "/mnt/hdd2/loc-tran/tahoe_work/pass4"
+BASE = os.path.join(DATA_ROOT, "tahoe_work/pass4")
 FIX = os.path.join(HERE, "..", "..", "fixtures", "verification_over.json")
 THETA = float(os.environ.get("THETA", "0.1")); REPS = int(os.environ.get("REPS", "200"))
 rng = np.random.default_rng(0)

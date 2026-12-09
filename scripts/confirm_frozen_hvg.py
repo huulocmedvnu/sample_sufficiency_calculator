@@ -18,12 +18,13 @@ Env/flags: --dataset {emeraldbay,tahoe}  --n-shards N  --out JSON
 """
 import os, json, argparse, numpy as np
 import scipy.sparse as sp
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 DATASETS = {
-    "emeraldbay": dict(repo="tahoebio/EmeraldBay", cache="/mnt/hdd2/loc-tran/eb_work/dl_frozen",
+    "emeraldbay": dict(repo="tahoebio/EmeraldBay", cache=os.path.join(DATA_ROOT, "eb_work/dl_frozen"),
                        fmt="expression_data/train-{i:05d}-of-00116.parquet", n_total=116,
                        gene_width=63287, n_default=10),
-    "tahoe": dict(repo="tahoebio/Tahoe-100M", cache="/mnt/hdd2/loc-tran/tahoe_work/dl_frozen",
+    "tahoe": dict(repo="tahoebio/Tahoe-100M", cache=os.path.join(DATA_ROOT, "tahoe_work/dl_frozen"),
                   fmt="data/train-{i:05d}-of-03388.parquet", n_total=3388,
                   gene_width=62713, n_default=14),
 }
@@ -150,7 +151,7 @@ def main():
                    baseline_sigma2=[sA0, sB0], frozen_cos2=frz_c2, frozen_max_angle=frz_max,
                    frozen_sigma2=[sAf, sBf], frozen_evr_top5=[eAf[:5].tolist(), eBf[:5].tolist()],
                    frozen_hvg_ids=hF.tolist())
-    out = a.out or f"/mnt/hdd2/loc-tran/{'eb_work' if a.dataset=='emeraldbay' else 'tahoe_work'}/out/frozen_hvg_confirm.json"
+    out = a.out or f"{DATA_ROOT}/{'eb_work' if a.dataset=='emeraldbay' else 'tahoe_work'}/out/frozen_hvg_confirm.json"
     json.dump(summary, open(out, "w"), indent=1)
     print(f"[frozen] wrote {out}", flush=True)
 

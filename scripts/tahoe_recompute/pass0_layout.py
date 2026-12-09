@@ -13,9 +13,10 @@ Outputs -> $OUT/layout_summary.json, $OUT/per_plate.csv, $OUT/condition_counts.c
            (drug, cell_line, cells_pre, cells_post).
 """
 import os, json, numpy as np, pandas as pd, pyarrow.parquet as pq
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-OUT = os.environ.get("OUT", "/mnt/hdd2/loc-tran/tahoe_work/out")
-OBS = "/mnt/hdd2/loc-tran/tahoe_work/meta/metadata/obs_metadata.parquet"
+OUT = os.environ.get("OUT", os.path.join(DATA_ROOT, "tahoe_work/out"))
+OBS = os.path.join(DATA_ROOT, "tahoe_work/meta/metadata/obs_metadata.parquet")
 FULL = "full"
 
 

@@ -16,9 +16,10 @@ import os, sys, json, numpy as np
 import pyarrow.parquet as pq
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute   # OVER classification + n* via the single engine (two-arm, real per-line pool)
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
-META = "/mnt/hdd2/loc-tran/eb_work/meta/metadata"
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
+META = os.path.join(DATA_ROOT, "eb_work/meta/metadata")
 # EB_CALIB_FIX lets a parallel run (e.g. the frozen-HVG recompute) write to a separate fixture instead
 # of overwriting the committed one. Default: the committed fixtures/emeraldbay_calibration.json.
 REPO_FIX = os.environ.get("EB_CALIB_FIX",

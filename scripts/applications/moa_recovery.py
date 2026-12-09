@@ -26,8 +26,9 @@ import os, sys, json, ast, numpy as np, pandas as pd
 import pyarrow.parquet as pq
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute   # the per-condition quota n* comes from the single engine (two-arm, real n_c)
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-TW = "/mnt/hdd2/loc-tran/tahoe_work"
+TW = os.path.join(DATA_ROOT, "tahoe_work")
 OUT = os.path.join(TW, "out_dose"); META = os.path.join(TW, "meta/metadata")
 FIXDIR = os.path.join(os.path.dirname(__file__), "..", "..", "fixtures")
 DOSE = 5.0; K_NN = 10; N_DRAWS = 10; MAXNODES = 4000; GHOSTCAP = 50000; THETA = 0.1

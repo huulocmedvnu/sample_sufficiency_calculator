@@ -11,6 +11,7 @@ Three checks:
 import os, json
 import numpy as np
 import pytest
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 FX = os.path.join(os.path.dirname(__file__), "..", "fixtures")
 SRC = os.path.join(os.path.dirname(__file__), "..", "src")
@@ -22,7 +23,7 @@ def _by_name(js):
 
 
 # ---- 1. engine reproduces genetic ground truth ----
-@pytest.mark.skipif(not os.path.exists("/mnt/hdd2/loc-tran/orion_work/full/HCT116/pseudobulk.npz"),
+@pytest.mark.skipif(not os.path.exists(os.path.join(DATA_ROOT, "orion_work/full/HCT116/pseudobulk.npz")),
                     reason="genetic raw intermediates not present")
 def test_engine_reproduces_genetic():
     import sys; sys.path.insert(0, SRC)

@@ -29,6 +29,7 @@ import os, sys, re, json, argparse, numpy as np, scipy.sparse as sp
 import scanpy as sc, anndata as ad, pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute, summarize   # the SINGLE owner of the quota / bias / detection / regime
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 # per-line QC constants (TRADE)
 LINE_QC = {
@@ -79,7 +80,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", required=True, choices=["jurkat", "hepg2"])
     ap.add_argument("--h5ad", required=True)
-    ap.add_argument("--out", default="/mnt/hdd2/loc-tran/trade_work/out")
+    ap.add_argument("--out", default=os.path.join(DATA_ROOT, "trade_work/out"))
     ap.add_argument("--theta", type=float, default=0.1)
     ap.add_argument("--min-cells", type=int, default=25)
     ap.add_argument("--ghost", type=float, default=50000)

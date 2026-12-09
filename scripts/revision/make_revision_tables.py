@@ -7,6 +7,7 @@ smallest test depth, S15 TRADE held-out test at 400 and 120 cells. Writes fixtur
 which docs/SUPPLEMENTARY.md includes verbatim between the TABLES markers.
 """
 import json, os
+from decimal import Decimal, ROUND_HALF_UP
 FX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fixtures")
 
 
@@ -14,16 +15,21 @@ def load(*p):
     return json.load(open(os.path.join(FX, *p)))
 
 
+def hu(x, d):
+    """Round half up, the convention of the manuscript text."""
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+
+
 def pct(x, d=1):
-    return "–" if x is None else f"{100 * x:.{d}f}%"
+    return "–" if x is None else f"{hu(100 * x, d)}%"
 
 
 def f2(x, d=2):
-    return "–" if x is None else f"{x:.{d}f}"
+    return "–" if x is None else f"{hu(x, d)}"
 
 
 def q3(q):
-    return "–" if not q else ", ".join(f"{v:.2f}" for v in q)
+    return "–" if not q else ", ".join(f"{hu(v, 2)}" for v in q)
 
 
 def comma(x):
@@ -67,9 +73,9 @@ out.append("| pilot verdict | predicted angle | conditions | realized / predicte
 out.append("|:--|:--|--:|--:|--:|--:|")
 for b in ss["law_check_bins"]:
     lo, hi = b["pred_deg"]
-    rng = f"{lo:.0f}° to {hi:.0f}°" if hi < 179 else f"above {lo:.0f}°"
-    out.append(f"| {b['pilot_regime']} | {rng} | {comma(b['n'])} | {b['realized_over_predicted']:.2f} | "
-               f"{b['model_expected_ratio']:.2f} | {pct(b['frac_realized_above_theta'])} |")
+    rng = f"{hu(lo, 0)}° to {hu(hi, 0)}°" if hi < 179 else f"above {hu(lo, 0)}°"
+    out.append(f"| {b['pilot_regime']} | {rng} | {comma(b['n'])} | {hu(b['realized_over_predicted'], 2)} | "
+               f"{hu(b['model_expected_ratio'], 2)} | {pct(b['frac_realized_above_theta'])} |")
 out.append("")
 
 # ---------------- S12
@@ -90,16 +96,16 @@ for k, v in cp["by_signal_to_noise"].items():
 lab.append(("excluding adagrasib", cp["excluding_most_repeated_drug"]))
 for name, v in lab:
     lo, hi = v["ratio_p10_p90"]
-    out.append(f"| {name} | {comma(v['pairs'])} | {comma(v['conditions'])} | {v['median_obs_deg']:.1f}° | "
-               f"{v['median_ratio_obs_over_expected']:.1f} ({lo:.2f}–{hi:.1f}) | {v['pct_p_below_0p05']:.1f}% |")
+    out.append(f"| {name} | {comma(v['pairs'])} | {comma(v['conditions'])} | {hu(v['median_obs_deg'], 1)}° | "
+               f"{hu(v['median_ratio_obs_over_expected'], 1)} ({hu(lo, 2)}–{hu(hi, 1)}) | {hu(v['pct_p_below_0p05'], 1)}% |")
 bp = cp["between_plate_component"]; dc = bp["decomposition"]
 out.append("")
-out.append(f"Between-plate covariance: \\(\\operatorname{{tr}}\\boldsymbol{{\\Omega}}={bp['tr_omega']:.2f}\\) (95% bootstrap interval "
-           f"{bp['tr_omega_boot_95'][0]:.2f} to {bp['tr_omega_boot_95'][1]:.2f}) against "
-           f"\\(\\operatorname{{tr}}\\boldsymbol{{\\Sigma}}={bp['tr_sigma']:.1f}\\), the sampling variance of a centroid of "
-           f"{bp['equivalent_cells']:.0f} cells. Over {dc['groups_plate_pair_line']} groups of a plate pair and line with at least "
-           f"ten conditions, the part shared by all conditions of a group was {dc['shared_component_tr']:.2f} per plate and the part "
-           f"specific to each condition {dc['condition_specific_tr']:.2f} (median {dc['condition_specific_tr_median']:.2f}).\n")
+out.append(f"Between-plate covariance: \\(\\operatorname{{tr}}\\boldsymbol{{\\Omega}}={hu(bp['tr_omega'], 2)}\\) (95% bootstrap interval "
+           f"{hu(bp['tr_omega_boot_95'][0], 2)} to {hu(bp['tr_omega_boot_95'][1], 2)}) against "
+           f"\\(\\operatorname{{tr}}\\boldsymbol{{\\Sigma}}={hu(bp['tr_sigma'], 1)}\\), the sampling variance of a centroid of "
+           f"{hu(bp['equivalent_cells'], 0)} cells. Over {dc['groups_plate_pair_line']} groups of a plate pair and line with at least "
+           f"ten conditions, the part shared by all conditions of a group was {hu(dc['shared_component_tr'], 2)} per plate and the part "
+           f"specific to each condition {hu(dc['condition_specific_tr'], 2)} (median {hu(dc['condition_specific_tr_median'], 2)}).\n")
 
 # ---------------- S13
 mo = load("revision", "tahoe_moa_targets.json")
@@ -115,11 +121,11 @@ out.append("| target | resolved nodes | pool-limited nodes | treated cells used 
 out.append("|:--|--:|--:|--:|--:|--:|")
 for th, t in (("5.7°", t1), ("17.2°", t3)):
     out.append(f"| {th} | {comma(t['nodes_resolved'])} | {comma(t['nodes_pool_limited'])} | {comma(t['treated_cells_used'])} | "
-               f"{t['top1_hit_all'][0]:.3f} ({t['top1_hit_all'][1]:.3f}) | {t['top1_hit_loose_resolved'][0]:.3f} ({t['top1_hit_loose_resolved'][1]:.3f}) |")
+               f"{hu(t['top1_hit_all'][0], 3)} ({hu(t['top1_hit_all'][1], 3)}) | {hu(t['top1_hit_loose_resolved'][0], 3)} ({hu(t['top1_hit_loose_resolved'][1], 3)}) |")
 out.append("")
 out.append(f"At 5.7°, {comma(mo['tight_target_unresolved'])} nodes are unresolved. For {comma(mo['tight_target_fixable_by_larger_vehicle'])} "
            f"of them the acquired treated depth would suffice with a larger vehicle (median pool {comma(int(mo['vehicle_pool_needed_median']))} "
-           f"cells against {comma(int(mo['vehicle_pool_actual_median']))} acquired, {mo['vehicle_pool_fold_median']:.1f}-fold). "
+           f"cells against {comma(int(mo['vehicle_pool_actual_median']))} acquired, {hu(mo['vehicle_pool_fold_median'], 1)}-fold). "
            f"{comma(mo['tight_target_not_fixable_with_acquired_treated_depth'])} would need more treated cells than were acquired even "
            "with an unlimited vehicle.\n")
 
@@ -137,9 +143,9 @@ for r in hs["rows"]:
         if b["n"] == 0:
             cells.append("–")
         elif b["n"] == 1:
-            cells.append(f"{b['median']:.2f}, 1")
+            cells.append(f"{hu(b['median'], 2)}, 1")
         else:
-            cells.append(f"{b['median']:.2f} ({b['p10']:.2f}–{b['p90']:.2f}), {comma(b['n'])}")
+            cells.append(f"{hu(b['median'], 2)} ({hu(b['p10'], 2)}–{hu(b['p90'], 2)}), {comma(b['n'])}")
     out.append(f"| {r['dataset']} | " + " | ".join(cells) + " |")
 out.append("")
 
@@ -156,7 +162,7 @@ for line, nm in (("jurkat", "TRADE Jurkat"), ("hepg2", "TRADE HepG2")):
         s = d[key]
         out.append(f"| {nm} | {thr} | {comma(s['n_knockdowns_tested'])} | {s['n_in_regime']} | {f2(s['median_ratio_in_regime'])} | "
                    f"{f2(s['median_ratio_all'])} | {s['n_strong']} | {f2(s['median_ratio_strong'])} ({f2(s['median_r2_strong'], 3)}) | "
-                   f"{s['max_rho2']:.1f} | {s['spearman_deficit_vs_inv_rho2']:.2f} |")
+                   f"{hu(s['max_rho2'], 1)} | {hu(s['spearman_deficit_vs_inv_rho2'], 2)} |")
 out.append("")
 
 path = os.path.join(FX, "revision", "tables_S10_S15.md")

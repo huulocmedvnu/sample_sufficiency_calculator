@@ -11,13 +11,14 @@ Environment:
   QUOTACHECK    path of the quotacheck binary
 """
 import os, ast, json, subprocess, numpy as np, pandas as pd, pyarrow.parquet as pq
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 FIX = os.path.join(ROOT, "fixtures")
-PASS4 = os.environ.get("TAHOE_PASS4", "/mnt/hdd2/loc-tran/tahoe_work/pass4")
-META = os.environ.get("TAHOE_META", "/mnt/hdd2/loc-tran/tahoe_work/meta/metadata")
-WORK = os.environ.get("CQ_WORK", "/mnt/hdd2/loc-tran/work/cellquota")
+PASS4 = os.environ.get("TAHOE_PASS4", os.path.join(DATA_ROOT, "tahoe_work/pass4"))
+META = os.environ.get("TAHOE_META", os.path.join(DATA_ROOT, "tahoe_work/meta/metadata"))
+WORK = os.environ.get("CQ_WORK", os.path.join(DATA_ROOT, "work/cellquota"))
 BIN = os.environ.get("QUOTACHECK", os.path.join(ROOT, "rust", "quotacheck", "target", "release", "quotacheck"))
 SORTED = os.path.join(WORK, "sorted")
 D = 50

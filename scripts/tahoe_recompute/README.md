@@ -1,38 +1,32 @@
-# Tahoe-100M recompute (fresh, from the raw dataset)
+# Tahoe-100M recompute (from the raw dataset)
 
-Recomputes the sample-sufficiency inputs **from the raw Tahoe-100M single-cell counts**
-(`tahoebio/Tahoe-100M` on Hugging Face, 100M+ cells, 379 drugs × 50 cell lines, 3,388 expression
-shards), following the theislab reference workflow
-(<https://theislab.github.io/vevo_Tahoe_100m_analysis/vevo_100m_pca.html>). It replaces the earlier
-cached/derived results.
+Recomputes every Tahoe-100M input of the study from the raw single-cell counts (`tahoebio/Tahoe-100M` on
+Hugging Face, 95.6 million cells passing quality control, 379 drugs at 3 doses in 50 cell lines, 3,388 expression
+shards). The embedding follows the theislab workflow
+(<https://theislab.github.io/vevo_Tahoe_100m_analysis/vevo_100m_pca.html>) with the deviations listed below.
+`bash reproduce.sh tahoe` runs the passes in order; `docs/PIPELINE.md` describes the full pipeline.
 
-## Pipeline
-
-| Step | Script | What it does |
+| pass | script | output (under `$DATA_ROOT/tahoe_work`) |
 |---|---|---|
-| Pass 1 | `pass1_basis.py` | Fit the embedding on a multi-plate subsample: `normalize_total(1e4)` → `log1p` → `highly_variable_genes(n_top_genes=2000)` → `PCA(50)`. Emits `basis.npz` (HVG token ids, PCA components + mean, **σ²** = mean per-PC per-cell variance). |
-| Pass 2 | `pass2_pseudobulk.py` | Stream all 3,388 shards; apply the same per-cell transform; accumulate the per-(drug × cell_line) pseudobulk centroid in HVG log-CP10K space. Resumable (checkpoints every 50 shards); one shard on disk at a time. Emits `pseudobulk.npz`. |
-| Pass 3 | `pass3_quota.py` | Project centroids to the PCA basis; `v = coord(drug,line) − coord(DMSO_TF,line)`, `m = ‖v‖`, `n* = 2(d−1)σ²/(m²θ²)` (θ=0.1). Classify each condition OVER / UNDER / Ghost against its actual cell count, and aggregate the **per-cell-line** UNDER/Ghost breakdown. Emits `quota_per_condition.csv`, `per_cell_line.csv`, `per_drug.csv`, `summary.json`. |
+| 00 | `pass00_metadata.py` | `meta/metadata/*.parquet` (obs, sample, drug and cell-line tables) |
+| 0 | `pass0_layout.py` | `out/` plate and well layout, cell counts |
+| 1 | `pass1_basis.py` (`OUT=out_dose`) | `out_dose/basis.npz`: 2,000 HVG, PCA(50), per-component variances |
+| 2 | `pass2_pseudobulk.py` (`OUT=out_dose`) | `out_dose/pseudobulk.npz`: per (well × line) sums and counts |
+| 4a | `pass4a_stream.py` | `pass4/`: per-cell PCA coordinates (about 20 GB memmap) and condition ids |
+| 4b | `pass4b_curves.py` | `fixtures/tahoe_direct_curves_full.json` (held-out test, per-line-mean reference) |
+| 4c | `pass4c_gating.py` | decision test under the per-line-mean reference |
+| 4d | `pass4d_gating_vehicle.py` | `fixtures/verification_over.json` (decision test against the shared vehicle) |
+| 7 | `pass7_within_cov.py` | `fixtures/chemical_within_cov.json` (run after EmeraldBay, in `reproduce.sh emeraldbay`) |
 
-Run (from repo root):
-```bash
-pip install -r scripts/requirements-recompute.txt   # pinned env (Python 3.13.12); generated the committed fixtures
-export OUT=/mnt/hdd2/loc-tran/tahoe_work/out
-python scripts/tahoe_recompute/pass1_basis.py        # minutes
-python scripts/tahoe_recompute/pass2_pseudobulk.py   # hours (streams ~337 GB); resumable
-python scripts/tahoe_recompute/pass3_quota.py         # seconds
-```
+The quota spectrum itself (`fixtures/unified_spectrum.json`, `fixtures/tahoe_quota_per_condition.csv`) is computed
+by `scripts/run_unified_spectrum.py` from `out_dose/` through the single engine (`src/engine.py`), and the
+revision analyses (`scripts/revision/`) read the per-cell coordinates of pass 4a.
 
-## Faithful-recipe notes / documented deviations
+## Documented deviations from the theislab recipe
 
-* **normalize_total target_sum = 1e4** (fixed CP10K) so the identical transform applies shard-by-shard
-  without a global median pass (the tutorial's default normalizes to the per-run median library size).
-* **PCA dimension d = 50** — the sample-sufficiency framework's embedding dimension; the tutorial uses
-  `n_comps=300` for UMAP visualisation. σ² and n* are reported in this 50-d space.
-* **HVG(2000)** computed on a multi-plate subsample (the tutorial does per-plate HVG then keeps genes
-  appearing in >2 plates); special gene tokens (id < 3) are dropped; centroids use the linear
-  PCA projection of the per-condition mean (exact, since PCA is affine).
-* Baseline `N0` for OVER/UNDER is each condition's **actual acquired cell count**; "Ghost" = n* > 50,000.
-
-Outputs are written outside the repo (`$OUT`, default `/mnt/hdd2/loc-tran/tahoe_work/out`); only the
-distilled numbers/fixtures are committed.
+* `normalize_total` with a fixed target of 1e4 (CP10K), so that the same transform applies shard by shard without
+  a global median pass.
+* PCA dimension d = 50, the embedding dimension of the study (the tutorial uses 300 components for UMAP).
+* 2,000 HVG computed on 14 shards spread across the plates (the tutorial selects HVG per plate and keeps genes
+  found in more than 2 plates). Special gene tokens (id < 3) are dropped. Centroids use the linear PCA projection
+  of the per-condition mean, which is exact because PCA is affine.

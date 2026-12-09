@@ -14,9 +14,10 @@ Env: THETA(0.1), MIN_CELLS(400), REPS(200).
 import os, sys, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute   # quota + OVER classification: two-arm engine, real per-line pool n_c
-BASE = "/mnt/hdd2/loc-tran/tahoe_work/pass4"
-_dose = "/mnt/hdd2/loc-tran/tahoe_work/out_dose"
-BASIS = _dose if os.path.exists(os.path.join(_dose, "basis.npz")) else "/mnt/hdd2/loc-tran/tahoe_work/out"
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
+BASE = os.path.join(DATA_ROOT, "tahoe_work/pass4")
+_dose = os.path.join(DATA_ROOT, "tahoe_work/out_dose")
+BASIS = _dose if os.path.exists(os.path.join(_dose, "basis.npz")) else os.path.join(DATA_ROOT, "tahoe_work/out")
 HERE = os.path.dirname(__file__)
 FIX = os.path.join(HERE, "..", "..", "fixtures", "tahoe_direct_curves_full.json")
 THETA = float(os.environ.get("THETA", "0.1")); MIN_CELLS = int(os.environ.get("MIN_CELLS", "400"))

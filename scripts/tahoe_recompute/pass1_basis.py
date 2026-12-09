@@ -20,10 +20,11 @@ import os, glob, numpy as np, scipy.sparse as sp
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 import scanpy as sc, anndata as ad
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 REPO = "tahoebio/Tahoe-100M"
-CACHE = "/mnt/hdd2/loc-tran/tahoe_work/dl"
-OUT = os.environ.get("OUT", "/mnt/hdd2/loc-tran/tahoe_work/out")
+CACHE = os.path.join(DATA_ROOT, "tahoe_work/dl")
+OUT = os.environ.get("OUT", os.path.join(DATA_ROOT, "tahoe_work/out"))
 N_SHARDS_FIT = int(os.environ.get("N_SHARDS_FIT", "14"))   # spread across the 3388 (~14 plates)
 GENE_WIDTH = 62713          # max token_id (62712) + 1; special tokens 0,1,2 dropped
 TARGET_SUM = 1e4

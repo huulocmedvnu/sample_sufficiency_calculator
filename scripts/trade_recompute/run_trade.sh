@@ -5,7 +5,7 @@
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 PY=python
-WORK=/mnt/hdd2/loc-tran/trade_work
+WORK=${DATA_ROOT:-/mnt/hdd2/loc-tran}/trade_work
 declare -A H5=( [hepg2]="$WORK/GSE264667_hepg2_raw_singlecell_01.h5ad"
                 [jurkat]="$WORK/GSE264667_jurkat_raw_singlecell_01.h5ad" )
 log(){ echo "[$(date '+%H:%M:%S')] $*"; }

@@ -25,9 +25,10 @@ Writes outputs/emeraldbay_invariance.json. Reads eb_work/out (basis, all_cells, 
 import os, sys, json, ast, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
-META = "/mnt/hdd2/loc-tran/eb_work/meta/metadata"
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
+META = os.path.join(DATA_ROOT, "eb_work/meta/metadata")
 COORDS_NPZ = os.environ.get("EB_COORDS", os.path.join(OUT, "all_cells.npz"))  # full 52-line atlas
 HERE = os.path.dirname(__file__)
 FIGDIR = os.path.join(HERE, "..", "..", "outputs"); os.makedirs(FIGDIR, exist_ok=True)

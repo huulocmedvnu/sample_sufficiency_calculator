@@ -18,6 +18,7 @@ Outputs -> $OUT/<LINE>/pseudobulk.npz : gt_names, cnt, csum(G,50), csq(G,50), n_
 """
 import os, argparse, time, numpy as np, scipy.sparse as sp, pandas as pd
 import lance
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 HF = "hf://datasets/slaf-project/X-Atlas-Orion"
 NTC = "Non-Targeting"
@@ -25,7 +26,7 @@ NTC = "Non-Targeting"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", required=True)
-    ap.add_argument("--dir", default="/mnt/hdd2/loc-tran/orion_work/full")
+    ap.add_argument("--dir", default=os.path.join(DATA_ROOT, "orion_work/full"))
     ap.add_argument("--basis", required=True, help="path to basis.npz (components, pca_mean, hvg_ids)")
     ap.add_argument("--chunk", type=int, default=16_000_000)
     ap.add_argument("--ckpt-every", type=int, default=40)

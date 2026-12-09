@@ -16,6 +16,7 @@ Outputs -> fixtures/trade_<line>_falsification.json (+ per-knockdown rows).
 """
 import os, sys, json, argparse, subprocess, numpy as np
 from scipy.stats import spearmanr
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BIN = os.environ.get("QUOTACHECK", os.path.join(ROOT, "rust", "quotacheck", "target", "release", "quotacheck"))
@@ -45,7 +46,7 @@ def summarize(R, min_N, rho2_min):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", required=True)
-    ap.add_argument("--dir", default="/mnt/hdd2/loc-tran/trade_work/out")
+    ap.add_argument("--dir", default=os.path.join(DATA_ROOT, "trade_work/out"))
     ap.add_argument("--out-fixtures", default="fixtures")
     ap.add_argument("--min-N", type=int, default=120)
     ap.add_argument("--reps", type=int, default=200)

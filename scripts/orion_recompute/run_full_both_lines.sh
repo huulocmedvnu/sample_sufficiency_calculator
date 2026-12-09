@@ -7,8 +7,8 @@
 set -u
 cd "$(dirname "$0")/../.." || exit 1          # repo root
 PY=python
-FULL=/mnt/hdd2/loc-tran/orion_work/full
-PILOT=/mnt/hdd2/loc-tran/orion_work/pilot
+FULL=${DATA_ROOT:-/mnt/hdd2/loc-tran}/orion_work/full
+PILOT=${DATA_ROOT:-/mnt/hdd2/loc-tran}/orion_work/pilot
 mkdir -p "$FULL/HCT116" "$FULL/HEK293T"
 log(){ echo "[$(date '+%H:%M:%S')] $*"; }
 

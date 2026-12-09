@@ -9,9 +9,9 @@
 #   EB_CALIB_FIX  -> fixtures/emeraldbay_calibration_frozen.json   (pass3 + pass5)
 #   EB_FIX        -> fixtures/emeraldbay_falsification_frozen.json (pass4)
 set -euo pipefail
-cd /mnt/hdd2/loc-tran/sample_sufficiency_calculator
-ROOT=/mnt/hdd2/loc-tran/sample_sufficiency_calculator
-export OUT_EB=/mnt/hdd2/loc-tran/eb_work/out_frozen
+cd "$(dirname "$0")/../.."
+ROOT=$PWD
+export OUT_EB=${DATA_ROOT:-/mnt/hdd2/loc-tran}/eb_work/out_frozen
 export FROZEN_HVG=$ROOT/fixtures/emeraldbay_frozen_hvg.json
 export EB_CALIB_FIX=$ROOT/fixtures/emeraldbay_calibration_frozen.json
 mkdir -p "$OUT_EB"

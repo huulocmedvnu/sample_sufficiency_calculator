@@ -15,12 +15,13 @@ Env: N_WORKERS(8), CKPT_EVERY(25), MAXN(101_000_000).
 import os, json, time, threading, queue, numpy as np, scipy.sparse as sp
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 REPO = "tahoebio/Tahoe-100M"
-CACHE = "/mnt/hdd2/loc-tran/tahoe_work/dl2"
-BASE = "/mnt/hdd2/loc-tran/tahoe_work/pass4"; os.makedirs(BASE, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
-_dose = "/mnt/hdd2/loc-tran/tahoe_work/out_dose"
-BASIS = _dose if os.path.exists(os.path.join(_dose, "basis.npz")) else "/mnt/hdd2/loc-tran/tahoe_work/out"
+CACHE = os.path.join(DATA_ROOT, "tahoe_work/dl2")
+BASE = os.path.join(DATA_ROOT, "tahoe_work/pass4"); os.makedirs(BASE, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
+_dose = os.path.join(DATA_ROOT, "tahoe_work/out_dose")
+BASIS = _dose if os.path.exists(os.path.join(_dose, "basis.npz")) else os.path.join(DATA_ROOT, "tahoe_work/out")
 N_TOTAL = 3388
 N_WORKERS = int(os.environ.get("N_WORKERS", "8"))
 CKPT_EVERY = int(os.environ.get("CKPT_EVERY", "25"))

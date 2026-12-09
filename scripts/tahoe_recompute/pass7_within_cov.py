@@ -8,7 +8,8 @@ the engine now sees the REAL anisotropic diagonal Sigma. Tahoe sigma2 reproduces
 EmeraldBay's ell is computed directly from its pseudobulk sumsq (already stored).
 """
 import os, json, numpy as np
-BASE = "/mnt/hdd2/loc-tran/tahoe_work/pass4"; NC = 50
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
+BASE = os.path.join(DATA_ROOT, "tahoe_work/pass4"); NC = 50
 FX = os.path.join(os.path.dirname(__file__), "..", "..", "fixtures")
 
 
@@ -30,7 +31,7 @@ def tahoe_ell():
 
 
 def eb_ell():
-    z = np.load("/mnt/hdd2/loc-tran/eb_work/out/pseudobulk.npz", allow_pickle=True)
+    z = np.load(os.path.join(DATA_ROOT, "eb_work/out/pseudobulk.npz"), allow_pickle=True)
     s, sq, c = z["sums"], z["sumsq"], z["counts"]; ok = c >= 2
     return (sq[ok] - s[ok] ** 2 / c[ok, None]).sum(0) / (c[ok] - 1).sum()
 

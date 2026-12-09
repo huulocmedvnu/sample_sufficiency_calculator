@@ -11,9 +11,10 @@ Scored-condition QC: a knockdown must have >= MIN_CELLS acquired cells to have a
 (this is a measurement requirement, not the arbitrary cell-count denominator filter of finding #2).
 """
 import os, re, numpy as np
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-ORION = os.environ.get("ORION_OUT", "/mnt/hdd2/loc-tran/orion_work/full")
-TRADE = os.environ.get("TRADE_OUT", "/mnt/hdd2/loc-tran/trade_work/out")
+ORION = os.environ.get("ORION_OUT", os.path.join(DATA_ROOT, "orion_work/full"))
+TRADE = os.environ.get("TRADE_OUT", os.path.join(DATA_ROOT, "trade_work/out"))
 MIN_CELLS = 25
 NTC_RE = re.compile(r"non.?target|^ntc$|control|safe.?harbor|scramble|negative", re.I)
 

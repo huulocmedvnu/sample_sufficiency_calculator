@@ -11,8 +11,9 @@ Source : eb_work/out/frozen_hvg_confirm.json  (key "frozen_hvg_ids")
 Output : fixtures/emeraldbay_frozen_hvg.json   (JSON list of 2000 gene token ids, sorted)
 """
 import os, json, numpy as np
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-SRC = "/mnt/hdd2/loc-tran/eb_work/out/frozen_hvg_confirm.json"
+SRC = os.path.join(DATA_ROOT, "eb_work/out/frozen_hvg_confirm.json")
 HERE = os.path.dirname(__file__)
 DST = os.path.join(HERE, "..", "..", "fixtures", "emeraldbay_frozen_hvg.json")
 

@@ -24,8 +24,8 @@ Modes
 -----
 compare : two already-fit basis.npz files (no download). e.g. Orion pilot vs full for the same line.
     python scripts/check_basis_stability.py compare \
-        --basis-a /mnt/hdd2/loc-tran/orion_work/pilot/HCT116/basis.npz \
-        --basis-b /mnt/hdd2/loc-tran/orion_work/full/HCT116/basis.npz
+        --basis-a $DATA_ROOT/orion_work/pilot/HCT116/basis.npz \
+        --basis-b $DATA_ROOT/orion_work/full/HCT116/basis.npz
 
 fit     : load the committed basis A, fit a fresh basis B on a DISJOINT plate-spread set of shards
           (Tahoe / EmeraldBay), then compare. Downloads N_SHARDS shards one at a time (deleted after).
@@ -33,6 +33,7 @@ fit     : load the committed basis A, fit a fresh basis B on a DISJOINT plate-sp
     python scripts/check_basis_stability.py fit --dataset emeraldbay --n-shards 10
 """
 import os, argparse, numpy as np
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 
 # ---------------------------------------------------------------- basis IO / geometry
@@ -128,12 +129,12 @@ def report(A, B):
 # ---------------------------------------------------------------- fit mode (Tahoe / EmeraldBay)
 
 DATASETS = {
-    "tahoe": dict(repo="tahoebio/Tahoe-100M", cache="/mnt/hdd2/loc-tran/tahoe_work/dl_stab",
+    "tahoe": dict(repo="tahoebio/Tahoe-100M", cache=os.path.join(DATA_ROOT, "tahoe_work/dl_stab"),
                   fmt="data/train-{i:05d}-of-03388.parquet", n_total=3388, gene_width=62713,
-                  basis="/mnt/hdd2/loc-tran/tahoe_work/out/basis.npz", n_default=14),
-    "emeraldbay": dict(repo="tahoebio/EmeraldBay", cache="/mnt/hdd2/loc-tran/eb_work/dl_stab",
+                  basis=os.path.join(DATA_ROOT, "tahoe_work/out/basis.npz"), n_default=14),
+    "emeraldbay": dict(repo="tahoebio/EmeraldBay", cache=os.path.join(DATA_ROOT, "eb_work/dl_stab"),
                        fmt="expression_data/train-{i:05d}-of-00116.parquet", n_total=116, gene_width=63287,
-                       basis="/mnt/hdd2/loc-tran/eb_work/out/basis.npz", n_default=10),
+                       basis=os.path.join(DATA_ROOT, "eb_work/out/basis.npz"), n_default=10),
 }
 
 

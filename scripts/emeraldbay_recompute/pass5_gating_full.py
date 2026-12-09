@@ -15,7 +15,8 @@ gating_accuracy_scope). Run: python scripts/emeraldbay_recompute/pass5_gating_fu
 import os, sys, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute   # OVER classification + n* via the single engine (two-arm, real per-line pool)
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
 # EB_CALIB_FIX must point at the SAME fixture pass3 wrote (this pass updates it in place with the
 # full-atlas gating result). Default: the committed fixtures/emeraldbay_calibration.json.
 FIX = os.environ.get("EB_CALIB_FIX",

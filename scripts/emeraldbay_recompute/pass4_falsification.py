@@ -22,9 +22,10 @@ Run:  python scripts/emeraldbay_recompute/pass4_falsification.py
 """
 import os, json, ast, numpy as np
 import pyarrow.parquet as pq
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
-OUT = os.environ.get("OUT_EB", "/mnt/hdd2/loc-tran/eb_work/out")
-META = "/mnt/hdd2/loc-tran/eb_work/meta/metadata"
+OUT = os.environ.get("OUT_EB", os.path.join(DATA_ROOT, "eb_work/out"))
+META = os.path.join(DATA_ROOT, "eb_work/meta/metadata")
 COORDS_NPZ = os.environ.get("EB_COORDS", None)     # None -> shared_cells.npz (5 lines); else full-atlas store
 HERE = os.path.dirname(__file__)
 FIX = os.environ.get("EB_FIX", os.path.join(HERE, "..", "..", "fixtures", "emeraldbay_falsification.json"))

@@ -2,49 +2,49 @@
 
 | pilot cells per arm | covariance | \(k\) | recommend | pool-limited | inconclusive | met (plug-in) | recommend (conservative) | met (conservative) | conservative / true quota |
 |--:|:--|--:|--:|--:|--:|--:|--:|--:|:--|
-| 50 | sample | 0.8 | 0.2% | 0.0% | 0.5% | 0.0% | 0.1% | 0.0% | – |
+| 50 | sample | 0.8 | 0.3% | 0.0% | 0.5% | 0.0% | 0.2% | 0.0% | – |
 | 50 | sample | 0.9 | 0.4% | 0.0% | 2.8% | 0.0% | 0.4% | 0.0% | – |
 | 50 | sample | 1 | 2.3% | 0.0% | 6.8% | 0.0% | 1.7% | 36.4% | – |
-| 50 | sample | 1.1 | 6.3% | 0.0% | 13.6% | 0.0% | 5.2% | 81.0% | 0.42, 1.37, 16.93 |
-| 50 | sample | 1.25 | 20.8% | 0.0% | 25.1% | 0.0% | 17.9% | 97.5% | 0.88, 3.17, 21.45 |
+| 50 | sample | 1.1 | 6.4% | 0.0% | 13.6% | 0.0% | 5.3% | 81.0% | 0.42, 1.37, 16.93 |
+| 50 | sample | 1.25 | 20.8% | 0.0% | 25.1% | 0.0% | 18.0% | 97.5% | 0.88, 3.17, 21.45 |
 | 50 | sample | 1.5 | 75.8% | 0.0% | 15.5% | 55.7% | 73.1% | 98.8% | 1.13, 3.00, 30.59 |
 | 50 | sample | 2 | 100.0% | 0.0% | 0.0% | 73.0% | 100.0% | 99.8% | 1.10, 1.73, 3.70 |
 | 50 | sample | 4 | 100.0% | 0.0% | 0.0% | 89.1% | 100.0% | 100.0% | 1.04, 1.22, 1.44 |
 | 50 | Ledoit–Wolf | 0.8 | 0.4% | 0.0% | 1.2% | 0.0% | 0.2% | 0.0% | – |
 | 50 | Ledoit–Wolf | 0.9 | 1.7% | 0.0% | 3.0% | 0.0% | 1.5% | 0.0% | – |
 | 50 | Ledoit–Wolf | 1 | 4.2% | 0.0% | 6.2% | 0.0% | 3.7% | 32.4% | – |
-| 50 | Ledoit–Wolf | 1.1 | 10.2% | 0.0% | 13.5% | 0.0% | 8.3% | 83.8% | 0.38, 1.35, 14.59 |
-| 50 | Ledoit–Wolf | 1.25 | 32.0% | 0.0% | 20.8% | 0.2% | 29.2% | 95.0% | 0.76, 2.71, 49.90 |
-| 50 | Ledoit–Wolf | 1.5 | 81.5% | 0.0% | 10.2% | 55.0% | 78.9% | 98.2% | 1.02, 2.57, 24.38 |
+| 50 | Ledoit–Wolf | 1.1 | 10.2% | 0.0% | 13.5% | 0.0% | 8.4% | 83.8% | 0.38, 1.35, 14.59 |
+| 50 | Ledoit–Wolf | 1.25 | 32.1% | 0.0% | 20.8% | 0.2% | 29.3% | 95.0% | 0.76, 2.71, 49.90 |
+| 50 | Ledoit–Wolf | 1.5 | 81.6% | 0.0% | 10.3% | 55.0% | 78.9% | 98.2% | 1.02, 2.57, 24.38 |
 | 50 | Ledoit–Wolf | 2 | 100.0% | 0.0% | 0.0% | 68.5% | 100.0% | 99.5% | 1.04, 1.61, 3.30 |
 | 50 | Ledoit–Wolf | 4 | 100.0% | 0.0% | 0.0% | 82.9% | 100.0% | 99.9% | 1.01, 1.18, 1.38 |
 | 200 | sample | 0.8 | 0.0% | 75.1% | 21.8% | – | 0.0% | – | – |
-| 200 | sample | 0.9 | 0.2% | 34.4% | 65.3% | 0.0% | 0.1% | 0.0% | – |
-| 200 | sample | 1 | 3.5% | 5.7% | 90.8% | 0.0% | 2.5% | 88.2% | – |
+| 200 | sample | 0.9 | 0.2% | 34.4% | 65.4% | 0.0% | 0.2% | 0.0% | – |
+| 200 | sample | 1 | 3.5% | 5.7% | 90.8% | 0.0% | 2.6% | 88.2% | – |
 | 200 | sample | 1.1 | 27.1% | 0.3% | 72.7% | 20.1% | 23.6% | 97.9% | 0.79, 2.73, 26.39 |
 | 200 | sample | 1.25 | 89.5% | 0.0% | 10.5% | 77.0% | 87.2% | 99.3% | 1.08, 2.47, 17.91 |
 | 200 | sample | 1.5 | 100.0% | 0.0% | 0.0% | 84.0% | 100.0% | 99.9% | 1.05, 1.54, 2.58 |
 | 200 | sample | 2 | 100.0% | 0.0% | 0.0% | 90.0% | 100.0% | 99.8% | 1.03, 1.24, 1.51 |
 | 200 | sample | 4 | 100.0% | 0.0% | 0.0% | 98.0% | 100.0% | 100.0% | 1.02, 1.09, 1.18 |
 | 200 | Ledoit–Wolf | 0.8 | 0.0% | 74.3% | 22.5% | – | 0.0% | – | – |
-| 200 | Ledoit–Wolf | 0.9 | 0.1% | 34.4% | 65.3% | 0.0% | 0.1% | 0.0% | – |
+| 200 | Ledoit–Wolf | 0.9 | 0.1% | 34.4% | 65.4% | 0.0% | 0.1% | 0.0% | – |
 | 200 | Ledoit–Wolf | 1 | 3.2% | 5.8% | 91.0% | 0.0% | 2.6% | 76.9% | – |
 | 200 | Ledoit–Wolf | 1.1 | 30.0% | 0.4% | 69.7% | 19.8% | 27.0% | 97.4% | 0.74, 2.57, 27.44 |
-| 200 | Ledoit–Wolf | 1.25 | 90.4% | 0.0% | 9.6% | 77.5% | 88.3% | 99.5% | 1.05, 2.43, 16.19 |
+| 200 | Ledoit–Wolf | 1.25 | 90.4% | 0.0% | 9.6% | 77.5% | 88.4% | 99.5% | 1.05, 2.43, 16.19 |
 | 200 | Ledoit–Wolf | 1.5 | 100.0% | 0.0% | 0.0% | 83.3% | 100.0% | 99.8% | 1.05, 1.52, 2.54 |
 | 200 | Ledoit–Wolf | 2 | 100.0% | 0.0% | 0.0% | 90.7% | 100.0% | 99.8% | 1.02, 1.24, 1.54 |
 | 200 | Ledoit–Wolf | 4 | 100.0% | 0.0% | 0.0% | 97.6% | 100.0% | 100.0% | 1.01, 1.09, 1.17 |
 | 1,000 | sample | 0.8 | 0.0% | 100.0% | 0.0% | – | 0.0% | – | – |
 | 1,000 | sample | 0.9 | 0.0% | 90.1% | 9.9% | – | 0.0% | – | – |
-| 1,000 | sample | 1 | 4.3% | 5.2% | 90.5% | 19.5% | 3.4% | 97.1% | – |
-| 1,000 | sample | 1.1 | 88.0% | 0.0% | 11.9% | 93.5% | 85.3% | 99.9% | 1.03, 2.40, 16.92 |
+| 1,000 | sample | 1 | 4.4% | 5.2% | 90.5% | 19.5% | 3.4% | 97.1% | – |
+| 1,000 | sample | 1.1 | 88.1% | 0.0% | 12.0% | 93.5% | 85.3% | 99.9% | 1.03, 2.40, 16.92 |
 | 1,000 | sample | 1.25 | 100.0% | 0.0% | 0.0% | 96.3% | 100.0% | 99.8% | 1.04, 1.38, 2.04 |
 | 1,000 | sample | 1.5 | 100.0% | 0.0% | 0.0% | 98.4% | 100.0% | 100.0% | 1.02, 1.18, 1.39 |
 | 1,000 | sample | 2 | 100.0% | 0.0% | 0.0% | 98.7% | 100.0% | 100.0% | 1.01, 1.09, 1.18 |
 | 1,000 | sample | 4 | 100.0% | 0.0% | 0.0% | 100.0% | 100.0% | 100.0% | 1.01, 1.04, 1.07 |
 | 1,000 | Ledoit–Wolf | 0.8 | 0.0% | 100.0% | 0.0% | – | 0.0% | – | – |
 | 1,000 | Ledoit–Wolf | 0.9 | 0.0% | 89.6% | 10.4% | – | 0.0% | – | – |
-| 1,000 | Ledoit–Wolf | 1 | 4.3% | 5.4% | 90.2% | 18.4% | 3.5% | 94.2% | – |
+| 1,000 | Ledoit–Wolf | 1 | 4.4% | 5.4% | 90.3% | 18.4% | 3.5% | 94.2% | – |
 | 1,000 | Ledoit–Wolf | 1.1 | 87.2% | 0.0% | 12.8% | 92.6% | 85.4% | 99.9% | 1.03, 2.45, 20.88 |
 | 1,000 | Ledoit–Wolf | 1.25 | 100.0% | 0.0% | 0.0% | 94.4% | 100.0% | 100.0% | 1.02, 1.37, 1.96 |
 | 1,000 | Ledoit–Wolf | 1.5 | 100.0% | 0.0% | 0.0% | 97.8% | 100.0% | 99.9% | 1.02, 1.17, 1.37 |
@@ -80,9 +80,9 @@
 | \(\rho^2\ge3\) | 970 | 784 | 31.7° | 8.2 (1.13–44.1) | 96.0% |
 | excluding adagrasib | 7,555 | 7,269 | 61.7° | 7.2 (1.35–28.2) | 95.1% |
 
-Between-plate covariance: \(\operatorname{tr}\boldsymbol{\Omega}=1.53\) (95% bootstrap interval 1.45 to 1.59) against \(\operatorname{tr}\boldsymbol{\Sigma}=47.8\), the sampling variance of a centroid of 31 cells. Over 214 groups of a plate pair and line with at least ten conditions, the part shared by all conditions of a group was 0.57 per plate and the part specific to each condition 0.89 (median 0.37).
+Between-plate covariance: \(\operatorname{tr}\boldsymbol{\Omega}=1.53\) (95% bootstrap interval 1.45 to 1.59) against \(\operatorname{tr}\boldsymbol{\Sigma}=47.8\), the sampling variance of a centroid of 31 cells. Over 214 groups of a plate pair and line with at least ten conditions, the part shared by all conditions of a group was 0.58 per plate and the part specific to each condition 0.89 (median 0.37).
 
-**Supplementary Table S13. Mechanism-label neighbors at two angular targets** (Tahoe-100M, 5 µM, 8,950 drug × line nodes, 179 drugs, 25 fine mechanism labels shared by at least two drugs, 50 lines, 50 subsamples per node). A node is sampled at its quota when that is finite and below its acquired depth, and at its acquired depth otherwise. *Top-1 hit* is the share of nodes whose nearest other-drug node in the same line carries the same label (mean over subsamples, with its standard deviation across the 50 subsamples). At full depth the hit rate is 19.9%, against 5.5% under label permutation across drugs (95% range 3.6% to 7.9%).
+**Supplementary Table S13. Mechanism-label neighbors at two angular targets** (Tahoe-100M, 5 µM, 8,950 drug × line nodes, 179 drugs, 25 fine mechanism labels shared by at least two drugs, 50 lines, 50 subsamples per node). A node is sampled at its quota when that is finite and below its acquired depth, and at its acquired depth otherwise. *Top-1 hit* is the share of nodes whose nearest other-drug node in the same line carries the same label (mean over subsamples, with its standard deviation across the 50 subsamples). At full depth the hit rate is 19.9%, against 5.6% under label permutation across drugs (95% range 3.7% to 7.9%).
 
 | target | resolved nodes | pool-limited nodes | treated cells used | top-1 hit, all nodes | top-1 hit, nodes resolved at 17.2° |
 |:--|--:|--:|--:|--:|--:|
@@ -97,10 +97,10 @@ At 5.7°, 7,425 nodes are unresolved. For 924 of them the acquired treated depth
 |---|--:|--:|--:|--:|--:|
 | Tahoe-100M | 0.43 (0.23–0.69), 6,400 | 0.62 (0.36–0.89), 27,216 | 0.76 (0.55–0.96), 18,214 | 0.87 (0.73–0.97), 3,386 | 0.97 (0.89–1.01), 979 |
 | EmeraldBay | 0.24 (0.12–0.44), 376 | 0.46 (0.28–0.69), 401 | 0.63 (0.51–0.84), 139 | 0.77 (0.70–0.93), 18 | 0.98 (0.96–1.02), 24 |
-| Orion HCT116 | 0.14 (0.08–0.34), 1,024 | 0.30 (0.20–0.54), 29 | 0.52 (0.42–0.77), 6 | – | – |
+| Orion HCT116 | 0.14 (0.08–0.34), 1,024 | 0.30 (0.21–0.54), 29 | 0.52 (0.42–0.77), 6 | – | – |
 | Orion HEK293T | 0.30 (0.08–1.19), 2,650 | 0.17 (0.11–0.38), 15 | 0.48 (0.38–0.60), 4 | 0.51, 1 | – |
-| TRADE Jurkat | 0.13 (0.09–0.21), 8 | 0.47 (0.28–0.77), 13 | 0.70 (0.51–0.92), 13 | 0.84 (0.73–0.93), 4 | – |
-| TRADE HepG2 | 0.15, 1 | 0.74 (0.36–0.82), 3 | 0.89 (0.84–1.00), 3 | 1.00 (1.00–1.01), 2 | – |
+| TRADE Jurkat | 0.13 (0.09–0.21), 8 | 0.47 (0.28–0.77), 13 | 0.70 (0.51–0.92), 13 | 0.85 (0.73–0.93), 4 | – |
+| TRADE HepG2 | 0.15, 1 | 0.74 (0.37–0.82), 3 | 0.89 (0.85–1.00), 3 | 1.01 (1.00–1.01), 2 | – |
 
 **Supplementary Table S15. TRADE held-out test at two cell-count thresholds.** The signal-to-noise ratio is the per-cell \(\rho^2\) of every other screen. Ratios are the realized over the predicted slope of \(\theta^2\) on \((1/n-1/N)\). Strong knockdowns are those with full-depth \(m>4\). Spearman is the rank correlation between the slope deficit and \(1/\rho^2\).
 

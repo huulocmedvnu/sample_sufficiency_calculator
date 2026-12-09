@@ -16,12 +16,13 @@ Projection is byte-identical to pass2: coord = log1p(count/total_counts*1e4)[HVG
 - (pca_mean @ components.T). Resumable: checkpoints (offset + retained coords) to $OUT/<LINE>/heldout_ckpt.npz.
 
 Run:  python scripts/orion_recompute/pass4_heldout_stream.py --line HCT116 \
-        --basis /mnt/hdd2/loc-tran/orion_work/full/HCT116/basis.npz \
-        --pseudobulk /mnt/hdd2/loc-tran/orion_work/full/HCT116/pseudobulk.npz
+        --basis $DATA_ROOT/orion_work/full/HCT116/basis.npz \
+        --pseudobulk $DATA_ROOT/orion_work/full/HCT116/pseudobulk.npz
 Output -> fixtures/orion_<LINE>_heldout.json
 """
 import os, sys, time, json, argparse
 import numpy as np, scipy.sparse as sp, pandas as pd, lance
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 HF = "hf://datasets/slaf-project/X-Atlas-Orion"
 NTC = "Non-Targeting"
@@ -85,7 +86,7 @@ def main():
     ap.add_argument("--line", default="HCT116", choices=["HCT116", "HEK293T"])
     ap.add_argument("--basis", required=True)
     ap.add_argument("--pseudobulk", required=True, help="pass2 pseudobulk.npz (for NTC centroid)")
-    ap.add_argument("--out", default=os.environ.get("OUT", "/mnt/hdd2/loc-tran/orion_work/full"))
+    ap.add_argument("--out", default=os.environ.get("OUT", os.path.join(DATA_ROOT, "orion_work/full")))
     ap.add_argument("--fixtures", default=os.path.join(os.path.dirname(__file__), "..", "..", "fixtures"))
     ap.add_argument("--chunk", type=int, default=8_000_000)
     ap.add_argument("--ckpt-every", type=int, default=40)

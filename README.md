@@ -134,17 +134,23 @@ docs/                   THEORY.md (derivation), THEORY_PRIMER.md, ARCHITECTURE.m
 
 ## Reproducing the results
 
+`reproduce.sh` runs the whole study, from the public raw atlases to the submitted documents, in resumable stages
+(`env`, `tahoe`, `emeraldbay`, `orion`, `trade`, `fixtures`, `paper`). `docs/PIPELINE.md` lists the scripts,
+outputs and resources of each stage.
+
 | what | command | needs |
 |---|---|---|
-| tests and guards | `PYTHONPATH=src python -m pytest tests/ -q` | Python 3.10 to 3.12 |
+| tests, guards and the number check | `PYTHONPATH=src python -m pytest tests/ -q` | Python 3.10 to 3.13 |
+| numbers of the text against the fixtures | `python scripts/check_numbers.py` | the committed fixtures |
+| figures and documents | `bash reproduce.sh paper` | plotly with kaleido, pandoc 3, LibreOffice |
+| fixtures from the intermediate files | `bash reproduce.sh fixtures` | the outputs of the raw stages under `DATA_ROOT` |
+| everything from raw counts | `DATA_ROOT=/scratch bash reproduce.sh all` | about 80 GB of disk and 2 days on a 96-core server |
+| compare a rerun with the committed fixtures | `python scripts/compare_fixtures.py fixtures <rerun>/fixtures` | |
 | symbolic and Monte-Carlo checks | `python tests/verify_theory.py` | sympy, numpy |
 | Lean proofs | `cd lean && lake exe cache get && lake build` | Lean 4 toolchain (pinned in `lean/lean-toolchain`) |
-| figures | `python3 scripts/make_figures_plotly.py` | plotly ≥ 5.20 with kaleido 0.2.x, numpy, scipy, pillow |
-| six-screen spectrum | `python scripts/run_unified_spectrum.py` | per-condition caches from the recompute pipelines |
-| from-raw recompute | `scripts/*_recompute/` | the raw atlases (Tahoe-100M, EmeraldBay, X-Atlas/Orion, TRADE) |
 
-Everything down to the figures runs from the committed fixtures. The recompute pipelines stream the raw atlases
-(tens of gigabytes) and are provided for full reproducibility rather than everyday use.
+Everything down to the figures and documents runs from the committed fixtures. The raw stages stream the atlases
+(Tahoe-100M, EmeraldBay, X-Atlas/Orion, TRADE) and write only small fixtures back to the repository.
 
 ## Design guarantees
 

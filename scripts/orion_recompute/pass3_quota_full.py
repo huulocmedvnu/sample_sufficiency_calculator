@@ -15,6 +15,7 @@ Outputs -> fixtures/orion_<LINE>_quota.csv (per gene) and fixtures/orion_<LINE>_
 import os, sys, argparse, json, numpy as np, pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from engine import compute, summarize
+DATA_ROOT = os.environ.get("DATA_ROOT", "/mnt/hdd2/loc-tran")  # root of the raw and intermediate data (see docs/PIPELINE.md)
 
 NTC = "Non-Targeting"
 
@@ -22,7 +23,7 @@ NTC = "Non-Targeting"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", required=True)
-    ap.add_argument("--dir", default="/mnt/hdd2/loc-tran/orion_work/full")
+    ap.add_argument("--dir", default=os.path.join(DATA_ROOT, "orion_work/full"))
     ap.add_argument("--theta", type=float, default=0.1)
     ap.add_argument("--ghost", type=float, default=50000)
     ap.add_argument("--min-cells", type=int, default=25, help="min acquired cells to score a perturbation")
