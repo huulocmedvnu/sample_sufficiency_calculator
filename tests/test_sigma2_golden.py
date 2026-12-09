@@ -21,6 +21,7 @@ GOLDEN = {
     "Tahoe-100M (full atlas)":       0.9567,
     "EmeraldBay (full 52-line)":     0.9380,
     "EmeraldBay (5-shared-line)":    0.8673,
+    "EmeraldBay (sample x line)":    0.9174,
     "Orion HCT116":                  0.9133,
     "Orion HEK293T":                 1.0334,
     "TRADE Jurkat":                  1.4975,
@@ -36,7 +37,8 @@ def test_sigma2_fixtures_match_golden():
     got = {
         "Tahoe-100M (full atlas)":    _load("tahoe_constants.json")["sigma2"],
         "EmeraldBay (full 52-line)":  _load("emeraldbay_falsification_full.json")["sigma2_confirmation"]["within_condition"],
-        "EmeraldBay (5-shared-line)": _load("emeraldbay_calibration.json")["sigma2_mean"],
+        "EmeraldBay (5-shared-line)": _load("emeraldbay_falsification.json")["sigma2_confirmation"]["within_condition"],
+        "EmeraldBay (sample x line)": _load("emeraldbay_calibration.json")["sigma2_mean"],
         "Orion HCT116":               _load("orion_HCT116_summary.json")["sigma2_within"],
         "Orion HEK293T":              _load("orion_HEK293T_summary.json")["sigma2_within"],
         "TRADE Jurkat":               _load("trade_jurkat_summary.json")["sigma2_within"],
@@ -46,11 +48,11 @@ def test_sigma2_fixtures_match_golden():
         assert abs(got[k] - gold) < 5e-4, f"{k}: fixture {got[k]} != golden {gold}"
 
 
-def test_5line_matches_falsification_fixture():
-    # the 5-line calibration value must equal the 5-line falsification value (same canonical def)
-    a = _load("emeraldbay_calibration.json")["sigma2_mean"]
-    b = _load("emeraldbay_falsification.json")["sigma2_confirmation"]["within_condition"]
-    assert abs(a - b) < 5e-4, f"5-line calibration {a} != falsification {b}"
+def test_calibration_scalar_matches_its_per_pc_variances():
+    # the calibration scalar is the mean of the per-PC variances written next to it (sample x line
+    # pooling over all 52 lines, the value of the spectrum table), never a value copied from another scope
+    c = _load("emeraldbay_calibration.json")
+    assert abs(c["sigma2_mean"] - float(np.mean(c["per_component_variance"]))) < 5e-4
 
 
 def test_canonical_function_pooled_identity():
