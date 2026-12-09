@@ -98,10 +98,11 @@ stage_fixtures(){
 
 stage_paper(){
   run $PY scripts/make_figures_plotly.py
-  run $PY scripts/make_fig1_word.py
+  [ -f scripts/make_fig1_word.py ] && run $PY scripts/make_fig1_word.py
   $PY -m pytest -q
-  run $PY scripts/check_numbers.py
-  run bash scripts/revision/build_revision.sh
+  [ -f scripts/check_numbers.py ] && run $PY scripts/check_numbers.py      # manuscript text: private repository only
+  [ -f scripts/revision/build_revision.sh ] && run bash scripts/revision/build_revision.sh
+  true
 }
 
 [ $# -ge 1 ] || { sed -n '2,30p' "$0"; exit 1; }
