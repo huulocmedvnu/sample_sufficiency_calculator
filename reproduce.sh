@@ -36,7 +36,7 @@ run(){ log "$*"; $NICE "$@"; }
 
 stage_env(){
   $PY - <<'EOF'
-import importlib, sys
+import importlib.util, sys
 need = ["numpy", "scipy", "pandas", "pyarrow", "scanpy", "anndata", "sklearn", "huggingface_hub", "lance", "plotly"]
 miss = [m for m in need if importlib.util.find_spec(m) is None]
 print("python", sys.version.split()[0], "| missing:", miss or "none")
