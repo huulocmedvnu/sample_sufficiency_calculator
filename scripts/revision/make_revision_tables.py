@@ -2,7 +2,7 @@
 """Supplementary Tables S10-S15 of the revised manuscript, rendered from the committed fixtures.
 
 S10 pilot decision rule (simulation block C), S11 split-sample law check, S12 cross-plate replicates,
-S13 mechanism-label neighbours at two angular targets, S14 held-out slope ratio by signal-to-noise at the
+S13 mechanism-label neighbors at two angular targets, S14 held-out slope ratio by signal-to-noise at the
 smallest test depth, S15 TRADE held-out test at 400 and 120 cells. Writes fixtures/revision/tables_S10_S15.md,
 which docs/SUPPLEMENTARY.md includes verbatim between the TABLES markers.
 """
@@ -102,7 +102,7 @@ out.append(f"Between-plate covariance: \\(\\operatorname{{tr}}\\boldsymbol{{\\Om
 # ---------------- S13
 mo = load("revision", "tahoe_moa_targets.json")
 t1, t3 = mo["targets"]["0.1"], mo["targets"]["0.3"]
-out.append("**Supplementary Table S13. Mechanism-label neighbours at two angular targets** (Tahoe-100M, 5 µM, "
+out.append("**Supplementary Table S13. Mechanism-label neighbors at two angular targets** (Tahoe-100M, 5 µM, "
            f"{comma(mo['nodes'])} drug × line nodes, {mo['drugs']} drugs, {mo['labels']} fine mechanism labels shared by at least two "
            f"drugs, {mo['lines']} lines, {mo['reps']} subsamples per node). A node is sampled at its quota when that is finite and "
            "below its acquired depth, and at its acquired depth otherwise. *Top-1 hit* is the share of nodes whose nearest "
