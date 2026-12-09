@@ -189,5 +189,6 @@
    }
   ],
   "median_n_c": 3113
- }
+ },
+ "superseded_by": "fixtures/revision/tahoe_gate_shared.json (reported numbers of the revised manuscript)"
 }

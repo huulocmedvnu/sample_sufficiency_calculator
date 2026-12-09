@@ -38,14 +38,16 @@ out.append("**Supplementary Table S10. Block C, inconclusive-pilot rule** (2,000
            "planned control pool \\(n_c=3{,}100\\)). \\(k\\) is the true magnitude in units of the control-pool floor. The rule "
            "recommends a quota when the pilot's bias-corrected squared magnitude exceeds the squared floor by more than 1.645 "
            "standard errors, declares the condition pool-limited when it falls more than 1.645 standard errors below, and is "
-           "inconclusive otherwise. *Met* is the share of recommended pilots whose realized root-mean-square angle at the quota is "
+           "inconclusive otherwise. Pilots whose effect is not detected receive no call, so the 3 shares sum to less than 100% "
+           "where such pilots occur. *Recommend (conservative)* is the share of pilots recommended with a finite conservative "
+           "quota. *Met* is the share of recommended pilots whose realized root-mean-square angle at the quota is "
            "at most \\(1.05\\,\\theta_\\star\\), for the plug-in quota and for the conservative quota computed from the one-sided "
            "95% bounds of the squared magnitude and of the perpendicular-noise trace. The last column gives the 5th, 50th and "
            "95th percentiles of the conservative quota divided by the true quota (shown where the true quota is finite).\n")
 out.append("| pilot cells per arm | covariance | \\(k\\) | recommend | pool-limited | inconclusive | met (plug-in) | recommend (conservative) | met (conservative) | conservative / true quota |")
 out.append("|--:|:--|--:|--:|--:|--:|--:|--:|--:|:--|")
 for r in rows:
-    out.append(f"| {comma(r['n_pilot'])} | {'sample' if r['estimator'] == 'sample' else 'Ledoit–Wolf'} | {r['k']:.2g} | "
+    out.append(f"| {comma(r['n_pilot'])} | {'sample' if r['estimator'] == 'sample' else 'Ledoit–Wolf'} | {r['k_nominal']:g} | "
                f"{pct(r['rule_frac_recommend'])} | {pct(r['rule_frac_pool_limited'])} | {pct(r['rule_frac_inconclusive'])} | "
                f"{pct(r['rule_frac_target_met'])} | {pct(r['rule_cons_frac_recommend'])} | {pct(r['rule_cons_frac_target_met'])} | "
                f"{q3(r['rule_cons_n_over_true_q'])} |")
@@ -60,7 +62,7 @@ out.append("**Supplementary Table S11. Split-sample law check with independent c
            "of the reference term. Rows are bins of the predicted angle, split by the pilot's verdict. The ratio is the mean "
            "realized over the mean predicted squared angle. The model column repeats the pipeline with Gaussian cells drawn from "
            "the atlas-pooled covariance, and its ratio falls below one at large predicted angles, where the small-angle "
-           "expansion overstates the angle.\n")
+           "expansion overstates the angle. Bins with fewer than 20 conditions are not shown.\n")
 out.append("| pilot verdict | predicted angle | conditions | realized / predicted | model | realized angle \\(>\\theta_\\star\\) |")
 out.append("|:--|:--|--:|--:|--:|--:|")
 for b in ss["law_check_bins"]:
@@ -77,7 +79,7 @@ out.append("**Supplementary Table S12. Cross-plate replicates in Tahoe-100M** (e
            "measured on more than one plate. The ratio is the observed squared angle between the two plates' directions divided by "
            "its expectation under sampling error in both estimates. *Beyond the 5% point* is the share of pairs whose angle exceeds "
            "the 95th percentile of a sampling-only null with 2,000 draws per pair. \\(\\rho^2\\) is the per-cell signal-to-noise "
-           "ratio of the pooled condition.\n")
+           "ratio of the pooled condition. The row excluding adagrasib, the most repeated drug, is computed on detectable conditions.\n")
 out.append("| subset | plate pairs | conditions | median angle | median ratio (10th–90th percentile) | beyond the 5% point |")
 out.append("|:--|--:|--:|--:|--:|--:|")
 lab = [("all pairs", cp["all_pairs"]), ("detectable conditions", cp["detectable_pairs"])]
@@ -106,7 +108,7 @@ out.append("**Supplementary Table S13. Mechanism-label neighbors at two angular 
            f"{comma(mo['nodes'])} drug × line nodes, {mo['drugs']} drugs, {mo['labels']} fine mechanism labels shared by at least two "
            f"drugs, {mo['lines']} lines, {mo['reps']} subsamples per node). A node is sampled at its quota when that is finite and "
            "below its acquired depth, and at its acquired depth otherwise. *Top-1 hit* is the share of nodes whose nearest "
-           "other-drug node in the same line carries the same label (mean over subsamples, with its Monte Carlo standard error). "
+           "other-drug node in the same line carries the same label (mean over subsamples, with its standard deviation across the 50 subsamples). "
            f"At full depth the hit rate is {pct(mo['full_depth_top1_hit'])}, against {pct(mo['chance_top1']['mean'])} under label "
            f"permutation across drugs (95% range {pct(mo['chance_top1']['p2p5_p97p5'][0])} to {pct(mo['chance_top1']['p2p5_p97p5'][1])}).\n")
 out.append("| target | resolved nodes | pool-limited nodes | treated cells used | top-1 hit, all nodes | top-1 hit, nodes resolved at 17.2° |")
@@ -143,7 +145,9 @@ out.append("")
 
 # ---------------- S15
 out.append("**Supplementary Table S15. TRADE held-out test at two cell-count thresholds.** The signal-to-noise ratio is the per-cell "
-           "\\(\\rho^2\\) of every other screen. Strong knockdowns are those with full-depth \\(m>4\\).\n")
+           "\\(\\rho^2\\) of every other screen. Ratios are the realized over the predicted slope of \\(\\theta^2\\) on \\((1/n-1/N)\\). "
+           "Strong knockdowns are those with full-depth \\(m>4\\). Spearman is the rank correlation between the slope deficit and "
+           "\\(1/\\rho^2\\).\n")
 out.append("| screen | threshold | groups | \\(n(\\rho^2\\ge3)\\) | median ratio (\\(\\rho^2\\ge3\\)) | median ratio (all) | strong knockdowns | median ratio (strong, \\(R^2\\)) | maximum \\(\\rho^2\\) | Spearman |")
 out.append("|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
 for line, nm in (("jurkat", "TRADE Jurkat"), ("hepg2", "TRADE HepG2")):

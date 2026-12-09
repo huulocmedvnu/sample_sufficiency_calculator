@@ -1,4 +1,4 @@
-**Supplementary Table S10. Block C, inconclusive-pilot rule** (2,000 pilots per row, base case otherwise, planned control pool \(n_c=3{,}100\)). \(k\) is the true magnitude in units of the control-pool floor. The rule recommends a quota when the pilot's bias-corrected squared magnitude exceeds the squared floor by more than 1.645 standard errors, declares the condition pool-limited when it falls more than 1.645 standard errors below, and is inconclusive otherwise. *Met* is the share of recommended pilots whose realized root-mean-square angle at the quota is at most \(1.05\,\theta_\star\), for the plug-in quota and for the conservative quota computed from the one-sided 95% bounds of the squared magnitude and of the perpendicular-noise trace. The last column gives the 5th, 50th and 95th percentiles of the conservative quota divided by the true quota (shown where the true quota is finite).
+**Supplementary Table S10. Block C, inconclusive-pilot rule** (2,000 pilots per row, base case otherwise, planned control pool \(n_c=3{,}100\)). \(k\) is the true magnitude in units of the control-pool floor. The rule recommends a quota when the pilot's bias-corrected squared magnitude exceeds the squared floor by more than 1.645 standard errors, declares the condition pool-limited when it falls more than 1.645 standard errors below, and is inconclusive otherwise. Pilots whose effect is not detected receive no call, so the 3 shares sum to less than 100% where such pilots occur. *Recommend (conservative)* is the share of pilots recommended with a finite conservative quota. *Met* is the share of recommended pilots whose realized root-mean-square angle at the quota is at most \(1.05\,\theta_\star\), for the plug-in quota and for the conservative quota computed from the one-sided 95% bounds of the squared magnitude and of the perpendicular-noise trace. The last column gives the 5th, 50th and 95th percentiles of the conservative quota divided by the true quota (shown where the true quota is finite).
 
 | pilot cells per arm | covariance | \(k\) | recommend | pool-limited | inconclusive | met (plug-in) | recommend (conservative) | met (conservative) | conservative / true quota |
 |--:|:--|--:|--:|--:|--:|--:|--:|--:|:--|
@@ -6,7 +6,7 @@
 | 50 | sample | 0.9 | 0.4% | 0.0% | 2.8% | 0.0% | 0.4% | 0.0% | – |
 | 50 | sample | 1 | 2.3% | 0.0% | 6.8% | 0.0% | 1.7% | 36.4% | – |
 | 50 | sample | 1.1 | 6.3% | 0.0% | 13.6% | 0.0% | 5.2% | 81.0% | 0.42, 1.37, 16.93 |
-| 50 | sample | 1.2 | 20.8% | 0.0% | 25.1% | 0.0% | 17.9% | 97.5% | 0.88, 3.17, 21.45 |
+| 50 | sample | 1.25 | 20.8% | 0.0% | 25.1% | 0.0% | 17.9% | 97.5% | 0.88, 3.17, 21.45 |
 | 50 | sample | 1.5 | 75.8% | 0.0% | 15.5% | 55.7% | 73.1% | 98.8% | 1.13, 3.00, 30.59 |
 | 50 | sample | 2 | 100.0% | 0.0% | 0.0% | 73.0% | 100.0% | 99.8% | 1.10, 1.73, 3.70 |
 | 50 | sample | 4 | 100.0% | 0.0% | 0.0% | 89.1% | 100.0% | 100.0% | 1.04, 1.22, 1.44 |
@@ -14,7 +14,7 @@
 | 50 | Ledoit–Wolf | 0.9 | 1.7% | 0.0% | 3.0% | 0.0% | 1.5% | 0.0% | – |
 | 50 | Ledoit–Wolf | 1 | 4.2% | 0.0% | 6.2% | 0.0% | 3.7% | 32.4% | – |
 | 50 | Ledoit–Wolf | 1.1 | 10.2% | 0.0% | 13.5% | 0.0% | 8.3% | 83.8% | 0.38, 1.35, 14.59 |
-| 50 | Ledoit–Wolf | 1.2 | 32.0% | 0.0% | 20.8% | 0.2% | 29.2% | 95.0% | 0.76, 2.71, 49.90 |
+| 50 | Ledoit–Wolf | 1.25 | 32.0% | 0.0% | 20.8% | 0.2% | 29.2% | 95.0% | 0.76, 2.71, 49.90 |
 | 50 | Ledoit–Wolf | 1.5 | 81.5% | 0.0% | 10.2% | 55.0% | 78.9% | 98.2% | 1.02, 2.57, 24.38 |
 | 50 | Ledoit–Wolf | 2 | 100.0% | 0.0% | 0.0% | 68.5% | 100.0% | 99.5% | 1.04, 1.61, 3.30 |
 | 50 | Ledoit–Wolf | 4 | 100.0% | 0.0% | 0.0% | 82.9% | 100.0% | 99.9% | 1.01, 1.18, 1.38 |
@@ -22,7 +22,7 @@
 | 200 | sample | 0.9 | 0.2% | 34.4% | 65.3% | 0.0% | 0.1% | 0.0% | – |
 | 200 | sample | 1 | 3.5% | 5.7% | 90.8% | 0.0% | 2.5% | 88.2% | – |
 | 200 | sample | 1.1 | 27.1% | 0.3% | 72.7% | 20.1% | 23.6% | 97.9% | 0.79, 2.73, 26.39 |
-| 200 | sample | 1.2 | 89.5% | 0.0% | 10.5% | 77.0% | 87.2% | 99.3% | 1.08, 2.47, 17.91 |
+| 200 | sample | 1.25 | 89.5% | 0.0% | 10.5% | 77.0% | 87.2% | 99.3% | 1.08, 2.47, 17.91 |
 | 200 | sample | 1.5 | 100.0% | 0.0% | 0.0% | 84.0% | 100.0% | 99.9% | 1.05, 1.54, 2.58 |
 | 200 | sample | 2 | 100.0% | 0.0% | 0.0% | 90.0% | 100.0% | 99.8% | 1.03, 1.24, 1.51 |
 | 200 | sample | 4 | 100.0% | 0.0% | 0.0% | 98.0% | 100.0% | 100.0% | 1.02, 1.09, 1.18 |
@@ -30,7 +30,7 @@
 | 200 | Ledoit–Wolf | 0.9 | 0.1% | 34.4% | 65.3% | 0.0% | 0.1% | 0.0% | – |
 | 200 | Ledoit–Wolf | 1 | 3.2% | 5.8% | 91.0% | 0.0% | 2.6% | 76.9% | – |
 | 200 | Ledoit–Wolf | 1.1 | 30.0% | 0.4% | 69.7% | 19.8% | 27.0% | 97.4% | 0.74, 2.57, 27.44 |
-| 200 | Ledoit–Wolf | 1.2 | 90.4% | 0.0% | 9.6% | 77.5% | 88.3% | 99.5% | 1.05, 2.43, 16.19 |
+| 200 | Ledoit–Wolf | 1.25 | 90.4% | 0.0% | 9.6% | 77.5% | 88.3% | 99.5% | 1.05, 2.43, 16.19 |
 | 200 | Ledoit–Wolf | 1.5 | 100.0% | 0.0% | 0.0% | 83.3% | 100.0% | 99.8% | 1.05, 1.52, 2.54 |
 | 200 | Ledoit–Wolf | 2 | 100.0% | 0.0% | 0.0% | 90.7% | 100.0% | 99.8% | 1.02, 1.24, 1.54 |
 | 200 | Ledoit–Wolf | 4 | 100.0% | 0.0% | 0.0% | 97.6% | 100.0% | 100.0% | 1.01, 1.09, 1.17 |
@@ -38,7 +38,7 @@
 | 1,000 | sample | 0.9 | 0.0% | 90.1% | 9.9% | – | 0.0% | – | – |
 | 1,000 | sample | 1 | 4.3% | 5.2% | 90.5% | 19.5% | 3.4% | 97.1% | – |
 | 1,000 | sample | 1.1 | 88.0% | 0.0% | 11.9% | 93.5% | 85.3% | 99.9% | 1.03, 2.40, 16.92 |
-| 1,000 | sample | 1.2 | 100.0% | 0.0% | 0.0% | 96.3% | 100.0% | 99.8% | 1.04, 1.38, 2.04 |
+| 1,000 | sample | 1.25 | 100.0% | 0.0% | 0.0% | 96.3% | 100.0% | 99.8% | 1.04, 1.38, 2.04 |
 | 1,000 | sample | 1.5 | 100.0% | 0.0% | 0.0% | 98.4% | 100.0% | 100.0% | 1.02, 1.18, 1.39 |
 | 1,000 | sample | 2 | 100.0% | 0.0% | 0.0% | 98.7% | 100.0% | 100.0% | 1.01, 1.09, 1.18 |
 | 1,000 | sample | 4 | 100.0% | 0.0% | 0.0% | 100.0% | 100.0% | 100.0% | 1.01, 1.04, 1.07 |
@@ -46,12 +46,12 @@
 | 1,000 | Ledoit–Wolf | 0.9 | 0.0% | 89.6% | 10.4% | – | 0.0% | – | – |
 | 1,000 | Ledoit–Wolf | 1 | 4.3% | 5.4% | 90.2% | 18.4% | 3.5% | 94.2% | – |
 | 1,000 | Ledoit–Wolf | 1.1 | 87.2% | 0.0% | 12.8% | 92.6% | 85.4% | 99.9% | 1.03, 2.45, 20.88 |
-| 1,000 | Ledoit–Wolf | 1.2 | 100.0% | 0.0% | 0.0% | 94.4% | 100.0% | 100.0% | 1.02, 1.37, 1.96 |
+| 1,000 | Ledoit–Wolf | 1.25 | 100.0% | 0.0% | 0.0% | 94.4% | 100.0% | 100.0% | 1.02, 1.37, 1.96 |
 | 1,000 | Ledoit–Wolf | 1.5 | 100.0% | 0.0% | 0.0% | 97.8% | 100.0% | 99.9% | 1.02, 1.17, 1.37 |
 | 1,000 | Ledoit–Wolf | 2 | 100.0% | 0.0% | 0.0% | 98.9% | 100.0% | 100.0% | 1.01, 1.09, 1.18 |
 | 1,000 | Ledoit–Wolf | 4 | 100.0% | 0.0% | 0.0% | 99.7% | 100.0% | 100.0% | 1.01, 1.04, 1.07 |
 
-**Supplementary Table S11. Split-sample law check with independent controls** (Tahoe-100M, single-plate conditions with a detectable pilot). For each condition the whole treated test third is referenced to the whole vehicle test third and its squared angle to the reference direction is compared with the prediction \(\operatorname{tr}(\mathbf{P}\boldsymbol{\Sigma}\mathbf{P})/m^2\,(1/n_t+1/n_c)\) from the pilot, after subtraction of the reference term. Rows are bins of the predicted angle, split by the pilot's verdict. The ratio is the mean realized over the mean predicted squared angle. The model column repeats the pipeline with Gaussian cells drawn from the atlas-pooled covariance, and its ratio falls below one at large predicted angles, where the small-angle expansion overstates the angle.
+**Supplementary Table S11. Split-sample law check with independent controls** (Tahoe-100M, single-plate conditions with a detectable pilot). For each condition the whole treated test third is referenced to the whole vehicle test third and its squared angle to the reference direction is compared with the prediction \(\operatorname{tr}(\mathbf{P}\boldsymbol{\Sigma}\mathbf{P})/m^2\,(1/n_t+1/n_c)\) from the pilot, after subtraction of the reference term. Rows are bins of the predicted angle, split by the pilot's verdict. The ratio is the mean realized over the mean predicted squared angle. The model column repeats the pipeline with Gaussian cells drawn from the atlas-pooled covariance, and its ratio falls below one at large predicted angles, where the small-angle expansion overstates the angle. Bins with fewer than 20 conditions are not shown.
 
 | pilot verdict | predicted angle | conditions | realized / predicted | model | realized angle \(>\theta_\star\) |
 |:--|:--|--:|--:|--:|--:|
@@ -68,7 +68,7 @@
 | pool-limited | 20° to 40° | 17,411 | 0.71 | 0.65 | 75.9% |
 | pool-limited | above 40° | 3,583 | 0.67 | 0.35 | 60.9% |
 
-**Supplementary Table S12. Cross-plate replicates in Tahoe-100M** (each direction against the DMSO_TF vehicle of its own plate). 156 of 1,137 drug–dose combinations were measured on more than one plate. The ratio is the observed squared angle between the two plates' directions divided by its expectation under sampling error in both estimates. *Beyond the 5% point* is the share of pairs whose angle exceeds the 95th percentile of a sampling-only null with 2,000 draws per pair. \(\rho^2\) is the per-cell signal-to-noise ratio of the pooled condition.
+**Supplementary Table S12. Cross-plate replicates in Tahoe-100M** (each direction against the DMSO_TF vehicle of its own plate). 156 of 1,137 drug–dose combinations were measured on more than one plate. The ratio is the observed squared angle between the two plates' directions divided by its expectation under sampling error in both estimates. *Beyond the 5% point* is the share of pairs whose angle exceeds the 95th percentile of a sampling-only null with 2,000 draws per pair. \(\rho^2\) is the per-cell signal-to-noise ratio of the pooled condition. The row excluding adagrasib, the most repeated drug, is computed on detectable conditions.
 
 | subset | plate pairs | conditions | median angle | median ratio (10th–90th percentile) | beyond the 5% point |
 |:--|--:|--:|--:|--:|--:|
@@ -82,7 +82,7 @@
 
 Between-plate covariance: \(\operatorname{tr}\boldsymbol{\Omega}=1.53\) (95% bootstrap interval 1.45 to 1.59) against \(\operatorname{tr}\boldsymbol{\Sigma}=47.8\), the sampling variance of a centroid of 31 cells. Over 214 groups of a plate pair and line with at least ten conditions, the part shared by all conditions of a group was 0.57 per plate and the part specific to each condition 0.89 (median 0.37).
 
-**Supplementary Table S13. Mechanism-label neighbors at two angular targets** (Tahoe-100M, 5 µM, 8,950 drug × line nodes, 179 drugs, 25 fine mechanism labels shared by at least two drugs, 50 lines, 50 subsamples per node). A node is sampled at its quota when that is finite and below its acquired depth, and at its acquired depth otherwise. *Top-1 hit* is the share of nodes whose nearest other-drug node in the same line carries the same label (mean over subsamples, with its Monte Carlo standard error). At full depth the hit rate is 19.9%, against 5.5% under label permutation across drugs (95% range 3.6% to 7.9%).
+**Supplementary Table S13. Mechanism-label neighbors at two angular targets** (Tahoe-100M, 5 µM, 8,950 drug × line nodes, 179 drugs, 25 fine mechanism labels shared by at least two drugs, 50 lines, 50 subsamples per node). A node is sampled at its quota when that is finite and below its acquired depth, and at its acquired depth otherwise. *Top-1 hit* is the share of nodes whose nearest other-drug node in the same line carries the same label (mean over subsamples, with its standard deviation across the 50 subsamples). At full depth the hit rate is 19.9%, against 5.5% under label permutation across drugs (95% range 3.6% to 7.9%).
 
 | target | resolved nodes | pool-limited nodes | treated cells used | top-1 hit, all nodes | top-1 hit, nodes resolved at 17.2° |
 |:--|--:|--:|--:|--:|--:|
@@ -102,7 +102,7 @@ At 5.7°, 7,425 nodes are unresolved. For 924 of them the acquired treated depth
 | TRADE Jurkat | 0.13 (0.09–0.21), 8 | 0.47 (0.28–0.77), 13 | 0.70 (0.51–0.92), 13 | 0.84 (0.73–0.93), 4 | – |
 | TRADE HepG2 | 0.15, 1 | 0.74 (0.36–0.82), 3 | 0.89 (0.84–1.00), 3 | 1.00 (1.00–1.01), 2 | – |
 
-**Supplementary Table S15. TRADE held-out test at two cell-count thresholds.** The signal-to-noise ratio is the per-cell \(\rho^2\) of every other screen. Strong knockdowns are those with full-depth \(m>4\).
+**Supplementary Table S15. TRADE held-out test at two cell-count thresholds.** The signal-to-noise ratio is the per-cell \(\rho^2\) of every other screen. Ratios are the realized over the predicted slope of \(\theta^2\) on \((1/n-1/N)\). Strong knockdowns are those with full-depth \(m>4\). Spearman is the rank correlation between the slope deficit and \(1/\rho^2\).
 
 | screen | threshold | groups | \(n(\rho^2\ge3)\) | median ratio (\(\rho^2\ge3\)) | median ratio (all) | strong knockdowns | median ratio (strong, \(R^2\)) | maximum \(\rho^2\) | Spearman |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
