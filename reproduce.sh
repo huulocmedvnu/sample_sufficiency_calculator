@@ -28,7 +28,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export DATA_ROOT=${DATA_ROOT:-/mnt/hdd2/loc-tran}
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
-PY=${PY:-python}
+export PY=${PY:-python}
 NICE=${NICE:-nice -n 19}
 TW=$DATA_ROOT/tahoe_work
 mkdir -p "$TW"/{meta,out,out_dose,pass4} "$DATA_ROOT"/{eb_work/meta,eb_work/out,orion_work/pilot,orion_work/full,trade_work/out,work/cellquota}
