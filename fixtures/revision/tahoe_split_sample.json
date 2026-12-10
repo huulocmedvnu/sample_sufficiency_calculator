@@ -10,15 +10,15 @@
   "treated_third": 394,
   "vehicle_third": 976
  },
- "n_detectable_pilot": 42091,
- "n_pool_limited_pilot": 35377,
- "qualifying": 1046,
+ "n_detectable_pilot": 42048,
+ "n_pool_limited_pilot": 35398,
+ "qualifying": 1050,
  "observed": {
-  "n": 1046,
-  "le_theta": 64.53,
-  "le_1p05": 71.03,
-  "mean_test2_over_theta2": 0.9171,
-  "median_rms_deg": 5.276
+  "n": 1050,
+  "le_theta": 61.05,
+  "le_1p05": 67.71,
+  "mean_test2_over_theta2": 0.9184,
+  "median_rms_deg": 5.362
  },
  "expected_under_model": {
   "n": 1034.9,
@@ -27,7 +27,7 @@
   "mean_test2_over_theta2": 0.988
  },
  "pool_limited_full_B_angle_above_theta_pct": {
-  "observed": 77.53,
+  "observed": 77.68,
   "expected_under_model": 94.72
  },
  "law_check_bins": [
@@ -38,7 +38,7 @@
     2.0
    ],
    "n": 34,
-   "realized_over_predicted": 1.134,
+   "realized_over_predicted": 1.54,
    "model_expected_ratio": 1.008,
    "frac_realized_above_theta": 0.0
   },
@@ -48,10 +48,10 @@
     2.0,
     4.0
    ],
-   "n": 302,
-   "realized_over_predicted": 0.813,
+   "n": 300,
+   "realized_over_predicted": 0.839,
    "model_expected_ratio": 0.993,
-   "frac_realized_above_theta": 0.017
+   "frac_realized_above_theta": 0.023
   },
   {
    "pilot_regime": "finite quota",
@@ -59,10 +59,10 @@
     4.0,
     6.0
    ],
-   "n": 887,
-   "realized_over_predicted": 0.93,
+   "n": 875,
+   "realized_over_predicted": 0.926,
    "model_expected_ratio": 0.987,
-   "frac_realized_above_theta": 0.268
+   "frac_realized_above_theta": 0.264
   },
   {
    "pilot_regime": "finite quota",
@@ -70,10 +70,10 @@
     6.0,
     8.0
    ],
-   "n": 1703,
-   "realized_over_predicted": 0.931,
+   "n": 1731,
+   "realized_over_predicted": 0.934,
    "model_expected_ratio": 0.99,
-   "frac_realized_above_theta": 0.57
+   "frac_realized_above_theta": 0.581
   },
   {
    "pilot_regime": "pool-limited",
@@ -81,10 +81,10 @@
     6.0,
     8.0
    ],
-   "n": 29,
-   "realized_over_predicted": 0.877,
+   "n": 27,
+   "realized_over_predicted": 0.985,
    "model_expected_ratio": 0.99,
-   "frac_realized_above_theta": 0.621
+   "frac_realized_above_theta": 0.741
   },
   {
    "pilot_regime": "finite quota",
@@ -92,65 +92,65 @@
     8.0,
     12.0
    ],
-   "n": 3141,
-   "realized_over_predicted": 0.95,
+   "n": 3076,
+   "realized_over_predicted": 0.983,
    "model_expected_ratio": 0.96,
+   "frac_realized_above_theta": 0.773
+  },
+  {
+   "pilot_regime": "pool-limited",
+   "pred_deg": [
+    8.0,
+    12.0
+   ],
+   "n": 2186,
+   "realized_over_predicted": 0.969,
+   "model_expected_ratio": 0.96,
+   "frac_realized_above_theta": 0.806
+  },
+  {
+   "pilot_regime": "finite quota",
+   "pred_deg": [
+    12.0,
+    20.0
+   ],
+   "n": 576,
+   "realized_over_predicted": 0.918,
+   "model_expected_ratio": 0.896,
+   "frac_realized_above_theta": 0.839
+  },
+  {
+   "pilot_regime": "pool-limited",
+   "pred_deg": [
+    12.0,
+    20.0
+   ],
+   "n": 12129,
+   "realized_over_predicted": 0.884,
+   "model_expected_ratio": 0.896,
+   "frac_realized_above_theta": 0.843
+  },
+  {
+   "pilot_regime": "finite quota",
+   "pred_deg": [
+    20.0,
+    40.0
+   ],
+   "n": 51,
+   "realized_over_predicted": 1.296,
+   "model_expected_ratio": 0.654,
+   "frac_realized_above_theta": 0.843
+  },
+  {
+   "pilot_regime": "pool-limited",
+   "pred_deg": [
+    20.0,
+    40.0
+   ],
+   "n": 17496,
+   "realized_over_predicted": 0.72,
+   "model_expected_ratio": 0.654,
    "frac_realized_above_theta": 0.766
-  },
-  {
-   "pilot_regime": "pool-limited",
-   "pred_deg": [
-    8.0,
-    12.0
-   ],
-   "n": 2231,
-   "realized_over_predicted": 0.962,
-   "model_expected_ratio": 0.96,
-   "frac_realized_above_theta": 0.796
-  },
-  {
-   "pilot_regime": "finite quota",
-   "pred_deg": [
-    12.0,
-    20.0
-   ],
-   "n": 590,
-   "realized_over_predicted": 0.846,
-   "model_expected_ratio": 0.896,
-   "frac_realized_above_theta": 0.831
-  },
-  {
-   "pilot_regime": "pool-limited",
-   "pred_deg": [
-    12.0,
-    20.0
-   ],
-   "n": 12123,
-   "realized_over_predicted": 0.896,
-   "model_expected_ratio": 0.896,
-   "frac_realized_above_theta": 0.844
-  },
-  {
-   "pilot_regime": "finite quota",
-   "pred_deg": [
-    20.0,
-    40.0
-   ],
-   "n": 49,
-   "realized_over_predicted": 0.917,
-   "model_expected_ratio": 0.654,
-   "frac_realized_above_theta": 0.898
-  },
-  {
-   "pilot_regime": "pool-limited",
-   "pred_deg": [
-    20.0,
-    40.0
-   ],
-   "n": 17411,
-   "realized_over_predicted": 0.714,
-   "model_expected_ratio": 0.654,
-   "frac_realized_above_theta": 0.759
   },
   {
    "pilot_regime": "pool-limited",
@@ -158,10 +158,10 @@
     40.0,
     180.0
    ],
-   "n": 3583,
-   "realized_over_predicted": 0.672,
+   "n": 3560,
+   "realized_over_predicted": 0.628,
    "model_expected_ratio": 0.354,
-   "frac_realized_above_theta": 0.609
+   "frac_realized_above_theta": 0.59
   }
  ]
 }

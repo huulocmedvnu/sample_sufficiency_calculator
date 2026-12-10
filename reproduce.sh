@@ -31,7 +31,7 @@ export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 export PY=${PY:-python}
 NICE=${NICE:-nice -n 19}
 TW=$DATA_ROOT/tahoe_work
-mkdir -p "$TW"/{meta,out,out_dose,pass4} "$DATA_ROOT"/{eb_work/meta,eb_work/out,orion_work/pilot,orion_work/full,trade_work/out,work/cellquota}
+layout(){ mkdir -p "$TW"/{meta,out,out_dose,pass4} "$DATA_ROOT"/{eb_work/meta,eb_work/out,orion_work/pilot,orion_work/full,trade_work/out,work/cellquota}; }
 log(){ echo "[$(date '+%F %T')] $*"; }
 run(){ log "$*"; $NICE "$@"; }
 
@@ -48,6 +48,7 @@ EOF
 }
 
 stage_tahoe(){
+  layout
   [ -f "$TW/meta/metadata/obs_metadata.parquet" ] && [ -f "$TW/meta/metadata/sample_metadata.parquet" ] || run $PY scripts/tahoe_recompute/pass00_metadata.py
   run $PY scripts/tahoe_recompute/pass0_layout.py
   [ -f "$TW/out_dose/basis.npz" ] || OUT="$TW/out_dose" run $PY scripts/tahoe_recompute/pass1_basis.py
@@ -60,10 +61,12 @@ stage_tahoe(){
 }
 
 stage_emeraldbay(){
+  layout
   run bash scripts/revision/run_emeraldbay.sh               # ends with pass7 (needs the Tahoe per-cell stream)
 }
 
 stage_orion(){
+  layout
   local P=$DATA_ROOT/orion_work/pilot F=$DATA_ROOT/orion_work/full
   [ -f "$P/HCT116/expr_coo.npz" ] || [ -f "$P/HCT116/basis.npz" ] || \
     OUT="$P" run $PY scripts/orion_recompute/pass0_download_head.py --line HCT116 --max-cells 250000
@@ -76,6 +79,7 @@ stage_orion(){
 }
 
 stage_trade(){
+  layout
   run bash scripts/trade_recompute/run_trade.sh
   for L in hepg2 jurkat; do
     cp "$DATA_ROOT/trade_work/out/$L/quota.csv" "fixtures/trade_${L}_quota.csv"
@@ -84,6 +88,7 @@ stage_trade(){
 }
 
 stage_fixtures(){
+  layout
   run $PY scripts/run_unified_spectrum.py                   # unified_spectrum.json, tahoe_quota_per_condition.csv, Table 1
   run $PY scripts/make_manuscript_figures.py                # fig3_hist.json, fig4_kde.json
   run $PY scripts/make_heldout_summary.py                   # heldout_summary.json/.md (Tables 4, 5, S14)

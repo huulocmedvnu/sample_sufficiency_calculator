@@ -55,18 +55,18 @@
 
 | pilot verdict | predicted angle | conditions | realized / predicted | model | realized angle \(>\theta_\star\) |
 |:--|:--|--:|--:|--:|--:|
-| finite quota | 0° to 2° | 34 | 1.13 | 1.01 | 0.0% |
-| finite quota | 2° to 4° | 302 | 0.81 | 0.99 | 1.7% |
-| finite quota | 4° to 6° | 887 | 0.93 | 0.99 | 26.8% |
-| finite quota | 6° to 8° | 1,703 | 0.93 | 0.99 | 57.0% |
-| pool-limited | 6° to 8° | 29 | 0.88 | 0.99 | 62.1% |
-| finite quota | 8° to 12° | 3,141 | 0.95 | 0.96 | 76.6% |
-| pool-limited | 8° to 12° | 2,231 | 0.96 | 0.96 | 79.6% |
-| finite quota | 12° to 20° | 590 | 0.85 | 0.90 | 83.1% |
-| pool-limited | 12° to 20° | 12,123 | 0.90 | 0.90 | 84.4% |
-| finite quota | 20° to 40° | 49 | 0.92 | 0.65 | 89.8% |
-| pool-limited | 20° to 40° | 17,411 | 0.71 | 0.65 | 75.9% |
-| pool-limited | above 40° | 3,583 | 0.67 | 0.35 | 60.9% |
+| finite quota | 0° to 2° | 34 | 1.54 | 1.01 | 0.0% |
+| finite quota | 2° to 4° | 300 | 0.84 | 0.99 | 2.3% |
+| finite quota | 4° to 6° | 875 | 0.93 | 0.99 | 26.4% |
+| finite quota | 6° to 8° | 1,731 | 0.93 | 0.99 | 58.1% |
+| pool-limited | 6° to 8° | 27 | 0.99 | 0.99 | 74.1% |
+| finite quota | 8° to 12° | 3,076 | 0.98 | 0.96 | 77.3% |
+| pool-limited | 8° to 12° | 2,186 | 0.97 | 0.96 | 80.6% |
+| finite quota | 12° to 20° | 576 | 0.92 | 0.90 | 83.9% |
+| pool-limited | 12° to 20° | 12,129 | 0.88 | 0.90 | 84.3% |
+| finite quota | 20° to 40° | 51 | 1.30 | 0.65 | 84.3% |
+| pool-limited | 20° to 40° | 17,496 | 0.72 | 0.65 | 76.6% |
+| pool-limited | above 40° | 3,560 | 0.63 | 0.35 | 59.0% |
 
 **Supplementary Table S12. Cross-plate replicates in Tahoe-100M** (each direction against the DMSO_TF vehicle of its own plate). 156 of 1,137 drug–dose combinations were measured on more than one plate. The ratio is the observed squared angle between the two plates' directions divided by its expectation under sampling error in both estimates. *Beyond the 5% point* is the share of pairs whose angle exceeds the 95th percentile of a sampling-only null with 2,000 draws per pair. \(\rho^2\) is the per-cell signal-to-noise ratio of the pooled condition. The row excluding adagrasib, the most repeated drug, is computed on detectable conditions.
 
@@ -87,7 +87,7 @@ Between-plate covariance: \(\operatorname{tr}\boldsymbol{\Omega}=1.53\) (95% boo
 | target | resolved nodes | pool-limited nodes | treated cells used | top-1 hit, all nodes | top-1 hit, nodes resolved at 17.2° |
 |:--|--:|--:|--:|--:|--:|
 | 5.7° | 1,525 | 4,637 | 12,340,816 | 0.199 (0.001) | 0.234 (0.001) |
-| 17.2° | 6,346 | 713 | 4,253,293 | 0.184 (0.002) | 0.214 (0.003) |
+| 17.2° | 6,346 | 713 | 4,253,293 | 0.185 (0.003) | 0.215 (0.004) |
 
 At 5.7°, 7,425 nodes are unresolved. For 924 of them the acquired treated depth would suffice with a larger vehicle (median pool 7,852 cells against 3,002 acquired, 2.5-fold). 6,020 would need more treated cells than were acquired even with an unlimited vehicle.
 
@@ -95,7 +95,7 @@ At 5.7°, 7,425 nodes are unresolved. For 924 of them the acquired treated depth
 
 | dataset | \(\rho^2_{20}<3\) | 3 to 10 | 10 to 30 | 30 to 100 | \(\ge100\) |
 |---|--:|--:|--:|--:|--:|
-| Tahoe-100M | 0.43 (0.23–0.69), 6,400 | 0.62 (0.36–0.89), 27,216 | 0.76 (0.55–0.96), 18,214 | 0.87 (0.73–0.97), 3,386 | 0.97 (0.89–1.01), 979 |
+| Tahoe-100M | 0.43 (0.23–0.69), 6,400 | 0.62 (0.36–0.89), 27,216 | 0.76 (0.55–0.96), 18,214 | 0.87 (0.73–0.97), 3,386 | 0.97 (0.90–1.01), 979 |
 | EmeraldBay | 0.24 (0.12–0.44), 376 | 0.46 (0.28–0.69), 401 | 0.63 (0.51–0.84), 139 | 0.77 (0.70–0.93), 18 | 0.98 (0.96–1.02), 24 |
 | Orion HCT116 | 0.14 (0.08–0.34), 1,024 | 0.30 (0.21–0.54), 29 | 0.52 (0.42–0.77), 6 | – | – |
 | Orion HEK293T | 0.30 (0.08–1.19), 2,650 | 0.17 (0.11–0.38), 15 | 0.48 (0.38–0.60), 4 | 0.51, 1 | – |
