@@ -238,7 +238,7 @@ def fig4():
     vals = [pct["OVER"], pct["UNDER"], pct["GHOST"], pct["POOL-LIMITED"], pct["NOT-DETECTABLE"]]
     fig = make_subplots(rows=2, cols=1, row_heights=[0.16, 0.84], vertical_spacing=0.17,
                         subplot_titles=(f"(a)  All {H['n_all']:,} conditions by regime",
-                                        f"(b)  Finite quotas of the {H['pct_detectable']:.1f}% detectable conditions"))
+                                        f"(b)  Finite quotas ({H['pct_detectable']:.1f}% of conditions)"))
     left = 0.0
     for r, p in zip(REGIMES, vals):
         fig.add_trace(go.Bar(x=[p], y=[""], orientation="h", width=0.6, marker=dict(color=RCOL[r], line=dict(width=0)),

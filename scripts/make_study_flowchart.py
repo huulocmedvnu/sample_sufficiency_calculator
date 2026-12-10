@@ -103,7 +103,7 @@ def build():
     c.group(0.45, gy0, W - 0.45, gy1, "Verified four independent ways")
     chips = [("Symbolic Jacobian", "SymPy, residual 0"),
              ("Monte-Carlo", r"$K=50{,}000$, error 0.13%"),
-             ("Independent", "implementation"),
+             ("Tail bound", "exceedance 0.34%"),
              ("Lean 4 / Mathlib", "deterministic core")]
     cw, ch, xs = 1.45, 0.46, [1.25, 2.83, 4.37, 5.95]
     for (ttl, sub), x in zip(chips, xs):
@@ -129,7 +129,7 @@ def build():
     ytop, ybot = 2.74, 1.08
 
     ta = c.box(lcx, ytop, bw, bh, "Tahoe-100M",
-               ["56,827 conditions, 95.6 M cells", r"$\sigma^{2}=0.957$, held-out slope 0.94",
+               ["56,827 conditions, 95.6 M cells", r"$\sigma^{2}=0.957$, held-out slope 0.95",
                 "shared DMSO vehicle: 55% control-pool-limited"])
     eb = c.box(lcx, ybot, bw, bh, "EmeraldBay",
                ["4,912 conditions, 1.83 M cells", r"$\sigma^{2}=0.917$, held-out slope 0.98",

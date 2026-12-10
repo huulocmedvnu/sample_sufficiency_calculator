@@ -22,6 +22,9 @@ WORK = os.environ.get("CQ_WORK", os.path.join(DATA_ROOT, "work/cellquota"))
 NC = 50
 CHUNK = 2_000_000
 
+MARK = os.path.join(DST, "canon_in_progress")
+if os.path.exists(MARK):
+    raise SystemExit(f"[canon] {MARK} exists: an earlier run stopped while replacing the store files; rerun pass 4a")
 z = np.load(os.path.join(SRC, "ckpt.npz"), allow_pickle=True)
 if "canonical" in z.files and bool(z["canonical"]) and DST == SRC:
     print("[canon] store already canonical", flush=True); raise SystemExit(0)
@@ -61,8 +64,10 @@ np.savez(os.path.join(DST, "ckpt.canon.npz"), cursor=cursor, done=z["done"], con
          cond_drug=np.array(cond_drug, dtype=object),
          line_sum=np.array({l: lsum[i] for i, l in enumerate(lines)}, dtype=object),
          line_cnt=np.array({l: int(lcnt[i]) for i, l in enumerate(lines)}, dtype=object), canonical=True)
+open(MARK, "w").close()                                   # the 3 files below change together
 os.replace(tmp_c, os.path.join(DST, "coords.f32")); os.replace(tmp_i, os.path.join(DST, "condid.i32"))
 os.replace(os.path.join(DST, "ckpt.canon.npz"), os.path.join(DST, "ckpt.npz"))
+os.remove(MARK)
 if DST == SRC:                                            # caches built from the old order
     for p in [os.path.join(SRC, "curves_progress.json")] + [os.path.join(WORK, d) for d in ("sorted", "stats", "split")]:
         if os.path.isdir(p):

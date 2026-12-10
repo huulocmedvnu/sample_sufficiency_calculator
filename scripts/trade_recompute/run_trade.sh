@@ -4,7 +4,7 @@
 # Idempotent; pass1/2 are fast (in-memory, ~10^5 cells) so no checkpointing needed.
 set -u
 cd "$(dirname "$0")/../.." || exit 1
-PY=${PY:-python}
+PY=${PY:-python3}
 WORK=${DATA_ROOT:-/mnt/hdd2/loc-tran}/trade_work
 declare -A H5=( [hepg2]="$WORK/GSE264667_hepg2_raw_singlecell_01.h5ad"
                 [jurkat]="$WORK/GSE264667_jurkat_raw_singlecell_01.h5ad" )

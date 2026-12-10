@@ -141,10 +141,10 @@ outputs and resources of each stage.
 | what | command | needs |
 |---|---|---|
 | tests, guards and the number check | `PYTHONPATH=src python -m pytest tests/ -q` | Python 3.10 to 3.13 |
-| numbers of the text against the fixtures | `python scripts/check_numbers.py` | the committed fixtures |
-| figures and documents | `bash reproduce.sh paper` | plotly with kaleido, pandoc 3, LibreOffice |
+| numbers of the text against the fixtures | `python scripts/check_numbers.py` | manuscript repository only |
+| figures (and, in the manuscript repository, the documents) | `bash reproduce.sh paper` | plotly with kaleido, pandoc 3, LibreOffice |
 | fixtures from the intermediate files | `bash reproduce.sh fixtures` | the outputs of the raw stages under `DATA_ROOT` |
-| everything from raw counts | `DATA_ROOT=/scratch bash reproduce.sh all` | about 80 GB of disk and 2 days on a 96-core server |
+| everything from raw counts | `DATA_ROOT=/scratch bash reproduce.sh all` | about 100 GB of disk and 2 to 3 days on a 96-core server |
 | compare a rerun with the committed fixtures | `python scripts/compare_fixtures.py fixtures <rerun>/fixtures` | |
 | symbolic and Monte-Carlo checks | `python tests/verify_theory.py` | sympy, numpy |
 | Lean proofs | `cd lean && lake exe cache get && lake build` | Lean 4 toolchain (pinned in `lean/lean-toolchain`) |

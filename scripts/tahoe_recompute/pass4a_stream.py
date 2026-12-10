@@ -49,6 +49,9 @@ else:
     cursor = 0; done = set(); cond_keys = []; cond_id = {}; cond_drug = {}
     line_sum = {}; line_cnt = {}
 
+if len(done) >= N_TOTAL:                      # finished store: leave it (and its canonical order) untouched
+    print(f"[tahoe-stream] all {N_TOTAL} shards done, nothing to stream", flush=True); raise SystemExit(0)
+
 
 def save_ckpt():
     np.savez(CKPT, cursor=cursor, done=np.array(sorted(done)), cond_keys=np.array(cond_keys),

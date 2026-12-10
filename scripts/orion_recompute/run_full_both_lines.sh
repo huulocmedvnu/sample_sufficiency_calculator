@@ -6,7 +6,7 @@
 # Idempotent: re-running skips completed bases and resumes pass2 from its checkpoint.
 set -u
 cd "$(dirname "$0")/../.." || exit 1          # repo root
-PY=${PY:-python}
+PY=${PY:-python3}
 FULL=${DATA_ROOT:-/mnt/hdd2/loc-tran}/orion_work/full
 PILOT=${DATA_ROOT:-/mnt/hdd2/loc-tran}/orion_work/pilot
 mkdir -p "$FULL/HCT116" "$FULL/HEK293T"

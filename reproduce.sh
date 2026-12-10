@@ -20,15 +20,15 @@
 # Environment:
 #   DATA_ROOT   root of raw downloads and intermediate files (default /mnt/hdd2/loc-tran). Layout below it:
 #               tahoe_work/ eb_work/ orion_work/ trade_work/ work/cellquota/
-#   PY          Python interpreter (default python)
+#   PY          Python interpreter (default python3)
 #   NICE        prefix for heavy commands (default "nice -n 19")
 #   RAYON_NUM_THREADS / N_WORKERS   parallelism of the Rust engine and the Tahoe streamer
-# Every stage is resumable: finished passes are skipped or resume from their checkpoints.
+# Most passes skip finished outputs or resume from their checkpoints. The EmeraldBay stage reruns all its passes.
 set -euo pipefail
 cd "$(dirname "$0")"
 export DATA_ROOT=${DATA_ROOT:-/mnt/hdd2/loc-tran}
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
-export PY=${PY:-python}
+export PY=${PY:-python3}
 NICE=${NICE:-nice -n 19}
 TW=$DATA_ROOT/tahoe_work
 layout(){ mkdir -p "$TW"/{meta,out,out_dose,pass4} "$DATA_ROOT"/{eb_work/meta,eb_work/out,orion_work/pilot,orion_work/full,trade_work/out,work/cellquota}; }
@@ -111,7 +111,7 @@ stage_paper(){
   true
 }
 
-[ $# -ge 1 ] || { sed -n '2,30p' "$0"; exit 1; }
+[ $# -ge 1 ] || { sed -n '2,26p' "$0"; exit 1; }
 for s in "$@"; do
   case $s in
     env|tahoe|emeraldbay|orion|trade|fixtures|paper) log "=== stage $s"; stage_$s ;;

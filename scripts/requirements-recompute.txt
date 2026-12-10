@@ -17,3 +17,5 @@ h5py==3.16.0
 pyarrow==24.0.0
 pylance==8.0.0          # provides `import lance` (Orion SLAF/Lance reader)
 huggingface-hub==1.10.1
+plotly                  # figures (stage paper) and the env check
+kaleido                 # static export of the plotly figures

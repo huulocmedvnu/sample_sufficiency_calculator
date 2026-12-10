@@ -13,6 +13,7 @@ shards). The embedding follows the theislab workflow
 | 1 | `pass1_basis.py` (`OUT=out_dose`) | `out_dose/basis.npz`: 2,000 HVG, PCA(50), per-component variances |
 | 2 | `pass2_pseudobulk.py` (`OUT=out_dose`) | `out_dose/pseudobulk.npz`: per (well × line) sums and counts |
 | 4a | `pass4a_stream.py` | `pass4/`: per-cell PCA coordinates (about 20 GB memmap) and condition ids |
+| 4a2 | `pass4a2_canonical.py` | `pass4/` rewritten in one canonical order (conditions by key, cells by coordinates), so that every resampling analysis after it does not depend on the shard download order. Run before 4b, 4c, 4d and the revision analyses |
 | 4b | `pass4b_curves.py` | `fixtures/tahoe_direct_curves_full.json` (held-out test, per-line-mean reference) |
 | 4c | `pass4c_gating.py` | decision test under the per-line-mean reference |
 | 4d | `pass4d_gating_vehicle.py` | `fixtures/verification_over.json` (decision test against the shared vehicle) |
