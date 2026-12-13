@@ -1,0 +1,301 @@
+{
+ "source": "tahoebio/Tahoe-100M, metadata/pseudobulk_differential_expression, plates 6 and 14",
+ "comparisons": 9396,
+ "cell_lines": 50,
+ "min_treated_cells_on_both_plates": 100,
+ "min_conditions_per_cell_line": 20,
+ "primary": {
+  "vectors": "log2 fold change",
+  "genes_per_cell_line": 5000,
+  "cell_lines": 47,
+  "conditions_per_cell_line": 93,
+  "conditions": 4299,
+  "pairs_of_different_conditions": 195272,
+  "cosine_same_plate_different_conditions": {
+   "mean": 0.406,
+   "median": 0.415
+  },
+  "cosine_different_plates_different_conditions": {
+   "mean": 0.281,
+   "median": 0.287
+  },
+  "cosine_same_condition_different_plates": {
+   "mean": 0.473,
+   "median": 0.484
+  },
+  "excess_same_plate": {
+   "mean": 0.125,
+   "median": 0.123,
+   "pct_pairs_positive": 97.2,
+   "per_cell_line_min_median_max": [
+    0.089,
+    0.123,
+    0.165
+   ],
+   "cell_lines_positive": 47
+  },
+  "same_condition_minus_different_conditions_on_different_plates": 0.192,
+  "excess_by_vehicle_cells_of_the_cell_line": [
+   {
+    "vehicle_cells": [
+     284,
+     2470
+    ],
+    "cell_lines": 16,
+    "excess": 0.141
+   },
+   {
+    "vehicle_cells": [
+     2553,
+     3542
+    ],
+    "cell_lines": 15,
+    "excess": 0.124
+   },
+   {
+    "vehicle_cells": [
+     3551,
+     9536
+    ],
+    "cell_lines": 16,
+    "excess": 0.112
+   }
+  ],
+  "excess_by_length_of_the_pair": {
+   "shortest third": 0.124,
+   "middle third": 0.13,
+   "longest third": 0.122
+  },
+  "pct_same_condition_cosine_below_median_same_plate_cosine": 32.4,
+  "shared_variance_over_squared_length": 0.097,
+  "shared_share_of_plate_difference": 0.219,
+  "pct_nearest_other_vector_on_same_plate": 87.4,
+  "pct_nearest_other_vector_is_same_condition_on_other_plate": 12.5,
+  "correlation_of_per_line_excess_with_inverse_vehicle_cells": 0.47,
+  "median_cells_per_comparison": {
+   "treated": 1370,
+   "vehicle": 3028
+  }
+ },
+ "sensitivity": [
+  {
+   "vectors": "log2 fold change",
+   "genes_per_cell_line": 2000,
+   "cell_lines": 47,
+   "conditions_per_cell_line": 93,
+   "conditions": 4299,
+   "pairs_of_different_conditions": 195272,
+   "cosine_same_plate_different_conditions": {
+    "mean": 0.461,
+    "median": 0.473
+   },
+   "cosine_different_plates_different_conditions": {
+    "mean": 0.347,
+    "median": 0.357
+   },
+   "cosine_same_condition_different_plates": {
+    "mean": 0.566,
+    "median": 0.581
+   },
+   "excess_same_plate": {
+    "mean": 0.114,
+    "median": 0.108,
+    "pct_pairs_positive": 94.0,
+    "per_cell_line_min_median_max": [
+     0.077,
+     0.11,
+     0.174
+    ],
+    "cell_lines_positive": 47
+   },
+   "same_condition_minus_different_conditions_on_different_plates": 0.219,
+   "excess_by_vehicle_cells_of_the_cell_line": [
+    {
+     "vehicle_cells": [
+      284,
+      2470
+     ],
+     "cell_lines": 16,
+     "excess": 0.13
+    },
+    {
+     "vehicle_cells": [
+      2553,
+      3542
+     ],
+     "cell_lines": 15,
+     "excess": 0.113
+    },
+    {
+     "vehicle_cells": [
+      3551,
+      9536
+     ],
+     "cell_lines": 16,
+     "excess": 0.1
+    }
+   ],
+   "excess_by_length_of_the_pair": {
+    "shortest third": 0.113,
+    "middle third": 0.12,
+    "longest third": 0.108
+   },
+   "pct_same_condition_cosine_below_median_same_plate_cosine": 24.7,
+   "shared_variance_over_squared_length": 0.084,
+   "shared_share_of_plate_difference": 0.238,
+   "pct_nearest_other_vector_on_same_plate": 84.8,
+   "pct_nearest_other_vector_is_same_condition_on_other_plate": 14.9,
+   "correlation_of_per_line_excess_with_inverse_vehicle_cells": 0.45,
+   "median_cells_per_comparison": {
+    "treated": 1370,
+    "vehicle": 3028
+   }
+  },
+  {
+   "vectors": "log2 fold change",
+   "genes_per_cell_line": 10000,
+   "cell_lines": 47,
+   "conditions_per_cell_line": 93,
+   "conditions": 4299,
+   "pairs_of_different_conditions": 195272,
+   "cosine_same_plate_different_conditions": {
+    "mean": 0.343,
+    "median": 0.347
+   },
+   "cosine_different_plates_different_conditions": {
+    "mean": 0.212,
+    "median": 0.212
+   },
+   "cosine_same_condition_different_plates": {
+    "mean": 0.361,
+    "median": 0.358
+   },
+   "excess_same_plate": {
+    "mean": 0.131,
+    "median": 0.133,
+    "pct_pairs_positive": 99.3,
+    "per_cell_line_min_median_max": [
+     0.095,
+     0.131,
+     0.162
+    ],
+    "cell_lines_positive": 47
+   },
+   "same_condition_minus_different_conditions_on_different_plates": 0.149,
+   "excess_by_vehicle_cells_of_the_cell_line": [
+    {
+     "vehicle_cells": [
+      284,
+      2470
+     ],
+     "cell_lines": 16,
+     "excess": 0.146
+    },
+    {
+     "vehicle_cells": [
+      2553,
+      3542
+     ],
+     "cell_lines": 15,
+     "excess": 0.131
+    },
+    {
+     "vehicle_cells": [
+      3551,
+      9536
+     ],
+     "cell_lines": 16,
+     "excess": 0.12
+    }
+   ],
+   "excess_by_length_of_the_pair": {
+    "shortest third": 0.131,
+    "middle third": 0.137,
+    "longest third": 0.127
+   },
+   "pct_same_condition_cosine_below_median_same_plate_cosine": 46.8,
+   "shared_variance_over_squared_length": 0.109,
+   "shared_share_of_plate_difference": 0.19,
+   "pct_nearest_other_vector_on_same_plate": 91.4,
+   "pct_nearest_other_vector_is_same_condition_on_other_plate": 8.5,
+   "correlation_of_per_line_excess_with_inverse_vehicle_cells": 0.52,
+   "median_cells_per_comparison": {
+    "treated": 1370,
+    "vehicle": 3028
+   }
+  },
+  {
+   "vectors": "log2 fold change / standard error",
+   "genes_per_cell_line": 5000,
+   "cell_lines": 47,
+   "conditions_per_cell_line": 93,
+   "conditions": 4299,
+   "pairs_of_different_conditions": 195272,
+   "cosine_same_plate_different_conditions": {
+    "mean": 0.422,
+    "median": 0.432
+   },
+   "cosine_different_plates_different_conditions": {
+    "mean": 0.319,
+    "median": 0.324
+   },
+   "cosine_same_condition_different_plates": {
+    "mean": 0.563,
+    "median": 0.578
+   },
+   "excess_same_plate": {
+    "mean": 0.104,
+    "median": 0.1,
+    "pct_pairs_positive": 94.4,
+    "per_cell_line_min_median_max": [
+     0.07,
+     0.098,
+     0.156
+    ],
+    "cell_lines_positive": 47
+   },
+   "same_condition_minus_different_conditions_on_different_plates": 0.245,
+   "excess_by_vehicle_cells_of_the_cell_line": [
+    {
+     "vehicle_cells": [
+      284,
+      2470
+     ],
+     "cell_lines": 16,
+     "excess": 0.125
+    },
+    {
+     "vehicle_cells": [
+      2553,
+      3542
+     ],
+     "cell_lines": 15,
+     "excess": 0.101
+    },
+    {
+     "vehicle_cells": [
+      3551,
+      9536
+     ],
+     "cell_lines": 16,
+     "excess": 0.088
+    }
+   ],
+   "excess_by_length_of_the_pair": {
+    "shortest third": 0.128,
+    "middle third": 0.102,
+    "longest third": 0.081
+   },
+   "pct_same_condition_cosine_below_median_same_plate_cosine": 17.9,
+   "shared_variance_over_squared_length": 0.12,
+   "shared_share_of_plate_difference": 0.265,
+   "pct_nearest_other_vector_on_same_plate": 81.6,
+   "pct_nearest_other_vector_is_same_condition_on_other_plate": 17.9,
+   "correlation_of_per_line_excess_with_inverse_vehicle_cells": 0.6,
+   "median_cells_per_comparison": {
+    "treated": 1370,
+    "vehicle": 3028
+   }
+  }
+ ]
+}

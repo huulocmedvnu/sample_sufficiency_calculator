@@ -31,6 +31,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from engine import quota_two_arm, m_min_floor          # THE quota is defined in engine.py; we call it
+from engine import replicate_perp, m_rep_floor, replicates_two_arm, check_covariance   # ... and its replicate term
 
 
 def _perp(covariance, perturbation_vector):
@@ -152,6 +153,70 @@ def cell_quota_report(perturbation_vector, covariance, tolerance, control_pool_s
         out["tail_inflation"] = factor
         out["confidence"] = confidence
     return out
+
+
+# ---------------------------------------------------------------- biological replicates
+def _replicate_inputs(perturbation_vector, covariance, tolerance, control_pool_size,
+                      replicate_covariance, treated_replicates, control_replicates):
+    if tolerance <= 0:
+        raise ValueError("tolerance must be > 0")
+    if control_pool_size is None or control_pool_size <= 0:
+        raise ValueError("control_pool_size (n_c) is required and must be > 0 (use math.inf for a large pool)")
+    for name, r in (("treated_replicates", treated_replicates), ("control_replicates", control_replicates)):
+        if r is None or np.ndim(r) != 0 or not (r >= 1):         # `not (r >= 1)` also rejects NaN
+            raise ValueError(f"{name} is required and must be a number >= 1 (math.inf for a within-replicate control)")
+    m, tr, _, Sigma = _perp(covariance, perturbation_vector)
+    _, tr_rep, _, Omega = _perp(replicate_covariance, perturbation_vector)
+    check_covariance(Omega, Omega.shape)
+    tr_rep = max(tr_rep, 0.0)
+    tr_om = float(np.trace(Omega))
+    cells = float(np.trace(Sigma)) / tr_om if tr_om > 0 else math.inf
+    return m, tr, tr_rep, replicate_perp(tr_rep, treated_replicates, control_replicates), cells
+
+
+def cell_quota_replicated(perturbation_vector, covariance, tolerance, control_pool_size,
+                          replicate_covariance, treated_replicates, control_replicates):
+    """Treated-arm cell quota with the between-replicate term, for cells grouped in biological
+    replicates (separately transduced or transfected pools, or plates on Tahoe).
+
+    `replicate_covariance` is the between-replicate Omega (src/replicate_cov.py) and `covariance` the
+    within-(condition x replicate) Sigma. `treated_replicates` and `control_replicates` are the
+    effective numbers of replicates contributing to the two centroids. Both are required (math.inf for
+    a within-replicate control, where Omega is the between-replicate covariance of the effect). Returns math.inf
+    when the effect is at or below the control-pool or replicate floor (see
+    `cell_quota_replicated_report`)."""
+    m, tr, _, rep, _ = _replicate_inputs(perturbation_vector, covariance, tolerance, control_pool_size,
+                                         replicate_covariance, treated_replicates, control_replicates)
+    return quota_two_arm(tr, m ** 2, control_pool_size, tolerance, rep_perp=rep)
+
+
+def cell_quota_replicated_report(perturbation_vector, covariance, tolerance, control_pool_size,
+                                 replicate_covariance, treated_replicates, control_replicates):
+    """Diagnostics for `cell_quota_replicated`. Returns the quota, whether it is replicate-limited
+    (infinite for any n_t and n_c) or control-pool-limited, the replicate floor m_rep, the floor m_min,
+    and the treated replicates required as n_t -> inf. equivalent_cells = tr(Sigma)/tr(Omega) is the
+    cells per replicate at which the sampling and replicate variance of a replicate centroid are equal."""
+    m, tr, tr_rep, rep, cells = _replicate_inputs(perturbation_vector, covariance, tolerance, control_pool_size,
+                                                  replicate_covariance, treated_replicates, control_replicates)
+    n_mean = quota_two_arm(tr, m ** 2, control_pool_size, tolerance, rep_perp=rep)
+    floor_rep = float(m_rep_floor(tr_rep, treated_replicates, control_replicates, tolerance))
+    rep_limited = (tr_rep > 0) and (m <= floor_rep)
+    need = math.nan                                               # undefined without replicate variance
+    if tr_rep > 0:                                                # floored at 1, inf is kept
+        need = max(replicates_two_arm(tr_rep, m ** 2, control_replicates, tolerance,
+                                      cell_perp=tr / control_pool_size), 1.0)
+    return {
+        "required_cells_treated": n_mean,
+        "replicate_limited": rep_limited,
+        "control_pool_limited": (not math.isfinite(n_mean)) and not rep_limited,
+        "m_rep": floor_rep,
+        "m_min": float(m_min_floor(tr, control_pool_size, tolerance, rep_perp=rep)),
+        "required_replicates_treated": need,
+        "equivalent_cells": cells,
+        "perp_noise_trace": tr,
+        "perp_replicate_trace": tr_rep,
+        "magnitude": m,
+    }
 
 
 # complexity exponents for the dry-lab cost model (cost ~ N**p, or N*log N for 'nlogn')

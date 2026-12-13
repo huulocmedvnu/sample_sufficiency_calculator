@@ -1,0 +1,339 @@
+{
+ "generator": "scripts/applications/tahoe_replicates.py",
+ "note": "the measurement of a condition on one Tahoe-100M plate is treated as one biological replicate of that condition; computed from committed fixtures",
+ "inputs": {
+  "conditions": 56827,
+  "plates": 14,
+  "conditions_in_two_or_more_replicates": 7641,
+  "pct_conditions_in_one_replicate": 86.6,
+  "conditions_with_replicate_pairs": 7556,
+  "conditions_with_two_replicates": 7356,
+  "conditions_with_three_or_more_replicates": 200,
+  "max_replicates_of_a_condition": 14,
+  "tr_sigma": 47.8359,
+  "tr_omega": 1.52643,
+  "tr_omega_boot_95": [
+   1.45256,
+   1.59153
+  ],
+  "equivalent_cells": 31.0,
+  "perp_ratio_median": 0.971,
+  "perp_ratio_p10_p90": [
+   0.956,
+   0.982
+  ],
+  "median_treated_cells_per_replicate": 1208,
+  "median_vehicle_cells_per_replicate": 2874,
+  "median_committed_magnitude": 1.095
+ },
+ "check_without_omega": {
+  "conditions_with_committed_regime": 56826
+ },
+ "single_replicate": {
+  "signal_to_noise": 0.89,
+  "pct_error_variance_between_replicate": 96.3,
+  "between_replicate_over_cell_sampling": 26.2,
+  "treated_cells_per_replicate_over_equivalent_cells": 39.0,
+  "median_detection_floor_existing": 0.36,
+  "median_detection_floor_with_omega": 1.89,
+  "median_m_raw": 1.17
+ },
+ "spectrum": {
+  "0.1": {
+   "existing": {
+    "OVER": 11.4,
+    "UNDER": 25.2,
+    "GHOST": 2.4,
+    "POOL-LIMITED": 55.4,
+    "REPLICATE-LIMITED": 0.0,
+    "NOT-DETECTABLE": 5.6
+   },
+   "pooled": {
+    "OVER": 0.0,
+    "UNDER": 0.0,
+    "GHOST": 0.0,
+    "POOL-LIMITED": 0.0,
+    "REPLICATE-LIMITED": 17.8,
+    "NOT-DETECTABLE": 82.1
+   },
+   "one_third": {
+    "OVER": 0.3,
+    "UNDER": 0.1,
+    "GHOST": 0.0,
+    "POOL-LIMITED": 0.1,
+    "REPLICATE-LIMITED": 48.7,
+    "NOT-DETECTABLE": 50.9
+   }
+  },
+  "0.2": {
+   "existing": {
+    "OVER": 44.8,
+    "UNDER": 30.7,
+    "GHOST": 0.9,
+    "POOL-LIMITED": 17.9,
+    "REPLICATE-LIMITED": 0.0,
+    "NOT-DETECTABLE": 5.6
+   },
+   "pooled": {
+    "OVER": 0.5,
+    "UNDER": 0.1,
+    "GHOST": 0.0,
+    "POOL-LIMITED": 0.0,
+    "REPLICATE-LIMITED": 17.3,
+    "NOT-DETECTABLE": 82.1
+   },
+   "one_third": {
+    "OVER": 2.1,
+    "UNDER": 0.5,
+    "GHOST": 0.0,
+    "POOL-LIMITED": 0.7,
+    "REPLICATE-LIMITED": 45.8,
+    "NOT-DETECTABLE": 50.9
+   }
+  },
+  "0.3": {
+   "existing": {
+    "OVER": 68.1,
+    "UNDER": 18.8,
+    "GHOST": 0.2,
+    "POOL-LIMITED": 7.2,
+    "REPLICATE-LIMITED": 0.0,
+    "NOT-DETECTABLE": 5.6
+   },
+   "pooled": {
+    "OVER": 1.5,
+    "UNDER": 0.2,
+    "GHOST": 0.0,
+    "POOL-LIMITED": 0.2,
+    "REPLICATE-LIMITED": 16.0,
+    "NOT-DETECTABLE": 82.1
+   },
+   "one_third": {
+    "OVER": 6.9,
+    "UNDER": 1.3,
+    "GHOST": 0.0,
+    "POOL-LIMITED": 1.8,
+    "REPLICATE-LIMITED": 39.1,
+    "NOT-DETECTABLE": 50.9
+   }
+  }
+ },
+ "replicates_required": {
+  "0.1": {
+   "pooled": 129,
+   "pooled_unlimited_cells": 124,
+   "one_third": 46
+  },
+  "0.2": {
+   "pooled": 33,
+   "pooled_unlimited_cells": 31,
+   "one_third": 12
+  },
+  "0.3": {
+   "pooled": 15,
+   "pooled_unlimited_cells": 14,
+   "one_third": 6
+  }
+ },
+ "replicate_pairs": {
+  "pairs": 12350,
+  "draws": 400,
+  "observed": {
+   "median_cosine": 0.36,
+   "median_angle_deg": 68.7
+  },
+  "cell_sampling_only": {
+   "median_cosine": 0.87,
+   "median_angle_deg": 29.8,
+   "pct_cosine_below_5th_percentile": 86.5,
+   "pct_cosine_above_95th_percentile": 3.8
+  },
+  "pooled": {
+   "median_cosine": 0.25,
+   "median_angle_deg": 75.4,
+   "pct_cosine_below_5th_percentile": 28.7,
+   "pct_cosine_above_95th_percentile": 42.0
+  },
+  "one_third": {
+   "median_cosine": 0.46,
+   "median_angle_deg": 62.9,
+   "pct_cosine_below_5th_percentile": 44.9,
+   "pct_cosine_above_95th_percentile": 24.8
+  },
+  "pooled_three_dimensions": {
+   "median_cosine": 0.33,
+   "median_angle_deg": 70.5,
+   "pct_cosine_below_5th_percentile": 10.6,
+   "pct_cosine_above_95th_percentile": 3.3
+  }
+ },
+ "pair_subsets": {
+  "most_repeated_drug_name": "Adagrasib",
+  "most_repeated_drug_plates": 14,
+  "most_repeated_drug": {
+   "pairs": 4550,
+   "drugs": 1,
+   "median_magnitude": 0.32,
+   "pct_cosine_not_positive": 32.8,
+   "observed": {
+    "median_cosine": 0.24,
+    "median_angle_deg": 76.3
+   },
+   "cell_sampling_only": {
+    "median_cosine": 0.68,
+    "median_angle_deg": 47.3
+   },
+   "pooled": {
+    "median_cosine": 0.06,
+    "median_angle_deg": 86.4
+   },
+   "one_third": {
+    "median_cosine": 0.15,
+    "median_angle_deg": 81.6
+   }
+  },
+  "other_drugs_plates_6_and_14": {
+   "pairs": 4641,
+   "drugs": 93,
+   "median_magnitude": 1.08,
+   "pct_cosine_not_positive": 7.4,
+   "observed": {
+    "median_cosine": 0.66,
+    "median_angle_deg": 48.7
+   },
+   "cell_sampling_only": {
+    "median_cosine": 0.95,
+    "median_angle_deg": 18.2
+   },
+   "pooled": {
+    "median_cosine": 0.42,
+    "median_angle_deg": 65.3
+   },
+   "one_third": {
+    "median_cosine": 0.66,
+    "median_angle_deg": 49.1
+   }
+  },
+  "other_drugs_pairs_with_plate_13": {
+   "pairs": 2709,
+   "drugs": 30,
+   "median_magnitude": 0.79,
+   "pct_cosine_not_positive": 52.2,
+   "observed": {
+    "median_cosine": -0.03,
+    "median_angle_deg": 91.6
+   },
+   "cell_sampling_only": {
+    "median_cosine": 0.88,
+    "median_angle_deg": 27.9
+   },
+   "pooled": {
+    "median_cosine": 0.27,
+    "median_angle_deg": 74.6
+   },
+   "one_third": {
+    "median_cosine": 0.47,
+    "median_angle_deg": 62.0
+   }
+  },
+  "other_drugs_remaining_pairs": {
+   "pairs": 450,
+   "drugs": 3,
+   "median_magnitude": 1.57,
+   "pct_cosine_not_positive": 21.1,
+   "observed": {
+    "median_cosine": 0.58,
+    "median_angle_deg": 54.6
+   },
+   "cell_sampling_only": {
+    "median_cosine": 0.97,
+    "median_angle_deg": 14.1
+   },
+   "pooled": {
+    "median_cosine": 0.6,
+    "median_angle_deg": 53.4
+   },
+   "one_third": {
+    "median_cosine": 0.79,
+    "median_angle_deg": 37.4
+   }
+  }
+ },
+ "conditions_with_replicate_pairs": {
+  "0.1": {
+   "existing": {
+    "conditions": 1174,
+    "median_cosine": 0.83,
+    "median_angle_deg": 33.8,
+    "cosine_of_twice_theta": 0.98,
+    "pct_cosine_at_least_cosine_of_twice_theta": 6.6
+   },
+   "pooled": {
+    "conditions": 18,
+    "median_cosine": 0.99,
+    "median_angle_deg": 7.9,
+    "cosine_of_twice_theta": 0.98,
+    "pct_cosine_at_least_cosine_of_twice_theta": 88.9
+   },
+   "one_third": {
+    "conditions": 71,
+    "median_cosine": 0.99,
+    "median_angle_deg": 8.6,
+    "cosine_of_twice_theta": 0.98,
+    "pct_cosine_at_least_cosine_of_twice_theta": 91.5
+   }
+  },
+  "0.2": {
+   "existing": {
+    "conditions": 4543,
+    "median_cosine": 0.65,
+    "median_angle_deg": 49.3,
+    "cosine_of_twice_theta": 0.92,
+    "pct_cosine_at_least_cosine_of_twice_theta": 8.1
+   },
+   "pooled": {
+    "conditions": 86,
+    "median_cosine": 0.99,
+    "median_angle_deg": 9.1,
+    "cosine_of_twice_theta": 0.92,
+    "pct_cosine_at_least_cosine_of_twice_theta": 98.8
+   },
+   "one_third": {
+    "conditions": 197,
+    "median_cosine": 0.96,
+    "median_angle_deg": 16.1,
+    "cosine_of_twice_theta": 0.92,
+    "pct_cosine_at_least_cosine_of_twice_theta": 63.5
+   }
+  },
+  "0.3": {
+   "existing": {
+    "conditions": 6066,
+    "median_cosine": 0.57,
+    "median_angle_deg": 55.0,
+    "cosine_of_twice_theta": 0.83,
+    "pct_cosine_at_least_cosine_of_twice_theta": 19.1
+   },
+   "pooled": {
+    "conditions": 143,
+    "median_cosine": 0.98,
+    "median_angle_deg": 11.0,
+    "cosine_of_twice_theta": 0.83,
+    "pct_cosine_at_least_cosine_of_twice_theta": 91.6
+   },
+   "one_third": {
+    "conditions": 668,
+    "median_cosine": 0.89,
+    "median_angle_deg": 27.3,
+    "cosine_of_twice_theta": 0.83,
+    "pct_cosine_at_least_cosine_of_twice_theta": 65.6
+   }
+  }
+ },
+ "composition": {
+  "pct_common_to_conditions_of_a_replicate_pair_and_line": 37.7,
+  "pct_condition_specific": 58.4,
+  "pct_vehicle_cell_sampling": 1.1,
+  "common_over_vehicle_cell_sampling": 34.5
+ }
+}

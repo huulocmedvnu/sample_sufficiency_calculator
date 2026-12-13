@@ -45,6 +45,26 @@ A Laurent–Massart tail bound extends the mean quota to a confidence quota `n*_
 core (the projector and the identity `tr(PΣP) = tr Σ − uᵀΣu`) is proved in Lean 4 against Mathlib, and the probabilistic
 statements are checked symbolically and by Monte-Carlo (`tests/verify_theory.py`).
 
+### Biological replicates
+
+Cells of one biological replicate (a separately transduced or transfected pool, or a plate on Tahoe-100M) share an
+additive shift in the embedding. Its contribution to a centroid decreases with the number of replicates, not with the number of
+cells. If the shift has covariance `Ω`, and `r_t` and `r_c` independent replicates contribute to the treated and control
+centroids,
+the covariance of the estimated `v` gains the term `Ω (1/r_t + 1/r_c)` and the quota becomes
+
+```
+n_t* = 1 / ( ( m² θ★² − tr(PΩP) (1/r_t + 1/r_c) ) / tr(PΣP)  −  1 / n_c )
+```
+
+When `m ≤ m_rep = √( tr(PΩP) (1/r_t + 1/r_c) ) / θ★`, the replicate floor, the quota is infinite for any number of cells
+in either arm (**replicate-limited**). For a within-replicate control, whose cells come from the same replicates as the treated
+cells, the shift cancels if both centroids weight the replicates equally. `Ω` is then the between-replicate covariance
+of the effect and
+`r_c = ∞`. `Ω` is optional and is estimated by `src/replicate_cov.py`. Without it, all results in this repository are
+unchanged (`docs/THEORY_PRIMER.md`, Section 6c). `docs/TAHOE_REPLICATES.md` applies the between-replicate term
+`Ω (1/r_t + 1/r_c)` to Tahoe-100M, where a condition has one replicate for each plate on which it was measured.
+
 ## Quick start
 
 ```bash
@@ -57,7 +77,7 @@ python src/calibrate.py                    # worked example on the committed Tah
 
 ```python
 import numpy as np
-from calculator import cell_quota, cell_quota_report
+from calculator import cell_quota, cell_quota_report, cell_quota_replicated
 
 v = np.zeros(50); v[0] = 2.97            # perturbation vector in the embedding (m = 2.97)
 Sigma = 0.9567 * np.ones(50)             # within-condition per-cell variance per PC (diagonal or full 50x50)
@@ -69,6 +89,10 @@ cell_quota(v, Sigma, tolerance=0.1, control_pool_size=300)       # inf: control-
 cell_quota_report(v, Sigma, 0.1, control_pool_size=3_113, confidence=0.05)
 # {'required_cells_treated': 641, 'control_pool_limited': False, 'm_min': 1.23,
 #  'effective_dimensions': 49.0, 'required_cells_treated_confident': 1187, 'm_min_confident': 1.56, ...}
+
+Omega = 0.0306 * np.ones(50)             # optional between-replicate covariance (Tahoe-100M plates: tr Ω = 1.53)
+cell_quota_replicated(v, Sigma, 0.1, 200_000, Omega, treated_replicates=32, control_replicates=np.inf)  # 1140
+cell_quota_replicated(v, Sigma, 0.1, 200_000, Omega, treated_replicates=4, control_replicates=np.inf)   # inf
 ```
 
 `tolerance` is in radians (0.1 rad = 5.7°). `cell_quota_isotropic(σ², d, m, tolerance, control_pool_size)` is the scalar
@@ -82,6 +106,7 @@ form when only a per-cell variance is known. Every function raises if `control_p
 | `v` or `m` | perturbation vector, or its bias-corrected magnitude | pilot centroids, `m² = max(0, m_raw² − tr Σ (1/n_t + 1/n_c))` |
 | `n_c` | size of the control pool the condition is referenced to | the experimental design |
 | `θ★` | angular tolerance | the smallest inter-mechanism angle the analysis must separate, 0.1 rad by convention |
+| `Ω`, `r_t`, `r_c` (optional) | between-replicate covariance, and the effective number of biological replicates contributing to each centroid | a pilot with two or more replicates per condition (`src/replicate_cov.py`), and the experimental design. With `Ω`, centre `Σ` within each replicate |
 
 `σ²` depends on the normalisation and embedding. In the fixed recipe used here (normalise to 10⁴, log1p, 2,000 highly
 variable genes, PCA to 50) it is close to 1.0 on chemical and genome-wide CRISPRi platforms alike, but it must be
@@ -116,20 +141,21 @@ to its quota (Tahoe 13,964 of 13,964, EmeraldBay 706 of 706). Details: `docs/FAL
 ```
 src/
   engine.py             quota_two_arm(): the single definition of the quota; compute(): the six-screen spectrum
-  calculator.py         public API (cell_quota, _large_pool, _equal_arm, _isotropic, _report, resource_allocation)
+  calculator.py         public API (cell_quota, _large_pool, _equal_arm, _isotropic, _report, _replicated, resource_allocation)
   sigma2_canonical.py   canonical within-condition σ² estimator
+  replicate_cov.py      between-replicate covariance Ω estimator (optional replicate term)
   calibrate.py          worked example on the committed calibration
   pipelines/            chemical.py, genetic.py: assemble per-condition sufficient statistics (no math)
 scripts/
   run_unified_spectrum.py          engine over all six screens -> fixtures/unified_spectrum.json
   {tahoe,emeraldbay,orion,trade}_recompute/   from-raw streaming, held-out tests, gating (need the raw atlases)
-  applications/                    tolerance sweep, budget, reliability, mechanism-label recovery
+  applications/                    tolerance sweep, budget, reliability, mechanism-label recovery, replicates
   make_figures_plotly.py           Figures 2-5 from the committed fixtures (plotly)
 fixtures/               committed derived data: spectrum, per-screen calibrations, held-out results, figure inputs
-tests/                  27 tests: golden values, calculator suite, tail coverage, symbolic + Monte-Carlo, simulation study (quick), two guards
+tests/                  63 tests: golden values, calculator suite, tail coverage, symbolic + Monte-Carlo, simulation study (quick), replicates, two guards
 lean/                   Lean 4 / Mathlib proofs of the deterministic core
 docs/                   THEORY.md (derivation), THEORY_PRIMER.md, ARCHITECTURE.md, SUPPLEMENT.md (constants of record),
-                        FALSIFICATION.md, AUDIT_LOG.md, AUDIT_DENOMINATORS.md
+                        FALSIFICATION.md, TAHOE_REPLICATES.md, AUDIT_LOG.md, AUDIT_DENOMINATORS.md
 ```
 
 ## Reproducing the results
@@ -166,7 +192,8 @@ Everything down to the figures and documents runs from the committed fixtures. T
 ## Limitations
 
 The noise model is the within-condition covariance scaled by `1/n`. Between-well variation, plate effects and
-cell-cycle composition do not shrink with cell number and are not included, so the quota understates the requirement
+cell-cycle composition do not shrink with cell number and are not included unless a between-replicate covariance `Ω`
+(one value pooled over all conditions) is supplied, so the quota understates the requirement
 where they dominate. The first-order guarantee holds when the signal-to-noise ratio `ρ² = m² / (uᵀΣu)` is well above
 one. Below the detection floor the calculator returns no count. The quota certifies the direction of a pseudobulk
 centroid only, not cell-level structure.
