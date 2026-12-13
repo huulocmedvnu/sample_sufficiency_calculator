@@ -297,6 +297,64 @@ headline was the mistake the audit corrected.
 
 ---
 
+## 6c. Biological replicates: a noise term that does not decrease with cell number
+
+Sections 2 to 6b treat the cells of an arm as independent draws. In practice the cells of one **biological
+replicate** (a separately transduced or transfected pool, or a plate on Tahoe-100M) share an additive shift
+$b_r$, a random vector with mean zero and covariance $\Omega$ that is independent between replicates.
+Averaging the $n$ cells of a replicate reduces the per-cell term to $\Sigma/n$ but does not reduce $b_r$,
+so a replicate centroid has covariance $\Omega + \Sigma/n$. If $r_t$ replicates contribute to the treated
+centroid and $r_c$ independent replicates to the control centroid, the error of $\hat v$ has covariance
+
+$$
+S = \Sigma\Big(\frac{1}{n_t}+\frac{1}{n_c}\Big) + \Omega\Big(\frac{1}{r_t}+\frac{1}{r_c}\Big).
+$$
+
+The identity of Section 5 holds for any error covariance $S$, so repeating the derivation of Section 6b
+gives
+
+$$
+\boxed{n_t^\star = \frac{1}{\big(m^2\theta_\star^2-\mathrm{tr}(P\Omega P)(1/r_t+1/r_c)\big)/\mathrm{tr}(P\Sigma P) - 1/n_c}}
+$$
+
+If $\mathrm{tr}(P\Omega P)(1/r_t+1/r_c) \ge m^2\theta_\star^2$, that is, if $m$ is at or below the
+**replicate floor** $m_{\mathrm{rep}} = \sqrt{\mathrm{tr}(P\Omega P)(1/r_t+1/r_c)} / \theta_\star$, the
+denominator is not positive for any $n_c$, so $n_t^\star=\infty$ (**replicate-limited**). This is
+the analogue of the control-pool floor of Section 6b, with replicates in place of control cells. The
+detection floor and the bias-correction use the same $S$. The result is first-order. The second-order term
+and the confidence quota of `THEORY.md` assume Gaussian error and are not extended to the replicate term.
+
+- **Unbalanced replicates.** A centroid computed over all cells of a condition weights replicate $r$ by
+  $n_r/N$, so the shifts contribute $\Omega\sum_r (n_r/N)^2$ to its covariance. $r_t$ and $r_c$ are
+  therefore the effective replicate numbers $(\sum_r n_r)^2/\sum_r n_r^2$, which equal the number of
+  replicates when all $n_r$ are equal.
+- **Within-replicate control.** When the control cells come from the same replicates as the treated cells (the
+  vehicle wells of a plate, the NTC pool of a pooled screen), $b_r$ is added to both arms of replicate
+  $r$. It cancels in $\hat v$ if replicate $r$ has the same weight in both centroids, that is, if the
+  control centroid is the mean of the per-replicate control centroids weighted by $n_{t,r}/N_t$. The
+  Tahoe-100M pipeline computes its vehicle centroid this way. $\Omega$ is then the between-replicate
+  covariance of the effect (treated minus control within a replicate) and $r_c=\infty$. A control
+  pool shared across replicates, such as a per-line mean, is computed from every replicate of the line, so
+  $r_c$ is the effective number of replicates of the line.
+  These include the treated replicates, so the replicate term is $\Omega\sum_r (w_{t,r}-w_{c,r})^2$, with
+  $w$ the replicate weights of each centroid, and $\Omega(1/r_t+1/r_c)$ is an upper bound.
+- **Estimating $\Omega$.** For a condition with $R$ replicates, the sum of squares and cross-products of
+  its replicate centroids about their mean has expectation
+  $(R-1)\Omega + \tfrac{R-1}{R}\big(\sum_r 1/n_r\big)\Sigma$. Subtracting the second term, summing over
+  conditions and dividing by $\sum (R-1)$ gives an unbiased estimate of $\Omega$. `src/replicate_cov.py`
+  returns the nearest positive semi-definite matrix with the same trace. A single $\Omega$ is assumed
+  for all conditions. If it varies between conditions, the estimate is an average and exceeds the value
+  of a typical condition when a few conditions have much larger values.
+
+On Tahoe-100M, $\mathrm{tr}(\Omega) = 1.53$ and $\mathrm{tr}(\Sigma) = 47.8$ (Supplementary Table S12),
+so for a single plate the replicate term of the effect equals the sampling term of a centroid at about 31 cells per plate.
+With this $\Omega$, $m = 2.97$, $\theta_\star=0.1$, $n_c$ = 200,000 and $r_c=\infty$, $n_t^\star$ is infinite
+for 17 plates or fewer and 1,140 for 32 plates. Without the replicate term it is 533. The pooled
+$\mathrm{tr}(\Omega)$ is an average over conditions in which a minority have much larger values, so for
+a typical condition the requirement is lower.
+
+---
+
 ## 7. What $\operatorname{tr}(P\Sigma P)$ means, and the simplest special case
 
 The number $\operatorname{tr}(P\Sigma P)$ is the **total noise pointing sideways to the signal**.

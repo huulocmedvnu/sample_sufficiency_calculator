@@ -22,13 +22,19 @@ raw atlas ──(embedding: normalize 1e4 -> log1p -> HVG 2000 -> PCA 50; cached
              n*_t        = 1 / ( m2_corr theta^2 / tr(P Sigma P) - 1/n_c )   full two-arm quota
              m_min       = sqrt( tr(P Sigma P) / (n_c theta^2) )     control-pool floor
              regime      = OVER / UNDER / GHOST / POOL-LIMITED / NOT-DETECTABLE
+             optional Omega, r_t, r_c (biological replicates), rep_perp = tr(P Omega P)(1/r_t + 1/r_c):
+             tr(S)      += tr(Omega) (1/r_t + 1/r_c)
+             n*_t        = 1 / ( (m2_corr theta^2 - rep_perp) / tr(P Sigma P) - 1/n_c )
+             m_min^2    += rep_perp / theta^2
+             regime      = ... / REPLICATE-LIMITED                   (m_corr <= sqrt(rep_perp)/theta)
                  ▼
         scripts/run_unified_spectrum.py  -> fixtures/unified_spectrum.json + Table 5
 ```
 
 **Contract.** No `if dataset` / `if modality` and no hardcoded arm factor inside the engine. What
 differs across the four datasets is only the inputs the pipelines supply (control identity, real
-`n_c`, the covariance). `tests/test_no_duplicate_math.py` enforces that pipelines carry no math and
+`n_c`, the covariance, and optionally the between-replicate covariance from `src/replicate_cov.py`, which
+holds no quota math). `tests/test_no_duplicate_math.py` enforces that pipelines carry no math and
 that the quota formula appears only in `engine.py`.
 
 ## The nine findings and their single root cause

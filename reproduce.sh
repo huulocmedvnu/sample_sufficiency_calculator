@@ -100,6 +100,7 @@ stage_fixtures(){
   run $PY scripts/revision/tahoe_cross_plate.py             # cross-plate replicates (S12)
   run $PY scripts/revision/tahoe_moa_targets.py             # mechanism-label neighbors (S13)
   run $PY scripts/revision/make_revision_tables.py          # Supplementary Tables S10-S15
+  run $PY scripts/applications/tahoe_replicates.py          # between-replicate term on Tahoe-100M (docs/TAHOE_REPLICATES.md)
 }
 
 stage_paper(){
